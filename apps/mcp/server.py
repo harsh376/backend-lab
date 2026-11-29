@@ -10,7 +10,13 @@ from temporalio.contrib.pydantic import pydantic_data_converter
 from temporalio.exceptions import WorkflowAlreadyStartedError
 
 from apps.evals.datasets.hosted_dataset import HostedDatasetService, ScoreFilter
-from apps.evals.models import EvalRunResponse
+from apps.evals.models import (
+    EvalRunResponse,
+    EvalType,
+    LocalDataset,
+    Strategy,
+    VerificationTag,
+)
 from apps.evals.workflow import TASK_QUEUE as EVAL_TASK_QUEUE
 from apps.evals.workflow import EvalRunRequest, EvalWorkflow
 from apps.mcp.agent.models import AnswerRequest, AnswerResult
@@ -24,6 +30,7 @@ from apps.mcp.telemetry import (
 )
 from apps.mcp.telemetry import client as telemetry_client
 from backend.config import Settings
+from backend.domains.run_ids import RunIdPrefix, has_prefix
 
 mcp = MCPServer("Evidence-backed answers", middleware=[chat_session])
 
@@ -61,7 +68,7 @@ async def answer(
         timeout_settings=settings.timeout_snapshot(),
     )
     request.validate()
-    run_id = f"kilt-answer-{uuid4()}"
+    run_id = f"{RunIdPrefix.ANSWER}{uuid4()}"
     start_options = {}
     fingerprint = None
     if idempotency_key is not None:
@@ -94,7 +101,7 @@ def _idempotent_start_options(
     if not key.strip() or len(key) > 256:
         raise ValueError("idempotency_key must contain 1 to 256 characters")
     key_hash = sha256(key.encode()).hexdigest()
-    run_id = f"kilt-answer-idem-{key_hash}"
+    run_id = f"{RunIdPrefix.ANSWER}idem-{key_hash}"
     fingerprint = _request_fingerprint(request)
     start_options = {
         "id_reuse_policy": WorkflowIDReusePolicy.REJECT_DUPLICATE,
@@ -148,7 +155,7 @@ async def _existing_answer(client: Client, run_id: str, fingerprint: str) -> dic
 )
 async def get_answer(run_id: str) -> dict:
     """Return run status and, on completion, answer text and original citations."""
-    if not run_id.startswith("kilt-answer-"):
+    if not has_prefix(run_id, RunIdPrefix.ANSWER):
         raise ValueError("invalid answer run ID")
     return await _get_answer(run_id)
 
@@ -176,19 +183,22 @@ async def run_evals(
     timeout: float | None = None,
     experiment_name: str | None = None,
     hosted_dataset: str | None = None,
-    verification_enabled: bool = True,
+    dataset: LocalDataset = LocalDataset.KILT_V1,
+    strategy: Strategy = Strategy.PIPELINE,
 ) -> dict:
     """Start dataset evals through AnswerWorkflow directly. Poll get_evals.
 
-    Set hosted_dataset to load a hosted Langfuse dataset;
-    otherwise use bundled KILT dev.
+    Set hosted_dataset to load a hosted Langfuse dataset; otherwise dataset
+    selects a bundled local dataset: kilt-v1 (default) or musique-v1; each
+    dataset is answered from its own corpus (kilt or musique index).
+    strategy="oracle" skips search and answers from each case's gold
+    paragraphs, a ceiling for retrieval improvements.
     limit defaults to three cases for either source; pass None for all eligible cases.
     Use case_id to select an item, or tags to filter metadata.
     Pass tags=[] to disable tag filtering. Hosted datasets default to no tag filter.
     exclude_tags drops cases with any listed tag (e.g. time_sensitive);
     cases tagged rejected are always excluded.
     Each case has independent, linked eval and answer traces.
-    Set verification_enabled=false to evaluate synthesis without verification.
     timeout bounds each answer workflow. Its default is read from Settings
     at submission time.
     Set experiment_name for a readable Langfuse label; omitted uses Temporal IDs.
@@ -196,9 +206,8 @@ async def run_evals(
     settings = Settings()
     request = EvalRunRequest(
         case_id=case_id,
-        verification_enabled=verification_enabled,
         limit=limit,
-        tags=(["page_verified"] if hosted_dataset is None else [])
+        tags=([VerificationTag.PAGE_VERIFIED] if hosted_dataset is None else [])
         if tags is None
         else tags,
         exclude_tags=exclude_tags or [],
@@ -206,6 +215,8 @@ async def run_evals(
         timeout_settings=settings.timeout_snapshot(),
         experiment_name=experiment_name,
         hosted_dataset=hosted_dataset,
+        dataset=dataset,
+        strategy=strategy,
         trace_context=current_context(),
     )
     return await _start_evals(request)
@@ -222,6 +233,7 @@ async def run_retrieval_evals(
     experiment_name: str | None = None,
     hosted_dataset: str | None = None,
     retrieval_limit: int = 100,
+    dataset: LocalDataset = LocalDataset.KILT_V1,
 ) -> dict:
     """Evaluate production article retrieval without answer generation or a judge.
 
@@ -231,13 +243,14 @@ async def run_retrieval_evals(
     Uses the same local/hosted datasets and filters as run_evals: local cases
     default to page_verified; hosted cases have no default tag filter.
     exclude_tags drops cases with any listed tag.
+    dataset selects a bundled local dataset (kilt-v1 or musique-v1).
     Requires the eval worker and Elasticsearch; no answer worker is needed.
     """
     settings = Settings()
     request = EvalRunRequest(
         case_id=case_id,
         limit=limit,
-        tags=(["page_verified"] if hosted_dataset is None else [])
+        tags=([VerificationTag.PAGE_VERIFIED] if hosted_dataset is None else [])
         if tags is None
         else tags,
         exclude_tags=exclude_tags or [],
@@ -245,8 +258,9 @@ async def run_retrieval_evals(
         timeout_settings=settings.timeout_snapshot(),
         experiment_name=experiment_name,
         hosted_dataset=hosted_dataset,
+        dataset=dataset,
         trace_context=current_context(),
-        eval_type="retrieval",
+        eval_type=EvalType.RETRIEVAL,
         retrieval_limit=retrieval_limit,
     )
     request.validate()
@@ -257,8 +271,12 @@ async def _start_evals(request: EvalRunRequest) -> dict:
     client = await Client.connect(
         Settings().temporal_address, data_converter=pydantic_data_converter
     )
-    prefix = "kilt-eval-retrieval" if request.eval_type == "retrieval" else "kilt-eval"
-    run_id = f"{prefix}-{uuid4()}"
+    prefix = (
+        RunIdPrefix.RETRIEVAL_EVAL
+        if request.eval_type == EvalType.RETRIEVAL
+        else RunIdPrefix.EVAL
+    )
+    run_id = f"{prefix}{uuid4()}"
     update_metadata({"eval_run_id": run_id})
     await client.start_workflow(
         EvalWorkflow.run,

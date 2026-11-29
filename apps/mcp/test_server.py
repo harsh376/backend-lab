@@ -90,7 +90,7 @@ async def test_mcp_answer_protocol(monkeypatch):
             )
             assert not retrieval.is_error
             retrieval_run = json.loads(retrieval.content[0].text)
-            assert retrieval_run["run_id"].startswith("kilt-eval-retrieval-")
+            assert retrieval_run["run_id"].startswith("eval-retrieval-")
             request = client.start_workflow.call_args.args[1]
             assert request.eval_type == "retrieval"
             assert request.retrieval_limit == 50
@@ -189,8 +189,7 @@ async def test_unkeyed_submissions_remain_independent(monkeypatch):
     assert first["run_id"] != second["run_id"]
 
 
-@pytest.mark.parametrize("verification_enabled", [False, True])
-async def test_evals_tools_start_and_read(monkeypatch, verification_enabled):
+async def test_evals_tools_start_and_read(monkeypatch):
     client = Mock(start_workflow=AsyncMock())
     handle = Mock(
         describe=AsyncMock(return_value=Mock(status=WorkflowExecutionStatus.COMPLETED)),
@@ -203,12 +202,10 @@ async def test_evals_tools_start_and_read(monkeypatch, verification_enabled):
         limit=2,
         timeout=30,
         experiment_name="BM25 baseline",
-        verification_enabled=verification_enabled,
     )
     invocation = client.start_workflow.call_args
     assert invocation.args[0] == server.EvalWorkflow.run
     assert invocation.args[1].experiment_name == "BM25 baseline"
-    assert invocation.args[1].verification_enabled is verification_enabled
     assert invocation.args[1].limit == 2
     assert invocation.args[1].timeout == 30
     assert invocation.kwargs["task_queue"] == "kilt-evals"
@@ -228,7 +225,7 @@ async def test_evals_tools_start_and_read(monkeypatch, verification_enabled):
     assert linked["experiment_id"] == "experiment"
     assert linked["experiment_url"] == "https://example.com/results"
     with pytest.raises(ValueError):
-        await server.get_evals("kilt-answer-invalid")
+        await server.get_evals("answer-invalid")
     await server.run_evals(timeout=0)
     assert client.start_workflow.call_args.args[1].timeout == 0
 
@@ -283,7 +280,7 @@ async def test_retrieval_evals_share_dataset_selection(
     assert request.hosted_dataset == hosted_dataset
     assert request.tags == (["page_verified"] if hosted_dataset is None else [])
     assert invocation.kwargs["memo"] == {"eval_name": "retrieval-baseline"}
-    assert started["run_id"].startswith("kilt-eval-retrieval-")
+    assert started["run_id"].startswith("eval-retrieval-")
     assert invocation.kwargs["task_queue"] == "kilt-evals"
 
 

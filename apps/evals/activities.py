@@ -1,6 +1,7 @@
 """Dataset loading, answer execution, and retrieval scoring for the eval worker."""
 
 import asyncio
+from collections.abc import Mapping
 from dataclasses import asdict
 from datetime import timedelta
 from uuid import NAMESPACE_URL, uuid5
@@ -9,7 +10,7 @@ from temporalio import activity
 from temporalio.client import Client, WorkflowFailureError
 from temporalio.exceptions import ApplicationError
 
-from apps.evals.datasets.dataset import LOCAL_DATASET, load_cases, select_cases
+from apps.evals.datasets.dataset import load_cases, local_dataset_path, select_cases
 from apps.evals.datasets.hosted_dataset import HostedDatasetService
 from apps.evals.evaluators.answers import evaluate_correctness
 from apps.evals.evaluators.retrieval import (
@@ -21,18 +22,19 @@ from apps.evals.experiments import (
     case_trace_context,
     experiment_item,
 )
-from apps.evals.models import EvalCase
+from apps.evals.models import EvalCase, EvalType, Strategy
 from apps.evals.workflow import EvalCaseRequest, EvalRunRequest
 from apps.mcp import telemetry
 from apps.mcp.agent.models import AnswerRequest
 from apps.mcp.agent.workflow import AnswerWorkflow
 from apps.mcp.telemetry import current_context, observation, observe
 from backend.config import Settings
+from backend.domains.run_ids import RunIdPrefix
 from backend.services.answer_synthesis.answer_synthesis import (
     AnswerSynthesisService,
     SynthesisInput,
 )
-from backend.services.kilt.kilt import KiltService
+from backend.services.evidence import EvidenceService
 
 
 async def _evaluate_answer_correctness(case: EvalCase, output: dict) -> dict:
@@ -59,7 +61,7 @@ EVALUATORS = [
         **(
             {"hosted_dataset": args["request"].hosted_dataset}
             if args["request"].hosted_dataset is not None
-            else {}
+            else {"dataset": args["request"].dataset}
         ),
     },
     output=lambda cases: {"count": len(cases), "case_ids": [c.case_id for c in cases]},
@@ -75,7 +77,7 @@ async def load_eval_cases(request: EvalRunRequest) -> list[EvalCase]:
         cases = (
             await HostedDatasetService().read(request.hosted_dataset)
             if request.hosted_dataset is not None
-            else load_cases(LOCAL_DATASET)
+            else load_cases(local_dataset_path(request.dataset))
         )
         return select_cases(
             cases=cases,
@@ -110,7 +112,11 @@ async def evaluate_mcp_case(request: EvalCaseRequest) -> dict:
             request.timeout,
             context,
             request.timeout_settings,
-            verification_enabled=request.verification_enabled,
+            **(
+                {"gold_paragraphs": gold_paragraphs(case)}
+                if request.strategy == Strategy.ORACLE
+                else {}
+            ),
         )
         result["evaluators"] = await _run_evaluators(case, result["output"])
         if context:
@@ -179,13 +185,36 @@ def _record_evaluation(result):
         _mark_evaluator_error(result["output"]["status"])
 
 
+def gold_paragraphs(case: EvalCase) -> list[tuple[str, int]]:
+    """Paragraphs of the case's first evidence set, in evidence order."""
+    if not case.evidence_sets:
+        raise ApplicationError(
+            f"{case.case_id} has no gold evidence for an oracle run",
+            non_retryable=True,
+        )
+    pairs = []
+    for evidence in case.evidence_sets[0]:
+        for paragraph_id in range(
+            evidence.start_paragraph_id, evidence.end_paragraph_id + 1
+        ):
+            pair = (evidence.wikipedia_id, paragraph_id)
+            if pair not in pairs:
+                pairs.append(pair)
+    return pairs
+
+
 async def _generate_answer(
-    case, timeout, eval_context, timeout_settings=None, *, verification_enabled=True
+    case,
+    timeout,
+    eval_context,
+    timeout_settings=None,
+    *,
+    gold_paragraphs=None,
 ):
     """Run the answer directly; stable IDs prevent duplicate submissions."""
     info = activity.info()
     run_id = (
-        "kilt-answer-eval-"
+        RunIdPrefix.ANSWER_EVAL
         + uuid5(
             NAMESPACE_URL,
             f"{info.workflow_id}/{info.workflow_run_id}/{info.activity_id}",
@@ -215,7 +244,8 @@ async def _generate_answer(
                     AnswerRequest(
                         case.question,
                         limit=10,
-                        verification_enabled=verification_enabled,
+                        gold_paragraphs=gold_paragraphs,
+                        corpus=case.corpus,
                         timeout_settings=timeout_settings,
                         trace_context=current_context(),
                         session_id=info.workflow_id,
@@ -243,9 +273,11 @@ async def _generate_answer(
 
 class RetrievalEvalActivities:
     def __init__(
-        self, kilt_service: KiltService, synthesis_service: AnswerSynthesisService
+        self,
+        evidence_services: Mapping[str, EvidenceService],
+        synthesis_service: AnswerSynthesisService,
     ):
-        self.kilt_service = kilt_service
+        self.evidence_services = evidence_services
         self.synthesis_service = synthesis_service
 
     async def _synthesis_passages(self, question, evidences, limit):
@@ -271,17 +303,18 @@ class RetrievalEvalActivities:
         metadata=lambda args: {
             "eval_run_id": activity.info().workflow_id,
             "case_id": args["request"].case.case_id,
-            "eval_type": "retrieval",
+            "eval_type": EvalType.RETRIEVAL,
             "retrieval_limit": args["request"].retrieval_limit,
         },
     )
     async def evaluate(self, request: EvalCaseRequest) -> dict:
         case = request.case
         context = current_context()
+        service = self.evidence_services[case.corpus]
         with experiment_item(request) as report:
             started = asyncio.get_running_loop().time()
             async with asyncio.timeout(request.timeout):
-                evidences = await self.kilt_service.asearch_evidences(
+                evidences = await service.asearch_evidences(
                     case.question, request.retrieval_limit
                 )
             elapsed = asyncio.get_running_loop().time() - started
@@ -291,7 +324,7 @@ class RetrievalEvalActivities:
             candidates = {
                 "ranked_page_ids": [e.wikipedia_id for e in evidences],
                 "limit": request.retrieval_limit,
-                "corpus_version": self.kilt_service.corpus_version,
+                "corpus_version": service.corpus_version,
                 "synthesis_service": type(self.synthesis_service).__name__,
                 "passage_ranker": (
                     ranker.name

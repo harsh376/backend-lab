@@ -2,14 +2,20 @@
 
 from dataclasses import dataclass, field
 from datetime import timedelta
-from typing import Literal
 
 from temporalio import workflow
 from temporalio.common import RetryPolicy
 from temporalio.exceptions import ActivityError, ApplicationError
 
 with workflow.unsafe.imports_passed_through():
-    from apps.evals.models import EvalCase
+    from apps.evals.datasets.dataset import DEFAULT_LOCAL_DATASET
+    from apps.evals.models import (
+        EvalCase,
+        EvalType,
+        LocalDataset,
+        Strategy,
+        VerificationTag,
+    )
     from backend.config import Settings
 
 TASK_QUEUE = "kilt-evals"
@@ -19,30 +25,33 @@ TASK_QUEUE = "kilt-evals"
 class EvalRunRequest:
     case_id: str | None = None
     limit: int | None = 3
-    tags: list[str] = field(default_factory=lambda: ["page_verified"])
+    tags: list[str] = field(default_factory=lambda: [VerificationTag.PAGE_VERIFIED])
     exclude_tags: list[str] = field(default_factory=list)
     timeout: float | None = None
     trace_context: dict[str, str] | None = None
     experiment_name: str | None = None
     hosted_dataset: str | None = None
-    eval_type: Literal["answer", "retrieval"] = "answer"
+    eval_type: EvalType = EvalType.ANSWER
     retrieval_limit: int = 100
     timeout_settings: dict[str, float | int] | None = None
-    verification_enabled: bool = True
+    # Bundled local dataset; ignored when hosted_dataset is set.
+    dataset: LocalDataset = DEFAULT_LOCAL_DATASET
+    # oracle answers from each case's first gold evidence set, skipping search.
+    strategy: Strategy = Strategy.PIPELINE
 
     def __post_init__(self) -> None:
         settings = Settings.from_timeout_snapshot(self.timeout_settings)
         if self.timeout is None:
             self.timeout = (
                 settings.timeout_answer_eval_seconds
-                if self.eval_type == "answer"
+                if self.eval_type == EvalType.ANSWER
                 else settings.timeout_retrieval_eval_seconds
             )
 
     def validate(self) -> None:
         settings = Settings.from_timeout_snapshot(self.timeout_settings)
-        if self.eval_type not in {"answer", "retrieval"}:
-            raise ValueError("eval_type must be answer or retrieval")
+        if self.eval_type not in tuple(EvalType):
+            raise ValueError("eval_type must be one of " + ", ".join(EvalType))
         if not 1 <= self.retrieval_limit <= 100:
             raise ValueError("retrieval_limit must be between 1 and 100")
         if not 0 < self.timeout <= settings.timeout_eval_max_seconds:
@@ -56,6 +65,12 @@ class EvalRunRequest:
             raise ValueError("hosted_dataset must not be blank")
         if self.limit is not None and self.limit <= 0:
             raise ValueError("limit must be positive")
+        if self.strategy not in tuple(Strategy):
+            raise ValueError("strategy must be one of " + ", ".join(Strategy))
+        if self.strategy == Strategy.ORACLE and self.eval_type != EvalType.ANSWER:
+            raise ValueError("the oracle strategy applies to answer evals only")
+        if self.hosted_dataset is None and self.dataset not in tuple(LocalDataset):
+            raise ValueError("dataset must be one of " + ", ".join(LocalDataset))
 
 
 @dataclass
@@ -64,17 +79,19 @@ class EvalCaseRequest:
     timeout: float | None = None
     trace_context: dict[str, str] | None = None
     experiment_name: str | None = None
-    eval_type: Literal["answer", "retrieval"] = "answer"
+    eval_type: EvalType = EvalType.ANSWER
     retrieval_limit: int = 100
     timeout_settings: dict[str, float | int] | None = None
-    verification_enabled: bool = True
+    dataset: LocalDataset = DEFAULT_LOCAL_DATASET
+    # oracle answers from each case's first gold evidence set, skipping search.
+    strategy: Strategy = Strategy.PIPELINE
 
     def __post_init__(self) -> None:
         settings = Settings.from_timeout_snapshot(self.timeout_settings)
         if self.timeout is None:
             self.timeout = (
                 settings.timeout_answer_eval_seconds
-                if self.eval_type == "answer"
+                if self.eval_type == EvalType.ANSWER
                 else settings.timeout_retrieval_eval_seconds
             )
 
@@ -106,17 +123,18 @@ class EvalWorkflow:
             try:
                 result = await workflow.execute_activity(
                     "evaluate_retrieval_case"
-                    if request.eval_type == "retrieval"
+                    if request.eval_type == EvalType.RETRIEVAL
                     else "evaluate_mcp_case",
                     EvalCaseRequest(
                         case=case,
-                        verification_enabled=request.verification_enabled,
                         timeout=request.timeout,
                         trace_context=request.trace_context,
                         experiment_name=request.experiment_name,
                         eval_type=request.eval_type,
                         retrieval_limit=request.retrieval_limit,
                         timeout_settings=settings.timeout_snapshot(),
+                        dataset=request.dataset,
+                        strategy=request.strategy,
                     ),
                     result_type=dict,
                     start_to_close_timeout=timedelta(

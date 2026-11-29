@@ -35,7 +35,9 @@ def retrieval_activity(monkeypatch):
     )
     repository = Mock(corpus_version="test-index", asearch=AsyncMock(return_value=[]))
     return (
-        RetrievalEvalActivities(KiltService(repository), ExtractiveSynthesisService()),
+        RetrievalEvalActivities(
+            {"kilt": KiltService(repository)}, ExtractiveSynthesisService()
+        ),
         repository,
     )
 
@@ -358,7 +360,9 @@ async def test_passage_recall_scores_prepared_synthesis_input_per_cutoff(
             paragraphs = [e.citation_paragraphs()[0] for e in data.evidences]
             return SynthesisInput(data.question, paragraphs)
 
-    activity = RetrievalEvalActivities(KiltService(repository), FirstParagraphOnly())
+    activity = RetrievalEvalActivities(
+        {"kilt": KiltService(repository)}, FirstParagraphOnly()
+    )
     request = EvalCaseRequest(case, eval_type="retrieval", retrieval_limit=10)
     scores = (await activity.evaluate(request))["evaluators"]["retrieval_recall_at_k"]
     assert prepared == [5, 6]

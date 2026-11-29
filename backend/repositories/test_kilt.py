@@ -37,7 +37,8 @@ async def test_import_is_lazy_preserves_source_and_counts_conflicts(monkeypatch)
         yield False, {"create": {"status": 500}}
 
     monkeypatch.setattr(
-        "backend.repositories.kilt.helpers.async_streaming_bulk", streaming_bulk
+        "backend.repositories.elasticsearch_articles.helpers.async_streaming_bulk",
+        streaming_bulk,
     )
     assert await repository.aimport_documents(documents(), batch_size=2) == (1, 1, 1)
     client.indices.create.assert_awaited_once()

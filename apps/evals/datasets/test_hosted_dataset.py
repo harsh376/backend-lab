@@ -359,7 +359,7 @@ async def test_create_dataset_from_eval_requires_completed_run(monkeypatch):
     monkeypatch.setattr(
         module.HostedDatasetService,
         "resolve_eval_name",
-        AsyncMock(return_value="kilt-eval-one"),
+        AsyncMock(return_value="eval-one"),
     )
     filters = [ScoreFilter(name="answer_correctness", value=0)]
     with pytest.raises(ValueError, match="completed"):
@@ -371,12 +371,10 @@ async def test_create_dataset_from_eval_requires_completed_run(monkeypatch):
     )
     assert response["matched_count"] == 2
     assert response["eval_name"] == "test-v5"
-    assert response["run_id"] == "kilt-eval-one"
-    export.assert_awaited_once_with(
-        "kilt-eval-one", [{"case_id": "one"}], filters, "errors"
-    )
+    assert response["run_id"] == "eval-one"
+    export.assert_awaited_once_with("eval-one", [{"case_id": "one"}], filters, "errors")
     with pytest.raises(ValueError):
-        await HostedDatasetService().create_from_eval("kilt-eval-one", [], "errors")
+        await HostedDatasetService().create_from_eval("eval-one", [], "errors")
 
 
 @pytest.mark.parametrize(
@@ -392,7 +390,7 @@ async def test_resolve_eval_name(monkeypatch, names, error):
 
     executions = [
         SimpleNamespace(
-            id=f"kilt-eval-{i}",
+            id=f"eval-{i}",
             run_id=str(i),
             memo=AsyncMock(return_value={"eval_name": name}),
         )
@@ -410,9 +408,7 @@ async def test_resolve_eval_name(monkeypatch, names, error):
         with pytest.raises(ValueError, match=error):
             await HostedDatasetService().resolve_eval_name("test-v5")
     else:
-        assert (
-            await HostedDatasetService().resolve_eval_name("test-v5") == "kilt-eval-0"
-        )
+        assert await HostedDatasetService().resolve_eval_name("test-v5") == "eval-0"
     client.get_workflow_handle.assert_not_called()
 
 
@@ -440,7 +436,7 @@ async def test_resolve_legacy_eval_name_from_original_request(monkeypatch):
 
     async def listing(query):
         yield SimpleNamespace(
-            id="kilt-eval-old", run_id="execution", memo=AsyncMock(return_value={})
+            id="eval-old", run_id="execution", memo=AsyncMock(return_value={})
         )
 
     async def history():
@@ -449,10 +445,8 @@ async def test_resolve_legacy_eval_name_from_original_request(monkeypatch):
     client = Mock(list_workflows=listing)
     client.get_workflow_handle.return_value.fetch_history_events = history
     monkeypatch.setattr(module.Client, "connect", AsyncMock(return_value=client))
-    assert await HostedDatasetService().resolve_eval_name("test-v5") == "kilt-eval-old"
-    client.get_workflow_handle.assert_called_once_with(
-        "kilt-eval-old", run_id="execution"
-    )
+    assert await HostedDatasetService().resolve_eval_name("test-v5") == "eval-old"
+    client.get_workflow_handle.assert_called_once_with("eval-old", run_id="execution")
 
 
 async def test_blank_eval_name_is_rejected_before_connect(monkeypatch):
@@ -481,7 +475,7 @@ async def test_read_eval_returns_separate_answer_and_retrieval_summaries(monkeyp
     )
     client = Mock(get_workflow_handle=Mock(return_value=handle))
     monkeypatch.setattr(module.Client, "connect", AsyncMock(return_value=client))
-    response = await HostedDatasetService().read_eval("kilt-eval-test")
+    response = await HostedDatasetService().read_eval("eval-test")
     assert response["summary"] == {"correctness": 1, "correctness_count": 1}
     assert response["retrieval_summary"]["recall@5"] == 0.5
     assert response["retrieval_summary"]["recall@5_count"] == 1
@@ -508,7 +502,7 @@ async def test_read_retrieval_eval_has_recall_coverage_without_correctness(
     )
     client = Mock(get_workflow_handle=Mock(return_value=handle))
     monkeypatch.setattr(module.Client, "connect", AsyncMock(return_value=client))
-    response = await HostedDatasetService().read_eval("kilt-eval-retrieval-test")
+    response = await HostedDatasetService().read_eval("eval-retrieval-test")
     assert "summary" not in response
     assert response["retrieval_summary"]["recall@5"] == (None if failed else 0)
     assert response["coverage"]["recall@5_scored"] == (0 if failed else 1)

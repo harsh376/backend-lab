@@ -11,9 +11,11 @@ from uuid import NAMESPACE_URL, uuid5
 from opentelemetry import baggage, context, trace
 from temporalio import activity
 
-from apps.evals.datasets.dataset import LOCAL_DATASET
+from apps.evals.datasets.dataset import DEFAULT_LOCAL_DATASET, local_dataset_path
+from apps.evals.models import EvalType, Strategy
 from apps.mcp import telemetry
 from backend.config import Settings
+from backend.domains.indexes import IndexName
 
 
 def experiment_id() -> str:
@@ -50,23 +52,34 @@ def experiment_item(request):
         "evaluator_version": "1",
         "eval_type": request.eval_type,
     }
-    if request.eval_type == "retrieval":
+    if request.eval_type == EvalType.RETRIEVAL:
         metadata["retrieval_limit"] = str(request.retrieval_limit)
-        metadata["corpus_version"] = settings.kilt_index
+        metadata["corpus_version"] = (
+            settings.musique_index
+            if request.case.corpus == IndexName.MUSIQUE
+            else settings.kilt_index
+        )
     else:
         metadata.update(
             answer_model=settings.mcp_answer_model,
             judge_model=settings.eval_judge_model,
-            verification_enabled=str(request.verification_enabled).lower(),
+            strategy=getattr(request, "strategy", Strategy.PIPELINE),
+            corpus=request.case.corpus,
         )
     source = request.case.source
     if source.kind == "local":
+        dataset = getattr(request, "dataset", DEFAULT_LOCAL_DATASET)
         metadata.update(
-            local_dataset="kilt-v1/dev",
-            dataset_version=hashlib.sha256(LOCAL_DATASET.read_bytes()).hexdigest(),
+            local_dataset=f"{dataset}/dev",
+            dataset_version=hashlib.sha256(
+                local_dataset_path(dataset).read_bytes()
+            ).hexdigest(),
         )
     else:
         metadata.update(dataset_name=source.dataset, dataset_version=source.version)
+    # Experiment attributes below surface only in Langfuse's experiment views;
+    # repeat the metadata on the case's root span so it shows in the trace.
+    instance.update_current_span(metadata=metadata)
     values = {
         "experiment_id": run_id,
         "experiment_name": (
@@ -105,7 +118,7 @@ def experiment_item(request):
                 list(dict.fromkeys(e.wikipedia_id for e in evidence_set))
                 for evidence_set in request.case.evidence_sets
             ]
-            if request.eval_type == "retrieval"
+            if request.eval_type == EvalType.RETRIEVAL
             else request.case.accepted_answers
         ),
     )

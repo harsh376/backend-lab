@@ -4,15 +4,14 @@ from dataclasses import dataclass, field
 from backend.budget import BudgetEntry
 
 # Re-export shared payloads to preserve the existing MCP import surface.
+from backend.domains.indexes import IndexName
 from backend.services.answer_synthesis.answer_synthesis import (
     AnswerResult,
     ArticleCandidates,
     ArticleEvidence,
     Paragraph,
     SynthesisInput,
-    VerificationResult,
 )
-from backend.services.answer_verification.answer_verification import VerificationInput
 
 __all__ = [
     "AnswerRequest",
@@ -23,7 +22,6 @@ __all__ = [
     "FinalAnswerOutput",
     "Paragraph",
     "SynthesisInput",
-    "VerificationInput",
 ]
 
 
@@ -36,7 +34,11 @@ class AnswerRequest:
 
     budget_usd: float | None = None
     timeout_settings: dict[str, float | int] | None = None
-    verification_enabled: bool = True
+    # Oracle runs skip search and answer from these (article ID, paragraph ID)
+    # pairs only, giving a ceiling for retrieval improvements.
+    gold_paragraphs: list[tuple[str, int]] | None = None
+    # Which corpus to search: kilt or musique.
+    corpus: IndexName = IndexName.KILT
 
     def validate(self) -> None:
         if self.budget_usd is not None and (
@@ -47,6 +49,10 @@ class AnswerRequest:
             raise ValueError("question must not be empty")
         if not 1 <= self.limit <= 100:
             raise ValueError("limit must be between 1 and 100")
+        if self.corpus not in tuple(IndexName):
+            raise ValueError("corpus must be one of " + ", ".join(IndexName))
+        if self.gold_paragraphs is not None and not self.gold_paragraphs:
+            raise ValueError("gold_paragraphs must not be empty")
 
 
 @dataclass
@@ -73,7 +79,6 @@ class FinalAnswerOutput:
     citations: list[Paragraph] = field(default_factory=list)
     abstained: bool = False
     synthesis: FinalSynthesisOutput = field(default_factory=FinalSynthesisOutput)
-    verification: VerificationResult | None = None
     budget: FinalBudgetOutput | None = None
     total_cost_usd: float | None = None
 

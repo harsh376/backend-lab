@@ -91,7 +91,6 @@ async def test_eval_trace(monkeypatch, status, score, enabled, evaluator_count):
         600,
         {"trace_id": "eval-trace"} if enabled else None,
         None,
-        verification_enabled=True,
     )
     assert [name for name, _ in children] == [entry[0] for entry in evaluators]
     judge.assert_awaited_once_with(case, result["output"])
@@ -117,10 +116,13 @@ async def test_eval_trace(monkeypatch, status, score, enabled, evaluator_count):
                 output["evaluators"]["additional_quality"].get("correctness") == score
             )
         assert output["case_id"] == result["case_id"]
-        assert span.update.call_args_list[0].kwargs["metadata"] == {
-            "answer_id": "answer-run",
-            "answer_trace_id": None,
-        }
+        recorded = [
+            c.kwargs["metadata"]
+            for c in span.update.call_args_list
+            if "metadata" in c.kwargs
+        ]
+        assert recorded[0]["eval_type"] == "answer"
+        assert {"answer_id": "answer-run", "answer_trace_id": None} in recorded
         if score is not None:
             assert span.score.call_count == evaluator_count
             span.score.assert_any_call(
@@ -135,10 +137,7 @@ async def test_eval_trace(monkeypatch, status, score, enabled, evaluator_count):
         span.update.assert_not_called()
 
 
-@pytest.mark.parametrize("verification_enabled", [False, True])
-async def test_direct_answer_continues_experiment_trace(
-    monkeypatch, verification_enabled
-):
+async def test_direct_answer_continues_experiment_trace(monkeypatch):
     from apps.mcp.agent.models import AnswerResult
 
     case = load_cases(Path(__file__).parent / "datasets/kilt-v1/dev.json")[0]
@@ -170,15 +169,12 @@ async def test_direct_answer_continues_experiment_trace(
         )
     )
     monkeypatch.setattr(activities.Client, "connect", AsyncMock(return_value=client))
-    result = await activities._generate_answer(
-        case, 10, {"trace_id": "eval-trace"}, verification_enabled=verification_enabled
-    )
+    result = await activities._generate_answer(case, 10, {"trace_id": "eval-trace"})
     invocation = client.start_workflow.call_args
     assert invocation.args[0] == activities.AnswerWorkflow.run
     request = invocation.args[1]
     assert request.question == case.question
     assert request.limit == 10
-    assert request.verification_enabled is verification_enabled
     assert request.trace_context["trace_id"] == "answer-trace"
     assert invocation.kwargs["task_queue"] == "kilt-answers"
     assert observed["name"] == "answer"
@@ -212,7 +208,7 @@ async def test_direct_answer_timeout(monkeypatch):
     monkeypatch.setattr(activities.Client, "connect", AsyncMock(return_value=client))
     result = await activities._generate_answer(case, 10, None)
     assert result["output"]["status"] == "TIMEOUT"
-    assert result["output"]["run_id"].startswith("kilt-answer-eval-")
+    assert result["output"]["run_id"].startswith("answer-eval-")
     assert (
         client.start_workflow.call_args.kwargs["execution_timeout"].total_seconds()
         == 10
@@ -317,6 +313,17 @@ async def test_decorated_evaluators_are_direct_children(
                 root.attributes["langfuse.experiment.metadata.local_dataset"]
                 == "kilt-v1/dev"
             )
+        observed = {
+            key.removeprefix("langfuse.observation.metadata."): value
+            for key, value in root.attributes.items()
+            if key.startswith("langfuse.observation.metadata.")
+        }
+        assert observed["eval_type"] == "answer"
+        assert observed["corpus"] == "kilt"
+        assert observed["strategy"] == "pipeline"
+        assert ("dataset_name" if hosted else "local_dataset") in observed
+        # Existing span metadata is merged, not replaced.
+        assert observed["case_id"] == case.case_id
         item_id = "hosted-item" if hosted else case.case_id
         assert root.attributes["langfuse.experiment.item.id"] == item_id
         assert (
@@ -379,6 +386,74 @@ async def test_load_eval_cases_no_matches_fails_without_retry(monkeypatch):
     assert error.value.non_retryable
 
 
+async def test_load_eval_cases_reads_musique_and_routes_its_corpus(monkeypatch):
+    from temporalio.exceptions import ApplicationError
+
+    monkeypatch.setattr(
+        activities.activity, "info", lambda: Mock(workflow_id="eval-run")
+    )
+    request = EvalRunRequest(dataset="musique-v1", limit=None)
+    cases = await activities.load_eval_cases(request)
+    assert cases and all(c.case_id.startswith("musique-dev-") for c in cases)
+    assert {c.corpus for c in cases} == {"musique"}
+    # The corpus is part of the case, so hosted copies keep it.
+    copied = type(cases[0]).model_validate(cases[0].model_dump(mode="json"))
+    assert copied.corpus == "musique"
+    with pytest.raises(ApplicationError, match="dataset must be one of"):
+        await activities.load_eval_cases(EvalRunRequest(dataset="nope"))
+
+
+def test_gold_paragraphs_expand_ranges_in_evidence_order():
+    from apps.evals.models import EvalCase
+
+    case = EvalCase.model_validate(
+        {
+            "case_id": "c",
+            "group_id": "g",
+            "question": "q",
+            "source": {
+                "dataset": "d",
+                "split": "dev",
+                "record_id": "r",
+                "filename": "f",
+                "original_output": {},
+            },
+            "accepted_answers": ["a"],
+            "answerable": True,
+            "evidence_sets": [
+                [
+                    {
+                        "wikipedia_id": "b",
+                        "start_paragraph_id": 2,
+                        "end_paragraph_id": 3,
+                    },
+                    {
+                        "wikipedia_id": "a",
+                        "start_paragraph_id": 1,
+                        "end_paragraph_id": 1,
+                    },
+                    {
+                        "wikipedia_id": "b",
+                        "start_paragraph_id": 3,
+                        "end_paragraph_id": 3,
+                    },
+                ],
+                [{"wikipedia_id": "z", "start_paragraph_id": 0, "end_paragraph_id": 0}],
+            ],
+        }
+    )
+    assert activities.gold_paragraphs(case) == [("b", 2), ("b", 3), ("a", 1)]
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [{"strategy": "agent"}, {"strategy": "oracle", "eval_type": "retrieval"}],
+)
+def test_invalid_strategy_is_rejected(fields):
+    with pytest.raises(ValueError, match="strategy"):
+        EvalRunRequest(**fields).validate()
+
+
 async def test_load_eval_cases_observes_selection(monkeypatch):
     span = Mock()
     observed = {}
@@ -402,6 +477,7 @@ async def test_load_eval_cases_observes_selection(monkeypatch):
         "limit": 3,
         "tags": ["page_verified"],
         "exclude_tags": [],
+        "dataset": "kilt-v1",
     }
     span.update.assert_called_once_with(
         output={

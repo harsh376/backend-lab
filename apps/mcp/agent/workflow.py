@@ -15,7 +15,6 @@ with workflow.unsafe.imports_passed_through():
         FinalAnswerInput,
         FinalAnswerOutput,
         SynthesisInput,
-        VerificationInput,
     )
     from backend.budget import BudgetReport
     from backend.config import Settings
@@ -71,30 +70,6 @@ class AnswerWorkflow:
                     retry_policy=model_retry_policy,
                 )
                 stage.record_cost(answer.usage_cost_usd)
-            if answer.abstained or not request.verification_enabled:
-                return await self._finish(answer, budget_report, request, evidences)
-
-            verification = VerificationInput(
-                request.question, answer, request.trace_context, request.session_id
-            )
-            async with budget_stage(
-                budget_report, "verification", verification, settings=settings
-            ) as stage:
-                answer = await workflow.execute_activity(
-                    "verify_answer",
-                    verification,
-                    result_type=AnswerResult,
-                    start_to_close_timeout=timedelta(
-                        seconds=settings.timeout_model_activity_seconds
-                    ),
-                    schedule_to_close_timeout=timedelta(
-                        seconds=settings.timeout_model_activity_total_seconds
-                    ),
-                    retry_policy=model_retry_policy,
-                )
-                stage.record_cost(
-                    answer.verification.usage_cost_usd if answer.verification else None
-                )
         except BudgetStopped:
             pass
         return await self._finish(answer, budget_report, request, evidences)
@@ -147,13 +122,14 @@ if __name__ == "__main__":
     from temporalio.client import Client
 
     from backend.config import Settings
+    from backend.domains.run_ids import RunIdPrefix
 
     async def main(question: str) -> None:
         client = await Client.connect(Settings().temporal_address)
         result = await client.execute_workflow(
             AnswerWorkflow.run,
             AnswerRequest(question),
-            id=f"kilt-answer-{uuid4()}",
+            id=f"{RunIdPrefix.ANSWER}{uuid4()}",
             task_queue="kilt-answers",
         )
         print(json.dumps(asdict(result), indent=2, ensure_ascii=False))

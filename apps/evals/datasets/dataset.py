@@ -5,9 +5,18 @@ import json
 import re
 from pathlib import Path
 
-from apps.evals.models import EvalCase
+from apps.evals.models import EvalCase, LocalDataset
 
-LOCAL_DATASET = Path(__file__).parent / "kilt-v1/dev.json"
+DATASETS_DIR = Path(__file__).parent
+DEFAULT_LOCAL_DATASET = LocalDataset.KILT_V1
+LOCAL_DATASET = DATASETS_DIR / DEFAULT_LOCAL_DATASET / "dev.json"
+
+
+def local_dataset_path(name: str = DEFAULT_LOCAL_DATASET) -> Path:
+    if name not in tuple(LocalDataset):
+        choices = ", ".join(LocalDataset)
+        raise ValueError(f"Unknown local dataset {name!r}; expected one of {choices}")
+    return DATASETS_DIR / name / "dev.json"
 
 
 def load_cases(path: Path) -> list[EvalCase]:

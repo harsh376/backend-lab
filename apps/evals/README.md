@@ -49,11 +49,6 @@ Use answers.run_evals with limit 5, tags ["page_verified"], timeout 600. Poll an
 }
 ```
 
-To establish a synthesis-only correctness baseline, pass
-`verification_enabled=false` to `run_evals`. Verification defaults to enabled.
-The flag is stored in workflow inputs and experiment metadata; disabling it skips
-both the verifier model call and its budget quote.
-
 For one case:
 
 ```json
@@ -63,7 +58,7 @@ For one case:
 Poll `get_evals` with the returned ID:
 
 ```json
-{"run_id": "kilt-eval-<returned-id>"}
+{"run_id": "eval-<returned-id>"}
 ```
 
 The case limit defaults to `3` for both local and hosted datasets. Pass
@@ -157,7 +152,7 @@ paragraph fits, synthesis abstains without a model call. This can lose evidence
 in unusually large paragraphs and must be checked in the next correctness eval.
 No automatic full-article retry is made, keeping the context bound predictable.
 Selection runs outside the worker event loop, uses no model calls, and is shared
-by budget quoting and generation. Retrieval and citation-only verification remain
+by budget quoting and generation. Retrieval remains
 unchanged; retrieval-to-synthesis Temporal payloads still carry complete articles.
 
 Set `MCP_ANSWER_CONTEXT_MODE=full` for the full-article control. Full mode ignores
@@ -170,9 +165,9 @@ when changing code or configuration:
 docker compose -f compose/mcp.yaml up -d --build agent-worker
 ```
 
-Then use the same cases, retrieval, synthesis/verifier/judge models, and corpus
+Then use the same cases, retrieval, synthesis/judge models, and corpus
 as `answer-top10-003`, with a unique experiment name such as `answer-compact-001`.
-Compare correctness, scored coverage, prompt tokens, synthesis/verification
+Compare correctness, scored coverage, prompt tokens, synthesis
 latencies, and total answer latency. The per-case `elapsed_seconds` measures
 answer execution before the correctness judge; whole eval-case tracing also
 includes judging. Latency and correctness improvements have not yet been measured
@@ -219,7 +214,7 @@ from an `eval_case` observation's input. Leave **expected output empty**. For ex
     "tags": ["citation"]
   },
   "expected_output": null,
-  "metadata": {"original_eval_run_id": "kilt-eval-..."}
+  "metadata": {"original_eval_run_id": "eval-..."}
 }
 ```
 
@@ -261,8 +256,8 @@ saved answers (2026-10-29) flipped verdicts on 4 answers across 3 samples and
 disagreed with hand labels on 5 of 198 judgments; at temperature 0 it was
 deterministic and matched every label. Set `EVAL_JUDGE_TEMPERATURE=` (empty) to
 use the provider default for models that reject temperature overrides, such as
-some OpenAI reasoning models. Synthesis and verification keep their provider
-defaults. Correctness from runs before this change was judged at the model
+some OpenAI reasoning models. Synthesis keeps its provider
+default. Correctness from runs before this change was judged at the model
 default and is not directly comparable.
 
 ## Worker commands
@@ -283,6 +278,12 @@ uv run python -m apps.evals.worker
 
 Dataset build and corpus verification commands: [KILT v1 README](datasets/kilt-v1/README.md).
 
+Local datasets are selected with `dataset` on `run_evals` and
+`run_retrieval_evals`: `kilt-v1` (default) or `musique-v1`, a multi-hop dataset
+answered from its own `musique` Elasticsearch index (`MUSIQUE_INDEX`). Workers
+serve both corpora at once. See the
+[MuSiQue v1 README](datasets/musique-v1/README.md) for the index build.
+
 ## Comparing runs in Langfuse
 
 Temporal owns execution and scoring; Langfuse's experiment runner is not used.
@@ -300,7 +301,7 @@ contribute to the mean.
 Experiment IDs include the Temporal workflow execution ID; case IDs are stable
 across runs. All evaluator observations inherit experiment and item attributes.
 Answer execution continues within the experiment case trace, so Total Cost ($)
-includes answer synthesis, verification, and judge generations. Detailed costs are
+includes answer synthesis and judge generations. Detailed costs are
 available on the individual generation observations in the trace. Costs are not
 emitted as evaluation scores, whose display rounds small USD values.
 Experiment and item baggage travels with the trace context in Temporal payloads
@@ -370,7 +371,7 @@ new tool and persist snapshots in new runs.
 ## Standalone retrieval evaluations
 
 Use `run_retrieval_evals` to measure the production retriever without answer
-synthesis, verification, or a correctness judge. It reuses `load_eval_cases`,
+synthesis or a correctness judge. It reuses `load_eval_cases`,
 including local/hosted dataset selection, `case_id`, tags, rejected-case exclusion,
 and case limits. `run_evals` now scores answer correctness only.
 
@@ -389,7 +390,7 @@ to disable tag filtering. `timeout` bounds each retrieval query and defaults to
 120 seconds. `retrieval_limit` selects articles per query (1–100, default 100),
 independently of the number of eval cases.
 
-Poll **`get_evals`** with the returned `kilt-eval-retrieval-...` ID. Results contain
+Poll **`get_evals`** with the returned `eval-retrieval-...` ID. Results contain
 ranked Wikipedia page IDs, the corpus version, requested article limit, retrieval
 latency (`elapsed_seconds`), and `evaluators.retrieval_recall_at_k`.
 `retrieval_summary` reports macro averages and scored-case counts; `coverage`

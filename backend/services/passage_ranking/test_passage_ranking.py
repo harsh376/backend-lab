@@ -2,7 +2,7 @@ import pytest
 
 from backend.config import Settings
 from backend.domains.kilt import ArticleEvidence, Paragraph
-from backend.repositories.kilt_ranking import score_paragraphs
+from backend.repositories.article_ranking import score_paragraphs
 from backend.services.answer_synthesis.answer_synthesis import (
     CompactArticleSynthesisService,
     SynthesisInput,

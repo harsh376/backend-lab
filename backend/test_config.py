@@ -27,8 +27,8 @@ def _clear_env(monkeypatch) -> None:
 
 
 @pytest.mark.parametrize("override", [None, "", "anthropic/judge"])
-@pytest.mark.parametrize("field", ["eval_judge_model", "mcp_verifier_model"])
-def test_model_fallback_resolved_in_settings(monkeypatch, override, field):
+def test_model_fallback_resolved_in_settings(monkeypatch, override):
+    field = "eval_judge_model"
     monkeypatch.setenv("MCP_ANSWER_MODEL", "ollama_chat/answer")
     monkeypatch.delenv(field.upper(), raising=False)
     if override is not None:

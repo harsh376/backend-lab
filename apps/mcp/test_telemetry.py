@@ -67,16 +67,12 @@ async def test_cross_process_context_and_errors(monkeypatch):
         from backend.domains.kilt import ArticleEvidence
 
         paragraph = Paragraph("v:1:0", "v", "1", 0, "Title", "Evidence")
-        activities = AnswerActivities(
-            Mock(
-                asearch_evidences=AsyncMock(
-                    return_value=[
-                        ArticleEvidence("1", "v", "1", "Title", [paragraph.text])
-                    ]
-                )
-            ),
-            ExtractiveSynthesisService(),
+        kilt = Mock(
+            asearch_evidences=AsyncMock(
+                return_value=[ArticleEvidence("1", "v", "1", "Title", [paragraph.text])]
+            )
         )
+        activities = AnswerActivities({"kilt": kilt}, ExtractiveSynthesisService())
         assert (await activities.aretrieve(request))[0].citation_paragraphs() == [
             paragraph
         ]
@@ -84,9 +80,7 @@ async def test_cross_process_context_and_errors(monkeypatch):
             SynthesisInput(request.question, [paragraph], request.trace_context)
         )
         assert not result.abstained
-        activities.kilt_service.asearch_evidences.side_effect = RuntimeError(
-            "unavailable"
-        )
+        kilt.asearch_evidences.side_effect = RuntimeError("unavailable")
         with pytest.raises(RuntimeError, match="unavailable"):
             await activities.aretrieve(request)
         instance.flush()
@@ -119,6 +113,7 @@ async def test_cross_process_context_and_errors(monkeypatch):
                 "wikipedia_id": "1",
                 "title": "Title",
                 "paragraphs": [paragraph.text],
+                "paragraph_ids": None,
             }
         ]
         synthesis = next(s for s in children if s.name == "synthesize_answer")
@@ -193,7 +188,7 @@ async def test_experiment_cost_attribution_survives_temporal_boundary(
     from apps.evals.datasets.dataset import load_cases
     from apps.evals.experiments import experiment_item
     from apps.evals.workflow import EvalCaseRequest
-    from apps.mcp.agent.models import AnswerResult, VerificationInput
+    from apps.mcp.agent.models import AnswerResult
 
     exporter = InMemorySpanExporter()
     instance = Langfuse(
@@ -224,14 +219,7 @@ async def test_experiment_cost_attribution_survives_temporal_boundary(
             span.update(cost_details={"total": 0.4})
         return answer
 
-    async def verify(_):
-        with telemetry.observation("verification", as_type="generation") as span:
-            span.update(cost_details={"total": 0.0182})
-        return answer
-
-    activities = AnswerActivities(
-        Mock(), Mock(synthesize=generate), Mock(verify=verify)
-    )
+    activities = AnswerActivities(Mock(), Mock(synthesize=generate))
     try:
         with (
             telemetry.observation("eval_case"),
@@ -260,10 +248,6 @@ async def test_experiment_cost_attribution_survives_temporal_boundary(
                 SynthesisInput("question", [], request.trace_context)
             )
             assert not baggage.get_all()
-            await activities.averify(
-                VerificationInput("question", answer, request.trace_context)
-            )
-            assert not baggage.get_all()
             with telemetry.observation("unrelated"):
                 pass
         finally:
@@ -283,11 +267,11 @@ async def test_experiment_cost_attribution_survives_temporal_boundary(
             for s in spans
             if s.attributes.get("langfuse.observation.type") == "generation"
         ]
-        assert {s.name for s in generations} == {"synthesis", "verification", "judge"}
+        assert {s.name for s in generations} == {"synthesis", "judge"}
         assert sum(
             json.loads(s.attributes["langfuse.observation.cost_details"])["total"]
             for s in generations
-        ) == pytest.approx(0.419)
+        ) == pytest.approx(0.4008)
         unrelated = next(s for s in spans if s.name == "unrelated")
         assert "langfuse.experiment.id" not in unrelated.attributes
     finally:
@@ -466,7 +450,7 @@ async def test_chat_sessions_propagate_without_leaking(monkeypatch):
         return await server.answer("question")
 
     async def poll(ctx):
-        return await server.get_answer("kilt-answer-test")
+        return await server.get_answer("answer-test")
 
     try:
         for chat_id in ["chat-a", "chat-b", "chat-a"]:
@@ -484,7 +468,7 @@ async def test_chat_sessions_propagate_without_leaking(monkeypatch):
                 )
             )[0]
             activities = AnswerActivities(
-                Mock(asearch_evidences=AsyncMock(return_value=[])),
+                {"kilt": Mock(asearch_evidences=AsyncMock(return_value=[]))},
                 ExtractiveSynthesisService(),
             )
             await activities.aretrieve(request)
@@ -571,7 +555,8 @@ async def test_eval_tools_enrich_sdk_root_spans(monkeypatch):
             "timeout": None,
             "experiment_name": None,
             "hosted_dataset": None,
-            "verification_enabled": True,
+            "dataset": "kilt-v1",
+            "strategy": "pipeline",
         }
         assert (
             json.loads(submission.attributes["langfuse.observation.output"]) == started

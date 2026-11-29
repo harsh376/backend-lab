@@ -27,6 +27,8 @@ class ArticleEvidence:
     wikipedia_id: str
     title: str
     paragraphs: list[str]
+    # When set, only these positions are offered to synthesis (oracle runs).
+    paragraph_ids: list[int] | None = None
 
     def citation_paragraphs(self) -> list[Paragraph]:
         return [
@@ -39,6 +41,7 @@ class ArticleEvidence:
                 text,
             )
             for i, text in enumerate(self.paragraphs)
+            if self.paragraph_ids is None or i in self.paragraph_ids
         ]
 
 

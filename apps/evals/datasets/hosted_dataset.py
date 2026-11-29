@@ -21,6 +21,7 @@ from apps.evals.evaluators.retrieval import RETRIEVAL_METRICS, summarize_retriev
 from apps.evals.models import EvalCase, EvalRunResponse, EvalSource
 from apps.evals.workflow import EvalRunRequest
 from backend.config import Settings
+from backend.domains.run_ids import RunIdPrefix, has_prefix
 
 OPERATORS = {
     "eq": operator.eq,
@@ -299,7 +300,7 @@ class HostedDatasetService:
         return {**exported, "eval_name": eval_name, "run_id": run_id}
 
     async def read_eval(self, run_id: str) -> EvalRunResponse:
-        if not run_id.startswith("kilt-eval-"):
+        if not has_prefix(run_id, RunIdPrefix.EVAL):
             raise ValueError("invalid eval run ID")
         client = await Client.connect(
             Settings().temporal_address, data_converter=pydantic_data_converter
@@ -309,7 +310,7 @@ class HostedDatasetService:
         result: EvalRunResponse = {"run_id": run_id, "status": description.status.name}
         if description.status == WorkflowExecutionStatus.COMPLETED:
             result["results"] = await handle.result()
-            retrieval_run = run_id.startswith("kilt-eval-retrieval-")
+            retrieval_run = has_prefix(run_id, RunIdPrefix.RETRIEVAL_EVAL)
             if not retrieval_run:
                 result["summary"] = summarize_answers(result["results"])
             if retrieval_run or any(
@@ -357,7 +358,7 @@ class HostedDatasetService:
         )
         matches = set()
         async for execution in client.list_workflows("WorkflowType = 'EvalWorkflow'"):
-            if not execution.id.startswith("kilt-eval-"):
+            if not has_prefix(execution.id, RunIdPrefix.EVAL):
                 continue
             memo = await execution.memo()
             if "eval_name" in memo:

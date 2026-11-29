@@ -67,3 +67,26 @@ async def test_candidates_include_articles_without_matching_paragraphs():
     assert [e.wikipedia_id for e in evidences] == ["123", "456"]
     assert [e.paragraphs for e in evidences] == [["cats"], ["dogs"]]
     repository.aget_article.assert_not_awaited()
+
+
+async def test_gold_evidences_blank_other_paragraphs_and_keep_ids():
+    from backend.domains.kilt import KiltArticle
+
+    repository = AsyncMock()
+    repository.corpus_version = "musique"
+    repository.aget_article.side_effect = lambda article_id: KiltArticle(
+        id=article_id,
+        wikipedia_id=article_id,
+        title=article_id.upper(),
+        paragraphs=("Title", "one", "two", "three"),
+    )
+    evidences = await KiltService(repository).agold_evidences(
+        [("b", 2), ("a", 1), ("b", 3)]
+    )
+    assert [e.article_id for e in evidences] == ["b", "a"]
+    assert evidences[0].paragraphs == ["", "", "two", "three"]
+    assert evidences[1].paragraphs == ["", "one", "", ""]
+    with pytest.raises(ValueError, match="out of range"):
+        await KiltService(repository).agold_evidences([("a", 4)])
+    with pytest.raises(ValueError):
+        await KiltService(repository).agold_evidences([])

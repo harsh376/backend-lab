@@ -65,8 +65,8 @@ Codex submits the equivalent of:
 retrieved article is returned as one `ArticleEvidence` in a list and supplied
 in full to synthesis, grouped into its original
 paragraphs. Section headings, empty paragraphs, and paragraph IDs are preserved;
-there is no paragraph-overlap scoring or second selection cutoff. Citations and
-verification continue to use the original paragraph IDs. Large inputs may exceed
+there is no paragraph-overlap scoring or second selection cutoff. Citations use the
+original paragraph IDs. Large inputs may exceed
 the model context window; articles are not silently truncated.
 
 ## Per-answer model budget

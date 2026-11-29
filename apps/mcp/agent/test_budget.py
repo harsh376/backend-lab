@@ -14,7 +14,6 @@ from backend.services.answer_synthesis.answer_synthesis import (
     AnswerResult,
     Paragraph,
     SynthesisResponse,
-    VerificationResult,
 )
 
 
@@ -28,7 +27,7 @@ def test_reservation_releases_unused_funds_and_reports_overrun():
     report = BudgetReport(0.1)
     assert report.reserve("synthesis", Reservation("model", 10, 0.08))
     assert report.reconcile(0.02)
-    assert report.reserve("verification", Reservation("model", 10, 0.08))
+    assert report.reserve("second", Reservation("model", 10, 0.08))
     assert report.reconcile(0.09)
     assert report.stop_reason is None
     assert report.overrun_usd == pytest.approx(0.01)
@@ -39,10 +38,10 @@ def test_reservation_releases_unused_funds_and_reports_overrun():
     "limit,synthesis_cost,failure,expected,dispatched",
     [
         (0.01, 0.02, False, "insufficient_budget", []),
-        (0.07, 0.04, False, "insufficient_budget", ["synthesize_answer"]),
-        (0.1, 0.02, False, None, ["synthesize_answer", "verify_answer"]),
+        (0.1, 0.02, False, None, ["synthesize_answer"]),
         (0.1, None, False, "unknown_cost", ["synthesize_answer"]),
-        (0.1, 0.11, False, "insufficient_budget", ["synthesize_answer"]),
+        # An overrun on the only model call keeps the answer it paid for.
+        (0.1, 0.11, False, None, ["synthesize_answer"]),
         (0.1, 0.02, True, "unknown_provider_outcome", ["synthesize_answer"]),
     ],
 )
@@ -77,10 +76,6 @@ async def test_workflow_budget(
                 activity_type=name,
                 activity_id="call",
                 retry_state=None,
-            )
-        if name == "verify_answer":
-            candidate.verification = VerificationResult(
-                True, "supported", "provider", "model", usage_cost_usd=0.01
             )
         return candidate
 
@@ -280,51 +275,13 @@ async def test_unlimited_scope_skips_quotes_and_preserves_activity_failure(monke
     execute.assert_not_awaited()
 
 
-async def test_final_verification_overrun_preserves_verified_answer(monkeypatch):
-    paragraph = Paragraph("v:1:0", "v", "1", 0, "Title", "Evidence")
-    candidate = AnswerResult("answer", "explanation", [paragraph], usage_cost_usd=0.02)
-    verified = AnswerResult(
-        "answer",
-        "explanation",
-        [paragraph],
-        usage_cost_usd=0.02,
-        verification=VerificationResult(
-            True, "supported", "provider", "model", usage_cost_usd=0.09
-        ),
-    )
-    execute = AsyncMock(
-        side_effect=[
-            [ArticleEvidence("1", "v", "1", "Title", [paragraph.text])],
-            Reservation("model", 10, 0.04),
-            candidate,
-            Reservation("model", 10, 0.04),
-            verified,
-            None,
-        ]
-    )
-    monkeypatch.setattr(module.workflow, "execute_activity", execute)
-    result = await module.AnswerWorkflow().run(AnswerRequest("q", budget_usd=0.1))
-    assert not result.abstained
-    assert result.short_answer == "answer"
-    assert result.citations == [paragraph]
-    assert result.verification.supported
-    assert result.budget.stop_reason is None
-    assert result.budget.overrun_usd == pytest.approx(0.01)
-    assert result.budget.entries[-1].status == "reservation_overrun"
-    assert result.budget.entries[-1].usage_cost_usd == 0.09
-    converter = DataConverter.default
-    assert await converter.decode(await converter.encode([result]), [AnswerResult]) == [
-        result
-    ]
-
-
 async def test_computed_overrun_is_returned_by_mcp(monkeypatch):
     from temporalio.client import WorkflowExecutionStatus
 
     from apps.mcp import server
 
     report = BudgetReport(0.1)
-    report.reserve("verification", Reservation("model", 10, 0.08))
+    report.reserve("synthesis", Reservation("model", 10, 0.08))
     assert report.overrun_usd == 0
     report.reconcile(0.12)
     answer = AnswerResult("answer", "explanation", budget=report)
@@ -335,7 +292,7 @@ async def test_computed_overrun_is_returned_by_mcp(monkeypatch):
     client = Mock()
     client.get_workflow_handle.return_value = handle
     monkeypatch.setattr(server, "temporal_client", AsyncMock(return_value=client))
-    result = await server.get_answer("kilt-answer-test")
+    result = await server.get_answer("answer-test")
     assert result["result"]["budget"]["overrun_usd"] == pytest.approx(0.02)
 
 
@@ -348,7 +305,7 @@ async def test_final_result_span_contains_reconciled_budget_and_trace(monkeypatc
     from apps.mcp.agent.models import FinalAnswerInput, FinalAnswerOutput
 
     report = BudgetReport(0.1)
-    report.reserve("verification", Reservation("model", 10, 0.08))
+    report.reserve("synthesis", Reservation("model", 10, 0.08))
     report.reconcile(0.12)
     trace_context = {"trace_id": "a" * 32, "parent_span_id": "b" * 16}
     span = Mock()
@@ -396,7 +353,6 @@ async def test_final_result_span_contains_reconciled_budget_and_trace(monkeypatc
         "usage": {"total_tokens": 100},
         "usage_cost_usd": 0.01,
     }
-    assert result["verification"] is None
     assert result["total_cost_usd"] == 0.01
     assert "usage_cost_usd" not in result
     assert result["short_answer"] == "answer"
@@ -404,21 +360,8 @@ async def test_final_result_span_contains_reconciled_budget_and_trace(monkeypatc
 
 
 @pytest.mark.parametrize("budget_limit", [None, 0.1])
-@pytest.mark.parametrize(
-    ("synthesis_cost", "verification_cost", "has_verification", "expected"),
-    [
-        (0.02, 0.03, True, 0.05),
-        (0.02, None, False, 0.02),
-        (0.0, 0.0, True, 0.0),
-        (None, 0.03, True, 0.03),
-        (0.02, None, True, 0.02),
-        (None, None, True, None),
-        (None, None, False, None),
-    ],
-)
-async def test_final_result_total_cost(
-    budget_limit, synthesis_cost, verification_cost, has_verification, expected
-):
+@pytest.mark.parametrize("synthesis_cost", [0.02, 0.0, None])
+async def test_final_result_total_cost(budget_limit, synthesis_cost):
     from apps.mcp.agent.activities import AnswerActivities
     from apps.mcp.agent.models import FinalAnswerInput
 
@@ -426,75 +369,10 @@ async def test_final_result_total_cost(
         "answer",
         "explanation",
         usage_cost_usd=synthesis_cost,
-        verification=(
-            VerificationResult(
-                True,
-                "supported",
-                "provider",
-                "model",
-                usage_cost_usd=verification_cost,
-            )
-            if has_verification
-            else None
-        ),
         budget=BudgetReport(budget_limit) if budget_limit is not None else None,
     )
     result = await AnswerActivities(Mock(), Mock()).arecord_result(
         FinalAnswerInput(answer)
     )
-    if expected is None:
-        assert result.total_cost_usd is None
-    else:
-        assert result.total_cost_usd == pytest.approx(expected)
+    assert result.total_cost_usd == synthesis_cost
     assert (result.budget is None) == (budget_limit is None)
-
-
-async def test_final_result_unknown_verification_cost_retains_commitment():
-    from apps.mcp.agent.activities import AnswerActivities
-    from apps.mcp.agent.models import FinalAnswerInput
-
-    report = BudgetReport(0.1)
-    report.reserve("synthesis", Reservation("model", 10, 0.04))
-    report.reconcile(0.02)
-    report.reserve("verification", Reservation("model", 10, 0.03))
-    report.reconcile(None)
-    result = await AnswerActivities(Mock(), Mock()).arecord_result(
-        FinalAnswerInput(
-            AnswerResult("", "stopped", usage_cost_usd=0.02, budget=report)
-        )
-    )
-    assert result.total_cost_usd == pytest.approx(0.02)
-    assert result.budget.committed_usd == pytest.approx(0.05)
-
-
-async def test_disabled_verification_skips_quote_and_budget_charge(monkeypatch):
-    paragraph = Paragraph("v:1:0", "v", "1", 0, "Title", "Evidence")
-    candidate = AnswerResult("answer", "explanation", [paragraph], usage_cost_usd=0.02)
-    calls = []
-
-    async def execute(name, data, **kwargs):
-        calls.append(name)
-        if name == "retrieve_answer_evidence":
-            return [ArticleEvidence("1", "v", "1", "Title", [paragraph.text])]
-        if name == "quote_synthesis":
-            return Reservation("model", 10, 0.04)
-        if name == "synthesize_answer":
-            return candidate
-        if name == "record_answer_result":
-            return None
-        raise AssertionError(f"Unexpected activity: {name}")
-
-    monkeypatch.setattr(module.workflow, "execute_activity", execute)
-    result = await module.AnswerWorkflow().run(
-        AnswerRequest("question", budget_usd=0.1, verification_enabled=False)
-    )
-    assert calls == [
-        "retrieve_answer_evidence",
-        "quote_synthesis",
-        "synthesize_answer",
-        "record_answer_result",
-    ]
-    assert result.verification is None
-    assert not result.abstained
-    assert result.budget.committed_usd == 0.02
-    assert [entry.stage for entry in result.budget.entries] == ["synthesis"]

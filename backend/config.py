@@ -14,6 +14,7 @@ from pydantic import (
 from pydantic_settings import SettingsConfigDict
 
 from backend.db.config import DatabaseSettings
+from backend.domains.indexes import IndexName
 
 
 class Settings(DatabaseSettings):
@@ -105,7 +106,8 @@ class Settings(DatabaseSettings):
 
     temporal_address: str = "localhost:7233"
     elasticsearch_url: str = "http://localhost:9200"
-    kilt_index: str = "kilt"
+    kilt_index: str = IndexName.KILT
+    musique_index: str = IndexName.MUSIQUE
 
     mcp_answer_model: str = "openai/gpt-5.6-terra"
     mcp_answer_max_tokens: PositiveInt = 1024
@@ -113,7 +115,6 @@ class Settings(DatabaseSettings):
     mcp_answer_context_max_tokens: PositiveInt = 5000
     mcp_answer_context_max_paragraphs: PositiveInt = 12
     mcp_answer_passage_ranker: Literal["bm25"] = "bm25"
-    mcp_verifier_model: str = ""
     eval_judge_model: str = ""
     # Deterministic judging; empty uses the provider default for models that
     # reject temperature overrides.
@@ -140,7 +141,7 @@ class Settings(DatabaseSettings):
     def empty_temperature_uses_provider_default(cls, value):
         return None if value == "" else value
 
-    @field_validator("eval_judge_model", "mcp_verifier_model", mode="before")
+    @field_validator("eval_judge_model", mode="before")
     @classmethod
     def resolve_answer_model_fallback(cls, value, info: ValidationInfo) -> str:
         return value or info.data["mcp_answer_model"]

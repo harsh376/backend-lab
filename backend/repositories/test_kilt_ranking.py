@@ -2,12 +2,8 @@ from copy import deepcopy
 
 import pytest
 
-from backend.repositories.kilt_ranking import (
-    fuse_rankings,
-    rank_passages,
-    related_titles,
-    words,
-)
+from backend.repositories.article_ranking import fuse_rankings, rank_passages, words
+from backend.repositories.kilt_ranking import related_titles
 
 
 def hit(article_id, text, title="Article", anchors=()):

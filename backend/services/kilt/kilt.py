@@ -7,9 +7,14 @@ from itertools import islice
 
 from backend.domains.kilt import ArticleEvidence
 from backend.repositories.kilt import KiltRepository
+from backend.services.evidence import (
+    EvidenceService,
+    gold_evidence,
+    group_gold_paragraphs,
+)
 
 
-class KiltService:
+class KiltService(EvidenceService):
     def __init__(self, repository: KiltRepository):
         self._repository = repository
 
@@ -69,6 +74,25 @@ class KiltService:
             )
             for article in articles
         ]
+
+    async def agold_evidences(
+        self, paragraphs: list[tuple[str, int]]
+    ) -> list[ArticleEvidence]:
+        """Return the given articles with every other paragraph blanked."""
+        evidences = []
+        for article_id, keep in group_gold_paragraphs(paragraphs).items():
+            article = await self._repository.aget_article(article_id)
+            evidences.append(
+                gold_evidence(
+                    article_id=article.id,
+                    source_id=article.wikipedia_id,
+                    title=article.title,
+                    paragraphs=article.paragraphs,
+                    keep=keep,
+                    corpus_version=self._repository.corpus_version,
+                )
+            )
+        return evidences
 
     @staticmethod
     def _validate_search(query: str, limit: int) -> None:

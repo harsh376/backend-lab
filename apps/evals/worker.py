@@ -15,11 +15,10 @@ from apps.evals.activities import (
 from apps.evals.workflow import TASK_QUEUE, EvalWorkflow
 from apps.mcp.telemetry import client as telemetry_client
 from backend.config import Settings
-from backend.repositories.kilt import ElasticsearchKiltRepository
 from backend.services.answer_synthesis.answer_synthesis import (
     create_synthesis_service,
 )
-from backend.services.kilt.kilt import KiltService
+from backend.services.corpora import create_evidence_services
 
 
 async def main() -> None:
@@ -31,7 +30,7 @@ async def main() -> None:
         # Passage recall scores the input the answer worker's synthesis receives,
         # so context settings must match the answer worker's.
         retrieval = RetrievalEvalActivities(
-            KiltService(ElasticsearchKiltRepository(es, settings.kilt_index)),
+            create_evidence_services(es, settings),
             create_synthesis_service(settings),
         )
         worker = Worker(

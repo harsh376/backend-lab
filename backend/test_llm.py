@@ -8,30 +8,20 @@ import pytest
 
 from backend.llm import LiteLLMStructuredModel, StructuredCompletion
 from backend.services.answer_synthesis.answer_synthesis import (
-    AnswerResult,
     FullArticleSynthesisService,
     Paragraph,
     SynthesisInput,
 )
-from backend.services.answer_verification.answer_verification import (
-    LiteLLMVerification,
-    VerificationInput,
-)
 
 
-@pytest.mark.parametrize("verification", [False, True])
-async def test_injected_model(verification):
+async def test_injected_model():
     paragraph = Paragraph("v:1:0", "v", "1", 0, "Magazine", "It began in 1844.")
-    content = (
-        {"supported": True, "reason": "The paragraph gives 1844."}
-        if verification
-        else {
-            "short_answer": "1844",
-            "explanation": "It began in 1844.",
-            "citation_ids": [paragraph.paragraph_ref],
-            "abstained": False,
-        }
-    )
+    content = {
+        "short_answer": "1844",
+        "explanation": "It began in 1844.",
+        "citation_ids": [paragraph.paragraph_ref],
+        "abstained": False,
+    }
     response = litellm.ModelResponse(
         choices=[
             {
@@ -44,25 +34,12 @@ async def test_injected_model(verification):
         provider="fake",
         model="fake/model",
         complete=AsyncMock(
-            return_value=StructuredCompletion(
-                response,
-                {"total_tokens": 10},
-                0.001,
-            )
+            return_value=StructuredCompletion(response, {"total_tokens": 10}, 0.001)
         ),
     )
-    if verification:
-        adapter = LiteLLMVerification(model=model)
-        result = await adapter.verify(
-            VerificationInput(
-                "When?", AnswerResult("1844", "It began in 1844.", [paragraph])
-            )
-        )
-        assert result.supported
-    else:
-        adapter = FullArticleSynthesisService(model=model)
-        result = await adapter.synthesize(SynthesisInput("When?", [paragraph]))
-        assert result.short_answer == "1844"
+    adapter = FullArticleSynthesisService(model=model)
+    result = await adapter.synthesize(SynthesisInput("When?", [paragraph]))
+    assert result.short_answer == "1844"
     assert adapter.model is model
     assert not isinstance(adapter, LiteLLMStructuredModel)
     assert result.provider == "fake"
@@ -70,9 +47,7 @@ async def test_injected_model(verification):
     assert result.usage == {"total_tokens": 10}
     assert result.usage_cost_usd == 0.001
     model.complete.assert_awaited_once()
-    assert model.complete.call_args.kwargs["schema_name"] == (
-        "evidence_verification" if verification else "evidence_answer"
-    )
+    assert model.complete.call_args.kwargs["schema_name"] == "evidence_answer"
 
 
 async def test_ollama_translation_without_cloud_credentials(monkeypatch):

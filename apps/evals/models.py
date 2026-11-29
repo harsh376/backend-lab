@@ -6,6 +6,8 @@ from typing import Any, Literal, NotRequired, TypedDict
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from backend.domains.indexes import IndexName
+
 type RetrievalSummary = dict[str, float | int | None]
 
 
@@ -23,6 +25,26 @@ class EvalRunResponse(TypedDict):
     results: NotRequired[list[dict]]
     summary: NotRequired[AnswerSummary]
     retrieval_summary: NotRequired[RetrievalSummary]
+
+
+class EvalType(StrEnum):
+    ANSWER = "answer"
+    RETRIEVAL = "retrieval"
+
+
+class Strategy(StrEnum):
+    """How an answer eval gets its evidence."""
+
+    PIPELINE = "pipeline"
+    # Answer from each case's first gold evidence set, skipping search.
+    ORACLE = "oracle"
+
+
+class LocalDataset(StrEnum):
+    """Bundled datasets, each a directory holding dev.json and manifest.json."""
+
+    KILT_V1 = "kilt-v1"
+    MUSIQUE_V1 = "musique-v1"
 
 
 class VerificationTag(StrEnum):
@@ -78,6 +100,13 @@ class EvalCase(BaseModel):
     source: EvalSource
     accepted_answers: list[str]
     answerable: bool
+    corpus: IndexName = Field(
+        default=IndexName.KILT,
+        description=(
+            "Corpus the evidence IDs refer to. It travels with the case, so hosted "
+            "copies are answered from the same index."
+        ),
+    )
     evidence_sets: list[list[Evidence]]
     tags: list[str] = Field(
         default_factory=list,

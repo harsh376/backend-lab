@@ -1,3 +1,5 @@
+from collections.abc import Mapping
+
 from temporalio import activity
 from temporalio.exceptions import ApplicationError
 
@@ -17,43 +19,33 @@ from backend.llm import ModelProviderError
 from backend.services.answer_synthesis.answer_synthesis import (
     AnswerSynthesisService,
 )
-from backend.services.answer_verification.answer_verification import (
-    AnswerVerificationService,
-    VerificationInput,
-    VerificationResponse,
-)
-from backend.services.kilt.kilt import KiltService
+from backend.services.evidence import EvidenceService
 
 
 class AnswerActivities:
     def __init__(
         self,
-        kilt_service: KiltService,
+        evidence_services: Mapping[str, EvidenceService],
         synthesis_service: AnswerSynthesisService,
-        verification_service: AnswerVerificationService | None = None,
     ):
-        self.kilt_service = kilt_service
+        self.evidence_services = evidence_services
         self.synthesis_service = synthesis_service
-        self.verification_service = verification_service
 
     @activity.defn(name="retrieve_answer_evidence")
     @observe(as_type="retriever")
     async def aretrieve(self, request: AnswerRequest) -> list[ArticleEvidence]:
         request.validate()
-        return await self.kilt_service.asearch_evidences(
-            request.question, request.limit
-        )
+        service = self.evidence_services[request.corpus]
+        if request.gold_paragraphs is not None:
+            return await service.agold_evidences(
+                [tuple(pair) for pair in request.gold_paragraphs]
+            )
+        return await service.asearch_evidences(request.question, request.limit)
 
     @activity.defn(name="quote_synthesis")
     @observe()
     async def aquote_synthesis(self, data: SynthesisInput) -> Reservation:
         return await self.synthesis_service.quote(data)
-
-    @activity.defn(name="quote_verification")
-    @observe()
-    async def aquote_verification(self, data: VerificationInput) -> Reservation:
-        adapter = self.verification_service.adapter
-        return adapter.model.quote(adapter._build_messages(data), VerificationResponse)
 
     @activity.defn(name="synthesize_answer")
     @observe()
@@ -68,31 +60,11 @@ class AnswerActivities:
         finally:
             current_reservation.reset(token)
 
-    @activity.defn(name="verify_answer")
-    @observe()
-    async def averify(self, data: VerificationInput) -> AnswerResult:
-        if self.verification_service is None:
-            raise ApplicationError("Verifier is not configured.", non_retryable=True)
-        token = current_reservation.set(data.reservation)
-        try:
-            return await self.verification_service.verify(data)
-        except ModelProviderError as error:
-            raise ApplicationError(
-                str(error), type=error.error_type, non_retryable=True
-            ) from None
-        finally:
-            current_reservation.reset(token)
-
     @activity.defn(name="record_answer_result")
     @observe()
     async def arecord_result(self, data: FinalAnswerInput) -> FinalAnswerOutput:
         answer = data.answer
         budget = answer.budget
-        costs = [answer.usage_cost_usd]
-        if answer.verification is not None:
-            costs.append(answer.verification.usage_cost_usd)
-        known_costs = [cost for cost in costs if cost is not None]
-        total_cost_usd = sum(known_costs) if known_costs else None
         return FinalAnswerOutput(
             short_answer=answer.short_answer,
             explanation=answer.explanation,
@@ -104,8 +76,7 @@ class AnswerActivities:
                 usage=answer.usage,
                 usage_cost_usd=answer.usage_cost_usd,
             ),
-            verification=answer.verification,
-            total_cost_usd=total_cost_usd,
+            total_cost_usd=answer.usage_cost_usd,
             budget=(
                 FinalBudgetOutput(
                     limit_usd=budget.limit_usd,

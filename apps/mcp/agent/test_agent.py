@@ -13,6 +13,7 @@ from apps.mcp.agent.models import (
     SynthesisInput,
 )
 from backend.config import Settings
+from backend.domains.indexes import IndexName
 from backend.repositories.kilt import ElasticsearchKiltRepository
 from backend.services.answer_synthesis.answer_synthesis import (
     AnswerSynthesisService,
@@ -82,17 +83,38 @@ async def test_temporal_result_round_trip():
     assert await converter.decode(payloads, [AnswerResult]) == [result]
 
 
+async def test_gold_paragraphs_round_trip_and_skip_search():
+    from unittest.mock import AsyncMock
+
+    from apps.mcp.agent.activities import AnswerActivities
+
+    request = AnswerRequest("q", gold_paragraphs=[("a", 1), ("b", 2)], corpus="musique")
+    converter = DataConverter.default
+    payloads = await converter.encode([request])
+    (decoded,) = await converter.decode(payloads, [AnswerRequest])
+    assert decoded.corpus is IndexName.MUSIQUE
+    kilt = AsyncMock()
+    musique = AsyncMock()
+    await AnswerActivities({"kilt": kilt, "musique": musique}, AsyncMock()).aretrieve(
+        decoded
+    )
+    musique.agold_evidences.assert_awaited_once_with([("a", 1), ("b", 2)])
+    musique.asearch_evidences.assert_not_awaited()
+    kilt.agold_evidences.assert_not_awaited()
+    with pytest.raises(ValueError):
+        AnswerRequest("q", gold_paragraphs=[]).validate()
+    with pytest.raises(ValueError, match="corpus"):
+        AnswerRequest("q", corpus="hotpot").validate()
+
+
 @pytest.mark.parametrize("question,limit", [(" ", 5), ("q", 0), ("q", 101)])
 def test_request_validation(question, limit):
     with pytest.raises(ValueError):
         AnswerRequest(question, limit).validate()
 
 
-@pytest.mark.parametrize("verification_enabled", [False, True])
 @pytest.mark.parametrize("ceiling,overhead", [(180, 30), (240, 45)])
-async def test_workflow_retrieves_synthesizes_then_verifies(
-    monkeypatch, ceiling, overhead, verification_enabled
-):
+async def test_workflow_retrieves_then_synthesizes(monkeypatch, ceiling, overhead):
     from apps.mcp.agent import workflow as module
 
     p = Paragraph("v:1:0", "v", "1", 0, "Title", "Evidence")
@@ -112,10 +134,6 @@ async def test_workflow_retrieves_synthesizes_then_verifies(
             kwargs["schedule_to_close_timeout"].total_seconds()
             == 3 * (ceiling + overhead) + overhead
         )
-        if name == "verify_answer":
-            assert argument.answer.citations == [p]
-            assert argument.session_id == "codex:chat-a"
-            return argument.answer
         assert argument.citation_paragraphs() == [p]
         assert argument.session_id == "codex:chat-a"
         return await ExtractiveSynthesisService().synthesize(argument)
@@ -125,7 +143,6 @@ async def test_workflow_retrieves_synthesizes_then_verifies(
         AnswerRequest(
             "question",
             session_id="codex:chat-a",
-            verification_enabled=verification_enabled,
             timeout_settings=Settings(
                 timeout_model_request_max_seconds=ceiling,
                 timeout_activity_overhead_seconds=overhead,
@@ -135,7 +152,6 @@ async def test_workflow_retrieves_synthesizes_then_verifies(
     assert calls == [
         "retrieve_answer_evidence",
         "synthesize_answer",
-        *(["verify_answer"] if verification_enabled else []),
         "record_answer_result",
     ]
     assert result.citations == [p]
@@ -166,7 +182,7 @@ async def test_mcp_polling(monkeypatch):
     assert completed["result"]["short_answer"] == "evidence"
 
 
-async def test_workflow_skips_verification_for_abstention(monkeypatch):
+async def test_workflow_returns_abstention(monkeypatch):
     from apps.mcp.agent import workflow as module
 
     candidate = AnswerResult("", "No evidence", abstained=True)

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from backend.config import Settings
 from backend.domains.kilt import Paragraph
-from backend.repositories.kilt_ranking import score_paragraphs
+from backend.repositories.article_ranking import score_paragraphs
 
 
 @dataclass(frozen=True)

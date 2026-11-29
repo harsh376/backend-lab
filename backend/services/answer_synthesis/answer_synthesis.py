@@ -47,16 +47,6 @@ class SynthesisInput:
 
 
 @dataclass
-class VerificationResult:
-    supported: bool
-    reason: str
-    provider: str
-    model: str
-    usage: dict[str, int] = field(default_factory=dict)
-    usage_cost_usd: float | None = None
-
-
-@dataclass
 class AnswerResult:
     short_answer: str
     explanation: str
@@ -66,7 +56,6 @@ class AnswerResult:
     model: str | None = None
     usage: dict[str, int] = field(default_factory=dict)
     usage_cost_usd: float | None = None
-    verification: VerificationResult | None = None
     budget: BudgetReport | None = None
     article_candidates: ArticleCandidates | None = None
 
@@ -77,8 +66,7 @@ class AnswerSynthesisService(ABC):
     async def synthesize(self, data: SynthesisInput) -> AnswerResult:
         result = await self._synthesize(data)
         evidences = {p.paragraph_ref: p for p in data.citation_paragraphs()}
-        # This checks citation identity, not semantic support. A real provider
-        # must add evidence verification before claiming a supported answer.
+        # This checks citation identity, not semantic support.
         if result.abstained:
             return replace(result, short_answer="", citations=[], abstained=True)
         if (
@@ -105,7 +93,7 @@ class AnswerSynthesisService(ABC):
 
 class ExtractiveSynthesisService(AnswerSynthesisService):
     async def _synthesize(self, data: SynthesisInput) -> AnswerResult:
-        """Fake-provider baseline: quote evidence, without claiming verification."""
+        """Fake-provider baseline: quote evidence, without judging support."""
         if not data.citation_paragraphs():
             return AnswerResult(
                 short_answer="",

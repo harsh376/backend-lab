@@ -1,0 +1,1710 @@
+{
+  "dataset": "musique-v1/dev",
+  "corpus": "musique",
+  "corpus_construction": "IRCoT open-domain (musique_ans + musique_full train/dev/test), 139,408 paragraphs, 114,719 articles",
+  "date": "2026-11-28",
+  "answer_model": "ollama_chat/qwen3.8",
+  "judge_model": "ollama_chat/qwen3.8",
+  "judge_temperature": 0,
+  "verification_enabled": false,
+  "retrieval": {
+    "experiment_name": "musique-retrieval-ircot-001",
+    "run_id": "kilt-eval-retrieval-5e8e1a0a-3c3e-45d0-9895-ea5542211fe6",
+    "retrieval_limit": 100,
+    "summary": {
+      "recall@5": 0.41944444444444445,
+      "recall@5_count": 60,
+      "recall@10": 0.4847222222222222,
+      "recall@10_count": 60,
+      "recall@50": 0.55,
+      "recall@50_count": 60,
+      "recall@100": 0.575,
+      "recall@100_count": 60,
+      "passage_recall@5": 0.4152777777777778,
+      "passage_recall@5_count": 60,
+      "passage_recall@10": 0.46111111111111114,
+      "passage_recall@10_count": 60,
+      "passage_recall@50": 0.41388888888888886,
+      "passage_recall@50_count": 60,
+      "passage_recall@100": 0.40138888888888885,
+      "passage_recall@100_count": 60
+    },
+    "coverage": {
+      "total": 60,
+      "completed": 60,
+      "failed": 0,
+      "recall@5_scored": 60,
+      "recall@5_skipped": 0,
+      "recall@10_scored": 60,
+      "recall@10_skipped": 0,
+      "recall@50_scored": 60,
+      "recall@50_skipped": 0,
+      "recall@100_scored": 60,
+      "recall@100_skipped": 0,
+      "passage_recall@5_scored": 60,
+      "passage_recall@5_skipped": 0,
+      "passage_recall@10_scored": 60,
+      "passage_recall@10_skipped": 0,
+      "passage_recall@50_scored": 60,
+      "passage_recall@50_skipped": 0,
+      "passage_recall@100_scored": 60,
+      "passage_recall@100_skipped": 0
+    }
+  },
+  "pipeline": {
+    "experiment_name": "musique-answer-baseline-ircot-no-verifier-001",
+    "run_id": "kilt-eval-baa13951-fe61-4a9a-9da3-9f57096b5ebe",
+    "experiment_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/experiments/results?baseline=d41e08243c8952ebb8c928f208ef2f78",
+    "summary": {
+      "correctness": 0.18333333333333332,
+      "correctness_count": 60
+    },
+    "coverage": {
+      "total": 60,
+      "completed": 60,
+      "failed": 0,
+      "correctness_scored": 60,
+      "correctness_skipped": 0
+    },
+    "cases": [
+      {
+        "case_id": "musique-dev-2hop__66149_85990",
+        "hops": 2,
+        "recall@10": 1.0,
+        "passage_recall@10": 1.0,
+        "gold_page_rank": [
+          1,
+          3
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 15.75,
+        "prompt_tokens": 3115,
+        "answer_trace_id": "f105b0809d1e56cd8c9804aeba02baaa"
+      },
+      {
+        "case_id": "musique-dev-2hop__50936_90973",
+        "hops": 2,
+        "recall@10": 1.0,
+        "passage_recall@10": 1.0,
+        "gold_page_rank": [
+          1,
+          2
+        ],
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Lacey Chabert",
+        "answer_elapsed_seconds": 10.02,
+        "prompt_tokens": 2810,
+        "answer_trace_id": "03ab05392c3055759e693a89996a0c8e"
+      },
+      {
+        "case_id": "musique-dev-2hop__655505_110949",
+        "hops": 2,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          1,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 7.51,
+        "prompt_tokens": 2455,
+        "answer_trace_id": "6db08ded50665c93adb4da52b905ce4f"
+      },
+      {
+        "case_id": "musique-dev-2hop__753260_71701",
+        "hops": 2,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          1,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 6.57,
+        "prompt_tokens": 2014,
+        "answer_trace_id": "31cc842892025f84aec67fe53fc07be4"
+      },
+      {
+        "case_id": "musique-dev-2hop__160292_23241",
+        "hops": 2,
+        "recall@10": 1.0,
+        "passage_recall@10": 1.0,
+        "gold_page_rank": [
+          5,
+          2
+        ],
+        "correctness": 0,
+        "abstained": false,
+        "short_answer": "49.3%",
+        "answer_elapsed_seconds": 10.23,
+        "prompt_tokens": 3072,
+        "answer_trace_id": "0d230d25aef45540860f726a9677efa5"
+      },
+      {
+        "case_id": "musique-dev-2hop__85931_108632",
+        "hops": 2,
+        "recall@10": 1.0,
+        "passage_recall@10": 1.0,
+        "gold_page_rank": [
+          4,
+          9
+        ],
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Mario Puzo",
+        "answer_elapsed_seconds": 6.33,
+        "prompt_tokens": 2010,
+        "answer_trace_id": "7fa0ef5d30935bbeb2d98e6270c7966a"
+      },
+      {
+        "case_id": "musique-dev-2hop__158010_58067",
+        "hops": 2,
+        "recall@10": 0.0,
+        "passage_recall@10": 0.0,
+        "gold_page_rank": [
+          36,
+          73
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 9.68,
+        "prompt_tokens": 2813,
+        "answer_trace_id": "36ec8e3a6fde5c0fbd6ae6b801e6a51f"
+      },
+      {
+        "case_id": "musique-dev-2hop__38229_84500",
+        "hops": 2,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          1,
+          null
+        ],
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "NATO",
+        "answer_elapsed_seconds": 8.52,
+        "prompt_tokens": 2446,
+        "answer_trace_id": "5665834faf1457f2a008cd1554fdbb17"
+      },
+      {
+        "case_id": "musique-dev-2hop__362107_652514",
+        "hops": 2,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          1,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 6.48,
+        "prompt_tokens": 1982,
+        "answer_trace_id": "dca813e8a1675f598360777a0e78b136"
+      },
+      {
+        "case_id": "musique-dev-2hop__142621_225454",
+        "hops": 2,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          1,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 6.94,
+        "prompt_tokens": 2217,
+        "answer_trace_id": "8657341ec7e55f348cc3258cc30926e3"
+      },
+      {
+        "case_id": "musique-dev-2hop__613779_55984",
+        "hops": 2,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          4,
+          13
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 5.63,
+        "prompt_tokens": 1899,
+        "answer_trace_id": "90fb582be8dd553aa594931924c1a243"
+      },
+      {
+        "case_id": "musique-dev-2hop__409884_83837",
+        "hops": 2,
+        "recall@10": 1.0,
+        "passage_recall@10": 1.0,
+        "gold_page_rank": [
+          2,
+          1
+        ],
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Karen Fairchild",
+        "answer_elapsed_seconds": 9.53,
+        "prompt_tokens": 2778,
+        "answer_trace_id": "c43cccec95d3567e9d923ca034f2b786"
+      },
+      {
+        "case_id": "musique-dev-2hop__48481_319887",
+        "hops": 2,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          4,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 6.71,
+        "prompt_tokens": 2022,
+        "answer_trace_id": "cdf0bd62885e52e4b70c85d3e86f0fd2"
+      },
+      {
+        "case_id": "musique-dev-2hop__216256_141338",
+        "hops": 2,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          1,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 8.22,
+        "prompt_tokens": 2441,
+        "answer_trace_id": "d92bffe081975ba880381fef6709f0eb"
+      },
+      {
+        "case_id": "musique-dev-2hop__132854_417697",
+        "hops": 2,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          1,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 7.07,
+        "prompt_tokens": 2664,
+        "answer_trace_id": "cc7d15ef3a9a515ca865060fa24108ad"
+      },
+      {
+        "case_id": "musique-dev-2hop__510647_507085",
+        "hops": 2,
+        "recall@10": 1.0,
+        "passage_recall@10": 1.0,
+        "gold_page_rank": [
+          1,
+          2
+        ],
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "John Crockett",
+        "answer_elapsed_seconds": 5.6,
+        "prompt_tokens": 1693,
+        "answer_trace_id": "863ca9bc1cbd580fae37755d31dffd66"
+      },
+      {
+        "case_id": "musique-dev-2hop__223655_463572",
+        "hops": 2,
+        "recall@10": 1.0,
+        "passage_recall@10": 1.0,
+        "gold_page_rank": [
+          7,
+          2
+        ],
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "MGM Records",
+        "answer_elapsed_seconds": 7.82,
+        "prompt_tokens": 1896,
+        "answer_trace_id": "7ea31c30df1753c3a9b207be35f5852a"
+      },
+      {
+        "case_id": "musique-dev-2hop__507722_124896",
+        "hops": 2,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          1,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 5.6,
+        "prompt_tokens": 1979,
+        "answer_trace_id": "eb02922d0dde506f96777ebf6ab98247"
+      },
+      {
+        "case_id": "musique-dev-2hop__567471_123283",
+        "hops": 2,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          2,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 6.49,
+        "prompt_tokens": 1807,
+        "answer_trace_id": "b3011c6013995abc8c5555b2f584b4dc"
+      },
+      {
+        "case_id": "musique-dev-2hop__57543_158262",
+        "hops": 2,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          8,
+          62
+        ],
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "1848",
+        "answer_elapsed_seconds": 13.71,
+        "prompt_tokens": 3386,
+        "answer_trace_id": "27b947f5e58d5f3ea7b0a1609199b2cd"
+      },
+      {
+        "case_id": "musique-dev-3hop2__782397_467331_162182",
+        "hops": 3,
+        "recall@10": 0.6666666666666666,
+        "passage_recall@10": 0.6666666666666666,
+        "gold_page_rank": [
+          1,
+          2,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 5.73,
+        "prompt_tokens": 1959,
+        "answer_trace_id": "a4690688813c578eb3a1a53a6e468f75"
+      },
+      {
+        "case_id": "musique-dev-3hop1__652852_2053_52946",
+        "hops": 3,
+        "recall@10": 0.3333333333333333,
+        "passage_recall@10": 0.0,
+        "gold_page_rank": [
+          17,
+          12,
+          1
+        ],
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "February 7, 2018",
+        "answer_elapsed_seconds": 10.08,
+        "prompt_tokens": 2292,
+        "answer_trace_id": "51ff6be4ed6d5b2da197aebbe1b568f7"
+      },
+      {
+        "case_id": "musique-dev-3hop1__354480_834494_34053",
+        "hops": 3,
+        "recall@10": 0.3333333333333333,
+        "passage_recall@10": 0.3333333333333333,
+        "gold_page_rank": [
+          1,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 6.01,
+        "prompt_tokens": 1648,
+        "answer_trace_id": "081e415b4f3e598fba1e563bc297b907"
+      },
+      {
+        "case_id": "musique-dev-3hop1__273571_834494_34088",
+        "hops": 3,
+        "recall@10": 0.0,
+        "passage_recall@10": 0.0,
+        "gold_page_rank": [
+          46,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 8.74,
+        "prompt_tokens": 2560,
+        "answer_trace_id": "39a4f27ec3e15d14aa8601900c034829"
+      },
+      {
+        "case_id": "musique-dev-3hop2__304722_423353_63959",
+        "hops": 3,
+        "recall@10": 0.6666666666666666,
+        "passage_recall@10": 0.6666666666666666,
+        "gold_page_rank": [
+          4,
+          3,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 10.46,
+        "prompt_tokens": 3062,
+        "answer_trace_id": "a6924a0334cf5c6394e5c86559b891fd"
+      },
+      {
+        "case_id": "musique-dev-3hop1__691197_15840_36014",
+        "hops": 3,
+        "recall@10": 1.0,
+        "passage_recall@10": 0.6666666666666666,
+        "gold_page_rank": [
+          1,
+          6,
+          10
+        ],
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "five games per year",
+        "answer_elapsed_seconds": 10.5,
+        "prompt_tokens": 2733,
+        "answer_trace_id": "54fed04b58065beaa036b090d08c2a93"
+      },
+      {
+        "case_id": "musique-dev-3hop1__652852_2053_5289",
+        "hops": 3,
+        "recall@10": 0.3333333333333333,
+        "passage_recall@10": 0.3333333333333333,
+        "gold_page_rank": [
+          9,
+          41,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 10.23,
+        "prompt_tokens": 3106,
+        "answer_trace_id": "92c10016bfcc58c1b9def9ada7994de8"
+      },
+      {
+        "case_id": "musique-dev-3hop1__140786_2053_52946",
+        "hops": 3,
+        "recall@10": 0.6666666666666666,
+        "passage_recall@10": 0.6666666666666666,
+        "gold_page_rank": [
+          7,
+          11,
+          1
+        ],
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "February 7, 2018",
+        "answer_elapsed_seconds": 10.83,
+        "prompt_tokens": 2585,
+        "answer_trace_id": "e7d14087ba025fe1af6304a130a1913e"
+      },
+      {
+        "case_id": "musique-dev-3hop1__389955_132457_47686",
+        "hops": 3,
+        "recall@10": 0.3333333333333333,
+        "passage_recall@10": 0.3333333333333333,
+        "gold_page_rank": [
+          1,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 7.48,
+        "prompt_tokens": 2469,
+        "answer_trace_id": "074f529d89fa5418bfee572d732de750"
+      },
+      {
+        "case_id": "musique-dev-3hop1__106313_443779_52195",
+        "hops": 3,
+        "recall@10": 0.6666666666666666,
+        "passage_recall@10": 0.6666666666666666,
+        "gold_page_rank": [
+          2,
+          1,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 9.27,
+        "prompt_tokens": 2492,
+        "answer_trace_id": "80b31070cc6e57d78b0d72ab701eed40"
+      },
+      {
+        "case_id": "musique-dev-3hop1__671542_651917_47686",
+        "hops": 3,
+        "recall@10": 0.3333333333333333,
+        "passage_recall@10": 0.3333333333333333,
+        "gold_page_rank": [
+          3,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 7.27,
+        "prompt_tokens": 2082,
+        "answer_trace_id": "f19026e103fd54f6b85e96467288dd87"
+      },
+      {
+        "case_id": "musique-dev-3hop1__857_846_7795",
+        "hops": 3,
+        "recall@10": 0.0,
+        "passage_recall@10": 0.0,
+        "gold_page_rank": [
+          null,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 11.21,
+        "prompt_tokens": 2988,
+        "answer_trace_id": "5a96f73672ac5b8c914da1b5b39cc01a"
+      },
+      {
+        "case_id": "musique-dev-3hop1__559908_42197_18397",
+        "hops": 3,
+        "recall@10": 0.3333333333333333,
+        "passage_recall@10": 0.3333333333333333,
+        "gold_page_rank": [
+          1,
+          null,
+          15
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 8.49,
+        "prompt_tokens": 2825,
+        "answer_trace_id": "aabda03e9546595283808ce0492dc932"
+      },
+      {
+        "case_id": "musique-dev-3hop2__132957_133292_40768",
+        "hops": 3,
+        "recall@10": 0.6666666666666666,
+        "passage_recall@10": 0.6666666666666666,
+        "gold_page_rank": [
+          2,
+          1,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 6.71,
+        "prompt_tokens": 2405,
+        "answer_trace_id": "9166474bd8c454f6bdefaa8f058d3655"
+      },
+      {
+        "case_id": "musique-dev-3hop1__749581_443779_52195",
+        "hops": 3,
+        "recall@10": 0.6666666666666666,
+        "passage_recall@10": 0.6666666666666666,
+        "gold_page_rank": [
+          2,
+          1,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 8.35,
+        "prompt_tokens": 2454,
+        "answer_trace_id": "4e4233bb7c1a55738afa654d57d4c1df"
+      },
+      {
+        "case_id": "musique-dev-3hop1__79039_131926_90707",
+        "hops": 3,
+        "recall@10": 0.6666666666666666,
+        "passage_recall@10": 0.6666666666666666,
+        "gold_page_rank": [
+          3,
+          null,
+          6
+        ],
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Cairo, Illinois",
+        "answer_elapsed_seconds": 13.5,
+        "prompt_tokens": 2153,
+        "answer_trace_id": "410b6aab5b37559db7e42752869dd949"
+      },
+      {
+        "case_id": "musique-dev-3hop1__132798_40769_64047",
+        "hops": 3,
+        "recall@10": 0.6666666666666666,
+        "passage_recall@10": 0.6666666666666666,
+        "gold_page_rank": [
+          1,
+          null,
+          2
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 8.92,
+        "prompt_tokens": 2609,
+        "answer_trace_id": "269edc0564875888910dea4d0d74afd6"
+      },
+      {
+        "case_id": "musique-dev-3hop2__132957_222979_40768",
+        "hops": 3,
+        "recall@10": 0.3333333333333333,
+        "passage_recall@10": 0.3333333333333333,
+        "gold_page_rank": [
+          1,
+          11,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 8.62,
+        "prompt_tokens": 2621,
+        "answer_trace_id": "9e262d64aff25fc4841b51cd62f4afc4"
+      },
+      {
+        "case_id": "musique-dev-3hop2__304722_398767_63959",
+        "hops": 3,
+        "recall@10": 0.6666666666666666,
+        "passage_recall@10": 0.6666666666666666,
+        "gold_page_rank": [
+          4,
+          1,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 11.23,
+        "prompt_tokens": 3341,
+        "answer_trace_id": "8bdb9b96e4a959d88d796d7c9e15df86"
+      },
+      {
+        "case_id": "musique-dev-3hop2__89854_36497_76291",
+        "hops": 3,
+        "recall@10": 0.0,
+        "passage_recall@10": 0.0,
+        "gold_page_rank": [
+          30,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 21.4,
+        "prompt_tokens": 2811,
+        "answer_trace_id": "39bc0848eee35ad3842534be1a920d26"
+      },
+      {
+        "case_id": "musique-dev-4hop3__275416_24325_125104_10557",
+        "hops": 4,
+        "recall@10": 0.75,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          2,
+          7,
+          1,
+          null
+        ],
+        "correctness": 0,
+        "abstained": false,
+        "short_answer": "Latin",
+        "answer_elapsed_seconds": 13.03,
+        "prompt_tokens": 3101,
+        "answer_trace_id": "90d8148bff905077adfa3095a56aeab3"
+      },
+      {
+        "case_id": "musique-dev-4hop1__443274_17130_70784_79935",
+        "hops": 4,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          3,
+          null,
+          8,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 7.52,
+        "prompt_tokens": 2420,
+        "answer_trace_id": "e0f0cdae65ef52df8143ab5892f19cea"
+      },
+      {
+        "case_id": "musique-dev-4hop1__373866_5186_10659_23296",
+        "hops": 4,
+        "recall@10": 0.25,
+        "passage_recall@10": 0.25,
+        "gold_page_rank": [
+          1,
+          null,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 10.57,
+        "prompt_tokens": 3062,
+        "answer_trace_id": "387bcdd3e25956af9b3609c2e0619f2e"
+      },
+      {
+        "case_id": "musique-dev-4hop3__152056_698586_1926_54362",
+        "hops": 4,
+        "recall@10": 0.25,
+        "passage_recall@10": 0.25,
+        "gold_page_rank": [
+          3,
+          null,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 10.1,
+        "prompt_tokens": 2969,
+        "answer_trace_id": "ee7b99946d215b46b0b327703ba78a3f"
+      },
+      {
+        "case_id": "musique-dev-4hop1__199881_378185_282674_759393",
+        "hops": 4,
+        "recall@10": 0.25,
+        "passage_recall@10": 0.25,
+        "gold_page_rank": [
+          1,
+          null,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 6.32,
+        "prompt_tokens": 1797,
+        "answer_trace_id": "af3cf78a2ccc5e0baabddcbc09f5c393"
+      },
+      {
+        "case_id": "musique-dev-4hop1__105002_17130_70784_61381",
+        "hops": 4,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          1,
+          null,
+          6,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 7.85,
+        "prompt_tokens": 2293,
+        "answer_trace_id": "e906507a640254e6925594e6749611a3"
+      },
+      {
+        "case_id": "musique-dev-4hop2__9988_261673_70784_61381",
+        "hops": 4,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.25,
+        "gold_page_rank": [
+          3,
+          1,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 9.84,
+        "prompt_tokens": 2342,
+        "answer_trace_id": "02a9e7ed77e5533db7fffa00bd795f45"
+      },
+      {
+        "case_id": "musique-dev-4hop1__860115_798482_131926_87157",
+        "hops": 4,
+        "recall@10": 0.25,
+        "passage_recall@10": 0.25,
+        "gold_page_rank": [
+          3,
+          null,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 5.63,
+        "prompt_tokens": 1883,
+        "answer_trace_id": "bd0f3bfaf41c59caa1a3e65384b2860f"
+      },
+      {
+        "case_id": "musique-dev-4hop1__638706_378185_282674_759393",
+        "hops": 4,
+        "recall@10": 0.25,
+        "passage_recall@10": 0.25,
+        "gold_page_rank": [
+          1,
+          null,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 6.91,
+        "prompt_tokens": 1884,
+        "answer_trace_id": "31cb1442328b5e30a190d66952cfd381"
+      },
+      {
+        "case_id": "musique-dev-4hop1__89632_32392_823060_610794",
+        "hops": 4,
+        "recall@10": 0.0,
+        "passage_recall@10": 0.0,
+        "gold_page_rank": [
+          53,
+          null,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 6.91,
+        "prompt_tokens": 2118,
+        "answer_trace_id": "32fdebfa7f995edaa4c8a92b57ecafe8"
+      },
+      {
+        "case_id": "musique-dev-4hop1__571599_49925_13759_736921",
+        "hops": 4,
+        "recall@10": 0.25,
+        "passage_recall@10": 0.25,
+        "gold_page_rank": [
+          1,
+          null,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 7.73,
+        "prompt_tokens": 2005,
+        "answer_trace_id": "49e7abb46cdf5e16af126b1eb34bc888"
+      },
+      {
+        "case_id": "musique-dev-4hop1__178366_229349_66759_75165",
+        "hops": 4,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          4,
+          76,
+          2,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 7.6,
+        "prompt_tokens": 2294,
+        "answer_trace_id": "db1b3f0e4a9852a1b4a68de778a41b8b"
+      },
+      {
+        "case_id": "musique-dev-4hop1__44149_32392_823060_610794",
+        "hops": 4,
+        "recall@10": 0.25,
+        "passage_recall@10": 0.25,
+        "gold_page_rank": [
+          1,
+          null,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 7.18,
+        "prompt_tokens": 2257,
+        "answer_trace_id": "5ef9b25197745975b367e4de14a86ce6"
+      },
+      {
+        "case_id": "musique-dev-4hop1__56270_53706_795904_580996",
+        "hops": 4,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.25,
+        "gold_page_rank": [
+          4,
+          3,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 12.38,
+        "prompt_tokens": 2244,
+        "answer_trace_id": "7484c51bc810577eba086c8a2ddef7d5"
+      },
+      {
+        "case_id": "musique-dev-4hop1__105401_17130_70784_61381",
+        "hops": 4,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          1,
+          null,
+          4,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 9.67,
+        "prompt_tokens": 2610,
+        "answer_trace_id": "c4d8727851c0599780d1e173aecf7dae"
+      },
+      {
+        "case_id": "musique-dev-4hop1__711773_508773_85832_745702",
+        "hops": 4,
+        "recall@10": 0.25,
+        "passage_recall@10": 0.25,
+        "gold_page_rank": [
+          1,
+          null,
+          19,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 8.54,
+        "prompt_tokens": 2484,
+        "answer_trace_id": "f4f3d1604f8754bf96017ee99110b085"
+      },
+      {
+        "case_id": "musique-dev-4hop1__39871_314549_131976_56103",
+        "hops": 4,
+        "recall@10": 0.0,
+        "passage_recall@10": 0.0,
+        "gold_page_rank": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 6.81,
+        "prompt_tokens": 2012,
+        "answer_trace_id": "0b1a1c32edea51849a2d7b00c02337ca"
+      },
+      {
+        "case_id": "musique-dev-4hop3__524186_219173_862998_72134",
+        "hops": 4,
+        "recall@10": 0.5,
+        "passage_recall@10": 0.5,
+        "gold_page_rank": [
+          1,
+          null,
+          2,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 7.01,
+        "prompt_tokens": 1766,
+        "answer_trace_id": "01c249ec40a7595aae4a31030aabd32a"
+      },
+      {
+        "case_id": "musique-dev-4hop1__94201_642284_131926_89261",
+        "hops": 4,
+        "recall@10": 0.25,
+        "passage_recall@10": 0.25,
+        "gold_page_rank": [
+          2,
+          null,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 8.13,
+        "prompt_tokens": 2666,
+        "answer_trace_id": "4a0e5618c3275b328ebfd3a6a825a82f"
+      },
+      {
+        "case_id": "musique-dev-4hop1__129721_32392_823060_610794",
+        "hops": 4,
+        "recall@10": 0.25,
+        "passage_recall@10": 0.25,
+        "gold_page_rank": [
+          1,
+          null,
+          null,
+          null
+        ],
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 5.58,
+        "prompt_tokens": 1666,
+        "answer_trace_id": "437cf3631b375296863b81fe35f1ada2"
+      }
+    ]
+  },
+  "oracle": {
+    "experiment_name": "musique-answer-oracle-ircot-no-verifier-001",
+    "run_id": "kilt-eval-925f652c-bea6-4c70-a91f-e2ab5bab5a83",
+    "experiment_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/experiments/results?baseline=096461a35e87581eac6f1b63804efdaf",
+    "summary": {
+      "correctness": 0.7333333333333333,
+      "correctness_count": 60
+    },
+    "coverage": {
+      "total": 60,
+      "completed": 60,
+      "failed": 0,
+      "correctness_scored": 60,
+      "correctness_skipped": 0
+    },
+    "cases": [
+      {
+        "case_id": "musique-dev-2hop__66149_85990",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Anti-slavery activists, modernizers, ex Whigs, and ex Free Soilers",
+        "answer_elapsed_seconds": 12.11,
+        "prompt_tokens": 582,
+        "answer_trace_id": "75bbf83292f55a179e569fe6636d5c91"
+      },
+      {
+        "case_id": "musique-dev-2hop__50936_90973",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Lacey Chabert",
+        "answer_elapsed_seconds": 3.93,
+        "prompt_tokens": 662,
+        "answer_trace_id": "292b21076b045c469bc8da6953230a3e"
+      },
+      {
+        "case_id": "musique-dev-2hop__655505_110949",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "11 September 1962",
+        "answer_elapsed_seconds": 3.68,
+        "prompt_tokens": 504,
+        "answer_trace_id": "4a1ed8c5f0a0531fbbacad3a19a76767"
+      },
+      {
+        "case_id": "musique-dev-2hop__753260_71701",
+        "hops": 2,
+        "correctness": 0,
+        "abstained": false,
+        "short_answer": "By the end of November",
+        "answer_elapsed_seconds": 3.53,
+        "prompt_tokens": 472,
+        "answer_trace_id": "0a50f22d18b7584fa0df1b1639552540"
+      },
+      {
+        "case_id": "musique-dev-2hop__160292_23241",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "48.8%",
+        "answer_elapsed_seconds": 4.75,
+        "prompt_tokens": 670,
+        "answer_trace_id": "43189b3a8b205193b9801a9eca4aa17f"
+      },
+      {
+        "case_id": "musique-dev-2hop__85931_108632",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Mario Puzo",
+        "answer_elapsed_seconds": 3.6,
+        "prompt_tokens": 574,
+        "answer_trace_id": "bb12a3ff8ecc5f35b589be01877b620f"
+      },
+      {
+        "case_id": "musique-dev-2hop__158010_58067",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "A. P. J. Abdul Kalam",
+        "answer_elapsed_seconds": 8.23,
+        "prompt_tokens": 743,
+        "answer_trace_id": "ec78534ef6955b47a40c3a079750c288"
+      },
+      {
+        "case_id": "musique-dev-2hop__38229_84500",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "North Atlantic Treaty Organization",
+        "answer_elapsed_seconds": 3.69,
+        "prompt_tokens": 553,
+        "answer_trace_id": "aafdc51339a15ef0a402a9b7625b8909"
+      },
+      {
+        "case_id": "musique-dev-2hop__362107_652514",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Knowsley",
+        "answer_elapsed_seconds": 3.03,
+        "prompt_tokens": 511,
+        "answer_trace_id": "6fa007907df45f8cbe207a75cf4de9ef"
+      },
+      {
+        "case_id": "musique-dev-2hop__142621_225454",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Hollywood Records",
+        "answer_elapsed_seconds": 4.84,
+        "prompt_tokens": 627,
+        "answer_trace_id": "39f4bf456ba554b4b7ee8112b6818c49"
+      },
+      {
+        "case_id": "musique-dev-2hop__613779_55984",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Phil Hanseroth",
+        "answer_elapsed_seconds": 3.39,
+        "prompt_tokens": 450,
+        "answer_trace_id": "79bb16d2d0bc516dbb1eecf80ff6ab91"
+      },
+      {
+        "case_id": "musique-dev-2hop__409884_83837",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Luke Bryan and Karen Fairchild",
+        "answer_elapsed_seconds": 3.46,
+        "prompt_tokens": 558,
+        "answer_trace_id": "3b3735947e2e5e1c9f84a7df17065fe2"
+      },
+      {
+        "case_id": "musique-dev-2hop__48481_319887",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "National Institute of Dramatic Art (NIDA) in Sydney",
+        "answer_elapsed_seconds": 7.24,
+        "prompt_tokens": 592,
+        "answer_trace_id": "544353b695485f76ab12cf5a839b515b"
+      },
+      {
+        "case_id": "musique-dev-2hop__216256_141338",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "City University of New York",
+        "answer_elapsed_seconds": 3.76,
+        "prompt_tokens": 595,
+        "answer_trace_id": "e0ef97e091995c1395fb13a4aab7db27"
+      },
+      {
+        "case_id": "musique-dev-2hop__132854_417697",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Nissan Altima",
+        "answer_elapsed_seconds": 3.63,
+        "prompt_tokens": 510,
+        "answer_trace_id": "b40a0f68585c522588562d5527a34019"
+      },
+      {
+        "case_id": "musique-dev-2hop__510647_507085",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "John Crockett",
+        "answer_elapsed_seconds": 4.04,
+        "prompt_tokens": 407,
+        "answer_trace_id": "918ed39179d1588d8e880c653440f1ce"
+      },
+      {
+        "case_id": "musique-dev-2hop__223655_463572",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "MGM Records",
+        "answer_elapsed_seconds": 3.65,
+        "prompt_tokens": 551,
+        "answer_trace_id": "c11a510640d05a2185a98a0e8ef476e1"
+      },
+      {
+        "case_id": "musique-dev-2hop__507722_124896",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Sir Nicholas Bacon",
+        "answer_elapsed_seconds": 3.32,
+        "prompt_tokens": 532,
+        "answer_trace_id": "0f999f00c3de571887018c692eae9bbf"
+      },
+      {
+        "case_id": "musique-dev-2hop__567471_123283",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Clifton College, London, and the United States",
+        "answer_elapsed_seconds": 3.64,
+        "prompt_tokens": 528,
+        "answer_trace_id": "f6e822ce603e5d86b8821459127f7f1f"
+      },
+      {
+        "case_id": "musique-dev-2hop__57543_158262",
+        "hops": 2,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "1848",
+        "answer_elapsed_seconds": 4.15,
+        "prompt_tokens": 664,
+        "answer_trace_id": "68abf71a9e8955d696c8a03217a03ac4"
+      },
+      {
+        "case_id": "musique-dev-3hop2__782397_467331_162182",
+        "hops": 3,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "South Central Coast",
+        "answer_elapsed_seconds": 5.13,
+        "prompt_tokens": 737,
+        "answer_trace_id": "4a4a8e57fb515502ada5d84c5358cc32"
+      },
+      {
+        "case_id": "musique-dev-3hop1__652852_2053_52946",
+        "hops": 3,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "February 7, 2018",
+        "answer_elapsed_seconds": 7.58,
+        "prompt_tokens": 809,
+        "answer_trace_id": "c968f5958cf75bd692225b93ccc3fd4f"
+      },
+      {
+        "case_id": "musique-dev-3hop1__354480_834494_34053",
+        "hops": 3,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "1905",
+        "answer_elapsed_seconds": 5.23,
+        "prompt_tokens": 906,
+        "answer_trace_id": "b3d70db0125e52978c2b3773796cb55a"
+      },
+      {
+        "case_id": "musique-dev-3hop1__273571_834494_34088",
+        "hops": 3,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Tucson",
+        "answer_elapsed_seconds": 4.38,
+        "prompt_tokens": 630,
+        "answer_trace_id": "16ee55e31f1c5cd3b0acb2e7bf31c2a2"
+      },
+      {
+        "case_id": "musique-dev-3hop2__304722_423353_63959",
+        "hops": 3,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "1 December 2010",
+        "answer_elapsed_seconds": 6.5,
+        "prompt_tokens": 1005,
+        "answer_trace_id": "f008ee51af63527ba84b9cd0c9efa1b3"
+      },
+      {
+        "case_id": "musique-dev-3hop1__691197_15840_36014",
+        "hops": 3,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "five games per year",
+        "answer_elapsed_seconds": 4.1,
+        "prompt_tokens": 936,
+        "answer_trace_id": "921065c148eb5bed9cd8dc3bb96babc1"
+      },
+      {
+        "case_id": "musique-dev-3hop1__652852_2053_5289",
+        "hops": 3,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Oriole Records",
+        "answer_elapsed_seconds": 5.52,
+        "prompt_tokens": 701,
+        "answer_trace_id": "0a4e502e45795108b4bb6032e7fd2388"
+      },
+      {
+        "case_id": "musique-dev-3hop1__140786_2053_52946",
+        "hops": 3,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "February 7, 2018",
+        "answer_elapsed_seconds": 5.67,
+        "prompt_tokens": 760,
+        "answer_trace_id": "e6599f47d3c15e55ab8faff14d09806f"
+      },
+      {
+        "case_id": "musique-dev-3hop1__389955_132457_47686",
+        "hops": 3,
+        "correctness": 0,
+        "abstained": false,
+        "short_answer": "610 Bay Street",
+        "answer_elapsed_seconds": 4.48,
+        "prompt_tokens": 704,
+        "answer_trace_id": "157b7acb92265f98a8f838480ccd6655"
+      },
+      {
+        "case_id": "musique-dev-3hop1__106313_443779_52195",
+        "hops": 3,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Francisco Guterres",
+        "answer_elapsed_seconds": 5.91,
+        "prompt_tokens": 1395,
+        "answer_trace_id": "94b1082d14655988821ecf29572729b7"
+      },
+      {
+        "case_id": "musique-dev-3hop1__671542_651917_47686",
+        "hops": 3,
+        "correctness": 0,
+        "abstained": false,
+        "short_answer": "610 Bay Street",
+        "answer_elapsed_seconds": 5.95,
+        "prompt_tokens": 674,
+        "answer_trace_id": "d67760d9e9ee5fd1ade0d96f2d4e03ab"
+      },
+      {
+        "case_id": "musique-dev-3hop1__857_846_7795",
+        "hops": 3,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "8.11 million",
+        "answer_elapsed_seconds": 4.56,
+        "prompt_tokens": 797,
+        "answer_trace_id": "c2263a142f505064a04a474abaa2677c"
+      },
+      {
+        "case_id": "musique-dev-3hop1__559908_42197_18397",
+        "hops": 3,
+        "correctness": 0,
+        "abstained": false,
+        "short_answer": "The Korean War",
+        "answer_elapsed_seconds": 6.66,
+        "prompt_tokens": 1073,
+        "answer_trace_id": "5837b1a7ddef5b34b15fa2ad337a8a58"
+      },
+      {
+        "case_id": "musique-dev-3hop2__132957_133292_40768",
+        "hops": 3,
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 29.7,
+        "prompt_tokens": 848,
+        "answer_trace_id": "7856ad5239d85246a505e0eb8dd9bfba"
+      },
+      {
+        "case_id": "musique-dev-3hop1__749581_443779_52195",
+        "hops": 3,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Francisco Guterres",
+        "answer_elapsed_seconds": 6.69,
+        "prompt_tokens": 1403,
+        "answer_trace_id": "b5a0c47600f15c2bbf413f2671d38f9e"
+      },
+      {
+        "case_id": "musique-dev-3hop1__79039_131926_90707",
+        "hops": 3,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Cairo, Illinois",
+        "answer_elapsed_seconds": 4.84,
+        "prompt_tokens": 729,
+        "answer_trace_id": "4541dd34a8a15d1c88ca4c3402a05cd8"
+      },
+      {
+        "case_id": "musique-dev-3hop1__132798_40769_64047",
+        "hops": 3,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "April 2012",
+        "answer_elapsed_seconds": 5.59,
+        "prompt_tokens": 932,
+        "answer_trace_id": "a4e02c2ffe0d5f4fb0417fb833a08aed"
+      },
+      {
+        "case_id": "musique-dev-3hop2__132957_222979_40768",
+        "hops": 3,
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 29.2,
+        "prompt_tokens": 917,
+        "answer_trace_id": "91f31003f8ee5ffea1f80138e0b0453e"
+      },
+      {
+        "case_id": "musique-dev-3hop2__304722_398767_63959",
+        "hops": 3,
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 17.58,
+        "prompt_tokens": 1154,
+        "answer_trace_id": "9db1201a9fba5e6e9d2870f34a190bd5"
+      },
+      {
+        "case_id": "musique-dev-3hop2__89854_36497_76291",
+        "hops": 3,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "January 2015",
+        "answer_elapsed_seconds": 5.91,
+        "prompt_tokens": 803,
+        "answer_trace_id": "5211165ab3f757e0b2e55536cbc5f9d3"
+      },
+      {
+        "case_id": "musique-dev-4hop3__275416_24325_125104_10557",
+        "hops": 4,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Medieval Latin",
+        "answer_elapsed_seconds": 7.09,
+        "prompt_tokens": 1099,
+        "answer_trace_id": "ec4136bbd3f35fd1b36faf0d6dd4ca06"
+      },
+      {
+        "case_id": "musique-dev-4hop1__443274_17130_70784_79935",
+        "hops": 4,
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 6.15,
+        "prompt_tokens": 1662,
+        "answer_trace_id": "e204d1a74b2e56299b18a3ba2cac10f3"
+      },
+      {
+        "case_id": "musique-dev-4hop1__373866_5186_10659_23296",
+        "hops": 4,
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 31.51,
+        "prompt_tokens": 1150,
+        "answer_trace_id": "c2185a05e6e1572aaf528067098ae495"
+      },
+      {
+        "case_id": "musique-dev-4hop3__152056_698586_1926_54362",
+        "hops": 4,
+        "correctness": 0,
+        "abstained": false,
+        "short_answer": "General William Sherman",
+        "answer_elapsed_seconds": 8.15,
+        "prompt_tokens": 926,
+        "answer_trace_id": "9ecc68f1ebef5ad68293ce32585810c4"
+      },
+      {
+        "case_id": "musique-dev-4hop1__199881_378185_282674_759393",
+        "hops": 4,
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 3.82,
+        "prompt_tokens": 764,
+        "answer_trace_id": "f7020ae47a1d5b0c954b23a353ad2fe0"
+      },
+      {
+        "case_id": "musique-dev-4hop1__105002_17130_70784_61381",
+        "hops": 4,
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 7.56,
+        "prompt_tokens": 1742,
+        "answer_trace_id": "ce6b2658f549527fa86b1c876b7cdf50"
+      },
+      {
+        "case_id": "musique-dev-4hop2__9988_261673_70784_61381",
+        "hops": 4,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "1932",
+        "answer_elapsed_seconds": 6.41,
+        "prompt_tokens": 1160,
+        "answer_trace_id": "88d59c8a1033537389672033142275f2"
+      },
+      {
+        "case_id": "musique-dev-4hop1__860115_798482_131926_87157",
+        "hops": 4,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "South",
+        "answer_elapsed_seconds": 7.07,
+        "prompt_tokens": 1211,
+        "answer_trace_id": "591c7ee09ee55fcaa2a30c0a0e3438e8"
+      },
+      {
+        "case_id": "musique-dev-4hop1__638706_378185_282674_759393",
+        "hops": 4,
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 5.46,
+        "prompt_tokens": 857,
+        "answer_trace_id": "86e11fc6470754dea09d2305b76a2681"
+      },
+      {
+        "case_id": "musique-dev-4hop1__89632_32392_823060_610794",
+        "hops": 4,
+        "correctness": 0,
+        "abstained": false,
+        "short_answer": "South Carolina",
+        "answer_elapsed_seconds": 7.18,
+        "prompt_tokens": 928,
+        "answer_trace_id": "e6913347aea55775bfc15a6b6bdc9a01"
+      },
+      {
+        "case_id": "musique-dev-4hop1__571599_49925_13759_736921",
+        "hops": 4,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "the east of Saxony-Anhalt, Germany",
+        "answer_elapsed_seconds": 5.9,
+        "prompt_tokens": 1305,
+        "answer_trace_id": "eb818f3d2f5557ce9bb2b656f6c1a53f"
+      },
+      {
+        "case_id": "musique-dev-4hop1__178366_229349_66759_75165",
+        "hops": 4,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "1,335,907",
+        "answer_elapsed_seconds": 7.75,
+        "prompt_tokens": 1281,
+        "answer_trace_id": "658ca32a4af05db984ef824a8a3ee511"
+      },
+      {
+        "case_id": "musique-dev-4hop1__44149_32392_823060_610794",
+        "hops": 4,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Richland County",
+        "answer_elapsed_seconds": 6.42,
+        "prompt_tokens": 809,
+        "answer_trace_id": "324b3f55f2cd58cc9f5f09390ac2cd93"
+      },
+      {
+        "case_id": "musique-dev-4hop1__56270_53706_795904_580996",
+        "hops": 4,
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 3.76,
+        "prompt_tokens": 831,
+        "answer_trace_id": "2dc34169ca0c5db5bd6eac65d5985da7"
+      },
+      {
+        "case_id": "musique-dev-4hop1__105401_17130_70784_61381",
+        "hops": 4,
+        "correctness": 0,
+        "abstained": true,
+        "short_answer": "",
+        "answer_elapsed_seconds": 8.04,
+        "prompt_tokens": 1727,
+        "answer_trace_id": "5498ae8fc9ba52089d9dacfb100f12c4"
+      },
+      {
+        "case_id": "musique-dev-4hop1__711773_508773_85832_745702",
+        "hops": 4,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Sebastian Cabot",
+        "answer_elapsed_seconds": 3.96,
+        "prompt_tokens": 833,
+        "answer_trace_id": "c4ccaff5cb235626945ae2e7829eb3bc"
+      },
+      {
+        "case_id": "musique-dev-4hop1__39871_314549_131976_56103",
+        "hops": 4,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "summer or fall",
+        "answer_elapsed_seconds": 5.82,
+        "prompt_tokens": 1052,
+        "answer_trace_id": "0440351d6f5a539a902c297ffe1bed02"
+      },
+      {
+        "case_id": "musique-dev-4hop3__524186_219173_862998_72134",
+        "hops": 4,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "1839",
+        "answer_elapsed_seconds": 6.11,
+        "prompt_tokens": 1105,
+        "answer_trace_id": "a63ee5b8b8bb538a91728d4ba8b2f87d"
+      },
+      {
+        "case_id": "musique-dev-4hop1__94201_642284_131926_89261",
+        "hops": 4,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Mississippi River Delta",
+        "answer_elapsed_seconds": 4.92,
+        "prompt_tokens": 1063,
+        "answer_trace_id": "73944b42a09452869fd955ff91e845d7"
+      },
+      {
+        "case_id": "musique-dev-4hop1__129721_32392_823060_610794",
+        "hops": 4,
+        "correctness": 1,
+        "abstained": false,
+        "short_answer": "Richland County",
+        "answer_elapsed_seconds": 6.17,
+        "prompt_tokens": 848,
+        "answer_trace_id": "1336ec979ea05098808daf38c3850da4"
+      }
+    ]
+  }
+}
