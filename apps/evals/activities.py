@@ -26,7 +26,6 @@ from apps.evals.evaluators.search import (
     evaluate_search,
 )
 from apps.evals.experiments import (
-    case_trace_context,
     experiment_item,
 )
 from apps.evals.models import EvalCase, EvalType, Runtime
@@ -103,7 +102,7 @@ async def load_eval_cases(request: EvalRunRequest) -> list[EvalCase]:
 @activity.defn(name="evaluate_mcp_case")
 @observe(
     "eval_case",
-    trace_context=case_trace_context,
+    trace_context=lambda _: None,
     input=lambda args: args["request"].case.model_dump(mode="json"),
     session_id=lambda args: activity.info().workflow_id,
     metadata=lambda args: {
@@ -115,8 +114,8 @@ async def load_eval_cases(request: EvalRunRequest) -> list[EvalCase]:
 )
 async def evaluate_mcp_case(request: EvalCaseRequest) -> dict:
     case = request.case
-    context = current_context()
     with experiment_item(request) as report:
+        context = current_context()
         result = await _generate_answer(
             case,
             request.timeout,
@@ -321,7 +320,7 @@ class RetrievalEvalActivities:
     @activity.defn(name="evaluate_retrieval_case")
     @observe(
         "retrieval_eval_case",
-        trace_context=case_trace_context,
+        trace_context=lambda _: None,
         input=lambda args: args["request"].case.model_dump(mode="json"),
         session_id=lambda args: activity.info().workflow_id,
         metadata=lambda args: {

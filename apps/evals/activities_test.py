@@ -84,8 +84,7 @@ async def test_eval_trace(monkeypatch, status, score, enabled, evaluator_count):
         )
         == result
     )
-    assert observed["trace_context"] != parent_context
-    assert "parent_span_id" not in observed["trace_context"]
+    assert observed["trace_context"] is None
     evaluate.assert_awaited_once_with(
         case,
         600,
@@ -294,11 +293,11 @@ async def test_decorated_evaluators_are_direct_children(
             "additional_quality",
         }
         root = next(s for s in spans if s.name == "eval_case")
-        # SDK trace-id overrides use a synthetic, unexported parent.
-        assert root.parent is None or root.parent.span_id not in {
-            s.context.span_id for s in spans
-        }
+        assert root.parent is None
         root_id = format(root.context.span_id, "016x")
+        answer_context = activities._generate_answer.await_args.args[2]
+        assert answer_context["parent_span_id"] == root_id
+        assert answer_context["langfuse_experiment_item_root_observation_id"] == root_id
         expected_name = experiment_name or (
             f"eval-run/{activities.activity.info().workflow_run_id}"
         )

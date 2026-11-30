@@ -5,17 +5,12 @@ from opentelemetry import baggage, context
 from apps.evals import experiments
 
 
-def test_execution_and_case_identity(monkeypatch):
+def test_experiment_identity(monkeypatch):
     info = Mock(workflow_id="eval", workflow_run_id="execution", attempt=1)
     monkeypatch.setattr(experiments.activity, "info", lambda: info)
-    request = Mock(case=Mock(case_id="case-one"))
     first = experiments.experiment_id()
-    trace = experiments.case_trace_context({"request": request})
     info.attempt = 2
     assert experiments.experiment_id() == first
-    assert experiments.case_trace_context({"request": request}) == trace
-    request.case.case_id = "case-two"
-    assert experiments.case_trace_context({"request": request}) != trace
     info.workflow_run_id = "another-execution"
     assert experiments.experiment_id() != first
 

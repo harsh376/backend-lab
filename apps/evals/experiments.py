@@ -23,14 +23,6 @@ def experiment_id() -> str:
     return uuid5(NAMESPACE_URL, f"eval/{info.workflow_id}/{info.workflow_run_id}").hex
 
 
-def case_trace_context(args) -> dict[str, str]:
-    return {
-        "trace_id": uuid5(
-            NAMESPACE_URL, f"{experiment_id()}/{args['request'].case.case_id}"
-        ).hex
-    }
-
-
 @contextmanager
 def experiment_item(request):
     """Set root attributes and SDK-readable baggage for evaluator descendants.
