@@ -1,0 +1,96 @@
+{
+  "dataset_version": "musique-v1-train",
+  "schema_version": 1,
+  "corpus": "musique",
+  "corpus_index": "musique",
+  "source": {
+    "dataset": "MuSiQue v1.0",
+    "url": "https://github.com/StonyBrookNLP/musique",
+    "license": "CC BY 4.0",
+    "archive": "musique_v1.0.zip (Google Drive file 1tGdADlNjWFaHLeZZGShh2IRcpO6Lv24h)",
+    "citation": "Trivedi, Balasubramanian, Khot, Sabharwal. 2022. MuSiQue: Multihop Questions via Single-hop Question Composition. TACL 10:539-554. doi:10.1162/tacl_a_00475",
+    "corpus_construction": "IRCoT open-domain corpus (Trivedi et al., ACL 2023, Appendix A, doi:10.18653/v1/2023.acl-long.557): all paragraphs of musique_ans and musique_full train/dev/test questions; 139,408 unique paragraphs here vs 139,416 reported by IRCoT."
+  },
+  "corpus_snapshot": {
+    "name": "musique_v1.0 (musique_ans + musique_full train/dev/test paragraphs, IRCoT open-domain corpus)",
+    "source_files": [
+      {
+        "filename": "musique_ans_v1.0_train.jsonl",
+        "sha256": "83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a",
+        "records": 19938,
+        "paragraphs": 398724
+      },
+      {
+        "filename": "musique_ans_v1.0_dev.jsonl",
+        "sha256": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b",
+        "records": 2417,
+        "paragraphs": 48315
+      },
+      {
+        "filename": "musique_ans_v1.0_test.jsonl",
+        "sha256": "92ee3067957b8ebce885baa71156a7c0c29f3bc72cca04510aef506911dd768f",
+        "records": 2459,
+        "paragraphs": 49155
+      },
+      {
+        "filename": "musique_full_v1.0_train.jsonl",
+        "sha256": "b1cd998f7e0e2838d6fda024e4ad1eb0e7fc3edefdadb0bd9b5b10b0907f2034",
+        "records": 39876,
+        "paragraphs": 797413
+      },
+      {
+        "filename": "musique_full_v1.0_dev.jsonl",
+        "sha256": "8cab31d56a3a1c4ef491b205a8dab3f1ac9c66e472098c6cf1de4e20294f7a4a",
+        "records": 4834,
+        "paragraphs": 96626
+      },
+      {
+        "filename": "musique_full_v1.0_test.jsonl",
+        "sha256": "01d7b0f752bdc1fc98856d605560e021a89be903baeb9daff11adeb7fac61328",
+        "records": 4918,
+        "paragraphs": 98310
+      }
+    ],
+    "paragraph_occurrences": 1488543,
+    "unique_paragraphs": 139408,
+    "documents": 114719,
+    "grouping": "dedupe on (title, whitespace-normalized text); one article per title with zero-based paragraphs in first-seen order across source files",
+    "document_id": "msq- + first 16 hex of sha256(title)"
+  },
+  "files": {
+    "train": "train.json"
+  },
+  "case_counts": {
+    "train": 21
+  },
+  "status": "train_unreviewed",
+  "split_seed": 7,
+  "split_group_key": "group_id",
+  "sampling": {
+    "seed": 7,
+    "method": "one random.Random(seed); for hop counts 2, 3, 4 in order, sort answerable train records by id, shuffle, and take the first per_hop unique normalized questions",
+    "per_hop": 7,
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "sha256": "83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a",
+      "source_record_count": 19938
+    },
+    "strata": {
+      "2-hop": {
+        "eligible": 14376,
+        "selected": 7
+      },
+      "3-hop": {
+        "eligible": 4387,
+        "selected": 7
+      },
+      "4-hop": {
+        "eligible": 1175,
+        "selected": 7
+      }
+    }
+  },
+  "built_at": "2026-11-29T23:37:36+00:00"
+}

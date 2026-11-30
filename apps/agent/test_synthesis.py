@@ -8,10 +8,10 @@ from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from temporalio.exceptions import ApplicationError
 
-from apps.mcp import telemetry
-from apps.mcp.agent.activities import AnswerActivities
-from apps.mcp.agent.models import Paragraph, SynthesisInput
+from apps.agent.models import Paragraph, SynthesisInput
+from apps.agent.runtimes.steps import StepActivities
 from backend.config import Settings
+from backend.observability import tracing
 from backend.services.answer_synthesis.answer_synthesis import (
     create_synthesis_service,
 )
@@ -47,7 +47,7 @@ def completion(monkeypatch, evidence):
     call = AsyncMock(return_value=response)
     monkeypatch.setattr(litellm, "acompletion", call)
     monkeypatch.setattr(litellm, "completion_cost", Mock(return_value=0.001))
-    monkeypatch.setattr(telemetry, "client", lambda: None)
+    monkeypatch.setattr(tracing, "client", lambda: None)
     return call
 
 
@@ -68,13 +68,13 @@ async def test_generation_joins_activity_trace(completion, evidence, monkeypatch
         tracer_provider=provider,
         span_exporter=exporter,
     )
-    monkeypatch.setattr(telemetry, "client", lambda: instance)
+    monkeypatch.setattr(tracing, "client", lambda: instance)
     context = {"trace_id": "a" * 32, "parent_span_id": "b" * 16}
     try:
-        await AnswerActivities(
+        await StepActivities(
             Mock(),
             create_synthesis_service(
-                settings(), observation_factory=telemetry.observation
+                settings(), observation_factory=tracing.observation
             ),
         ).agenerate(SynthesisInput("question", [evidence], context, "codex:chat-a"))
         instance.flush()
@@ -102,7 +102,7 @@ async def test_provider_rejection_becomes_non_retryable_temporal_error(
     completion.side_effect = litellm.AuthenticationError(
         message="sensitive provider message", llm_provider="openai", model="model"
     )
-    activities = AnswerActivities(Mock(), create_synthesis_service(settings()))
+    activities = StepActivities(Mock(), create_synthesis_service(settings()))
     with pytest.raises(ApplicationError) as caught:
         await activities.agenerate(SynthesisInput("question", [evidence]))
     assert caught.value.non_retryable

@@ -12,10 +12,10 @@ from opentelemetry import baggage, context, trace
 from temporalio import activity
 
 from apps.evals.datasets.dataset import DEFAULT_LOCAL_DATASET, local_dataset_path
-from apps.evals.models import EvalType, Strategy
-from apps.mcp import telemetry
+from apps.evals.models import EvalType, Runtime
 from backend.config import Settings
 from backend.domains.indexes import IndexName
+from backend.observability import tracing
 
 
 def experiment_id() -> str:
@@ -38,7 +38,7 @@ def experiment_item(request):
     Local IDs correlate cases across runs without uploading a hosted dataset.
     Baggage keys follow the Langfuse SDK's OTEL propagation convention.
     """
-    instance = telemetry.client()
+    instance = tracing.client()
     if instance is None:
         yield {}
         return
@@ -63,7 +63,7 @@ def experiment_item(request):
         metadata.update(
             answer_model=settings.mcp_answer_model,
             judge_model=settings.eval_judge_model,
-            strategy=getattr(request, "strategy", Strategy.PIPELINE),
+            runtime=getattr(request, "runtime", Runtime.PIPELINE),
             corpus=request.case.corpus,
         )
     source = request.case.source

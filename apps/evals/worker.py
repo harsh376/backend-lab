@@ -13,8 +13,8 @@ from apps.evals.activities import (
     load_eval_cases,
 )
 from apps.evals.workflow import TASK_QUEUE, EvalWorkflow
-from apps.mcp.telemetry import client as telemetry_client
 from backend.config import Settings
+from backend.observability.tracing import client as telemetry_client
 from backend.services.answer_synthesis.answer_synthesis import (
     create_synthesis_service,
 )

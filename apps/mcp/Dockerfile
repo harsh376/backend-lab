@@ -22,6 +22,7 @@ COPY pyproject.toml uv.lock ./
 COPY apps/__init__.py ./apps/__init__.py
 COPY apps/mcp ./apps/mcp
 COPY apps/evals ./apps/evals
+COPY apps/agent ./apps/agent
 COPY backend ./backend
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev
@@ -29,4 +30,4 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 ENV PATH="/app/.venv/bin:${PATH}"
 USER appuser
 
-CMD ["python", "-m", "apps.mcp.agent.worker"]
+CMD ["python", "-m", "apps.agent.worker"]

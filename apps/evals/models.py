@@ -14,6 +14,11 @@ type RetrievalSummary = dict[str, float | int | None]
 class AnswerSummary(TypedDict):
     correctness: float | None
     correctness_count: int
+    right: NotRequired[int]
+    wrong: NotRequired[int]
+    abstained: NotRequired[int]
+    right_when_answered: NotRequired[float | None]
+    search: NotRequired[dict[str, float | int | None]]
 
 
 class EvalRunResponse(TypedDict):
@@ -32,12 +37,14 @@ class EvalType(StrEnum):
     RETRIEVAL = "retrieval"
 
 
-class Strategy(StrEnum):
+class Runtime(StrEnum):
     """How an answer eval gets its evidence."""
 
     PIPELINE = "pipeline"
     # Answer from each case's first gold evidence set, skipping search.
     ORACLE = "oracle"
+    # Plan sub-questions, then search and answer each in order.
+    DECOMPOSE = "decompose"
 
 
 class LocalDataset(StrEnum):
@@ -45,6 +52,8 @@ class LocalDataset(StrEnum):
 
     KILT_V1 = "kilt-v1"
     MUSIQUE_V1 = "musique-v1"
+    # Prompt tuning only; never reported as results.
+    MUSIQUE_V1_TRAIN = "musique-v1-train"
 
 
 class VerificationTag(StrEnum):

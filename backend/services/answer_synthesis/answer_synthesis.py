@@ -47,6 +47,15 @@ class SynthesisInput:
 
 
 @dataclass
+class SearchStep:
+    """One search a runtime made, and the answer it drew from it, if any."""
+
+    query: str
+    ranked_page_ids: list[str]
+    answer: str | None = None
+
+
+@dataclass
 class AnswerResult:
     short_answer: str
     explanation: str
@@ -58,6 +67,9 @@ class AnswerResult:
     usage_cost_usd: float | None = None
     budget: BudgetReport | None = None
     article_candidates: ArticleCandidates | None = None
+    search_steps: list[SearchStep] = field(default_factory=list)
+    # Model calls the runtime made, including those whose answer was not final.
+    model_calls: int = 0
 
 
 class AnswerSynthesisService(ABC):

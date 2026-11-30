@@ -16,7 +16,10 @@ def local_dataset_path(name: str = DEFAULT_LOCAL_DATASET) -> Path:
     if name not in tuple(LocalDataset):
         choices = ", ".join(LocalDataset)
         raise ValueError(f"Unknown local dataset {name!r}; expected one of {choices}")
-    return DATASETS_DIR / name / "dev.json"
+    directory = DATASETS_DIR / name
+    files = json.loads((directory / "manifest.json").read_text())["files"]
+    (filename,) = files.values()
+    return directory / filename
 
 
 def load_cases(path: Path) -> list[EvalCase]:

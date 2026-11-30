@@ -4,10 +4,11 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from apps.evals.evaluators.search import COST_METRICS, SEARCH_METRICS
 from apps.evals.models import AnswerSummary, EvalCase
-from apps.mcp.telemetry import observation
 from backend.config import Settings
 from backend.llm import LiteLLMStructuredModel, StructuredModel
+from backend.observability.tracing import observation
 
 PROMPT_VERSION = "answer-correctness-v1"
 SYSTEM_PROMPT = """Compare the actual answer with accepted reference answers in
@@ -88,18 +89,46 @@ async def evaluate_correctness(
 
 
 def summarize_answers(results: list[dict]) -> AnswerSummary:
-    """Average scored answers, preserving zero and excluding unavailable judgments."""
-    values = [
-        value
-        for result in results
-        if (
-            value := result.get("evaluators", {})
+    """Average scored answers, preserving zero and excluding unavailable judgments.
+
+    Also counts right, wrong and abstained answers and averages each search and
+    cost metric over the runs that report it.
+    """
+    values, right, wrong, abstained = [], 0, 0, 0
+    for result in results:
+        value = (
+            result.get("evaluators", {})
             .get("answer_correctness", {})
             .get("correctness")
         )
-        is not None
-    ]
+        if value is None:
+            continue
+        values.append(value)
+        answer = result.get("output", {}).get("result") or {}
+        if answer.get("abstained"):
+            abstained += 1
+        elif value:
+            right += 1
+        else:
+            wrong += 1
+    search = {}
+    for metric in SEARCH_METRICS + COST_METRICS:
+        scored = [
+            v
+            for result in results
+            if isinstance(
+                v := result.get("evaluators", {}).get("search", {}).get(metric),
+                (int, float),
+            )
+        ]
+        search[metric] = sum(scored) / len(scored) if scored else None
+        search[f"{metric}_count"] = len(scored)
     return {
         "correctness": sum(values) / len(values) if values else None,
         "correctness_count": len(values),
+        "right": right,
+        "wrong": wrong,
+        "abstained": abstained,
+        "right_when_answered": right / (right + wrong) if right + wrong else None,
+        "search": search,
     }

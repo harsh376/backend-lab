@@ -476,7 +476,8 @@ async def test_read_eval_returns_separate_answer_and_retrieval_summaries(monkeyp
     client = Mock(get_workflow_handle=Mock(return_value=handle))
     monkeypatch.setattr(module.Client, "connect", AsyncMock(return_value=client))
     response = await HostedDatasetService().read_eval("eval-test")
-    assert response["summary"] == {"correctness": 1, "correctness_count": 1}
+    assert response["summary"]["correctness"] == 1
+    assert response["summary"]["correctness_count"] == 1
     assert response["retrieval_summary"]["recall@5"] == 0.5
     assert response["retrieval_summary"]["recall@5_count"] == 1
     assert response["retrieval_summary"]["recall@50"] is None

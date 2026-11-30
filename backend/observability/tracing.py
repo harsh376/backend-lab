@@ -1,4 +1,7 @@
-"""Optional Langfuse instrumentation outside deterministic workflow execution."""
+"""Optional Langfuse tracing outside deterministic workflow execution.
+
+Shared by the answer worker, the eval worker and the MCP server.
+"""
 
 import atexit
 from contextlib import contextmanager
@@ -35,23 +38,13 @@ def current_session_id() -> str | None:
     return _session_id.get()
 
 
-async def chat_session(ctx, call_next):
-    """Group tool calls by client-supplied Codex thread metadata, never transport ID."""
-    if ctx.method != "tools/call":
-        return await call_next(ctx)
-    thread_id = (ctx.meta or {}).get("threadId")
-    session_id = None
-    if (
-        isinstance(thread_id, str)
-        and thread_id.strip()
-        and thread_id.isascii()
-        and len(thread_id) <= 193
-    ):
-        session_id = f"codex:{thread_id}"
+@contextmanager
+def session(session_id: str | None):
+    """Attribute spans in this scope, and nested decorated calls, to session_id."""
     token = _session_id.set(session_id)
     try:
         with propagate_attributes(session_id=session_id):
-            return await call_next(ctx)
+            yield
     finally:
         _session_id.reset(token)
 

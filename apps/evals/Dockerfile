@@ -22,6 +22,7 @@ COPY pyproject.toml uv.lock ./
 COPY apps/__init__.py ./apps/__init__.py
 COPY apps/evals ./apps/evals
 COPY apps/mcp ./apps/mcp
+COPY apps/agent ./apps/agent
 COPY backend ./backend
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev

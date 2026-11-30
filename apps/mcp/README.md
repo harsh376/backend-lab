@@ -110,7 +110,7 @@ Poll `get_evals` for ranked page IDs, latency, per-case recall@5/10/50/100, and
 `retrieval_summary`. It needs the eval worker and Elasticsearch; no answer worker
 or judge is used. Full article text stays inside the eval activity.
 
-E2E eval activities invoke `AnswerWorkflow` directly through Temporal. Each case
+E2E eval activities invoke `PipelineWorkflow` directly through Temporal. Each case
 has separate, linked answer and eval traces sharing the eval run session ID.
 Gold labels are used for judging and are not sent to the answer workflow.
 See the [eval README](../evals/README.md) for tool usage, judge configuration,

@@ -101,10 +101,12 @@ def test_summary_excludes_unscored_answers(values, expected, count):
         for value in values
     ]
     results.append({"output": {"status": "FAILED"}, "evaluators": {}})
-    assert summarize_answers(results) == {
-        "correctness": expected,
-        "correctness_count": count,
-    }
+    summary = summarize_answers(results)
+    assert summary["correctness"] == expected
+    assert summary["correctness_count"] == count
+    # No output means neither right, wrong nor abstained can be told apart from
+    # the score alone; scored zeros count as wrong.
+    assert summary["right"] + summary["wrong"] + summary["abstained"] == count
 
 
 async def test_default_judge_uses_configured_temperature(monkeypatch):

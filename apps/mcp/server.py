@@ -9,28 +9,28 @@ from temporalio.common import WorkflowIDConflictPolicy, WorkflowIDReusePolicy
 from temporalio.contrib.pydantic import pydantic_data_converter
 from temporalio.exceptions import WorkflowAlreadyStartedError
 
+from apps.agent.models import AnswerRequest, AnswerResult
+from apps.agent.runtimes import PipelineWorkflow
 from apps.evals.datasets.hosted_dataset import HostedDatasetService, ScoreFilter
 from apps.evals.models import (
     EvalRunResponse,
     EvalType,
     LocalDataset,
-    Strategy,
+    Runtime,
     VerificationTag,
 )
 from apps.evals.workflow import TASK_QUEUE as EVAL_TASK_QUEUE
 from apps.evals.workflow import EvalRunRequest, EvalWorkflow
-from apps.mcp.agent.models import AnswerRequest, AnswerResult
-from apps.mcp.agent.workflow import AnswerWorkflow
-from apps.mcp.telemetry import (
-    chat_session,
+from apps.mcp.sessions import chat_session
+from backend.config import Settings
+from backend.domains.run_ids import RunIdPrefix, has_prefix
+from backend.observability.tracing import client as telemetry_client
+from backend.observability.tracing import (
     current_context,
     current_session_id,
     observe,
     update_metadata,
 )
-from apps.mcp.telemetry import client as telemetry_client
-from backend.config import Settings
-from backend.domains.run_ids import RunIdPrefix, has_prefix
 
 mcp = MCPServer("Evidence-backed answers", middleware=[chat_session])
 
@@ -81,7 +81,7 @@ async def answer(
     client = await temporal_client()
     try:
         await client.start_workflow(
-            AnswerWorkflow.run,
+            PipelineWorkflow.run,
             request,
             id=run_id,
             task_queue="kilt-answers",
@@ -184,15 +184,17 @@ async def run_evals(
     experiment_name: str | None = None,
     hosted_dataset: str | None = None,
     dataset: LocalDataset = LocalDataset.KILT_V1,
-    strategy: Strategy = Strategy.PIPELINE,
+    runtime: Runtime = Runtime.PIPELINE,
 ) -> dict:
-    """Start dataset evals through AnswerWorkflow directly. Poll get_evals.
+    """Start dataset evals through PipelineWorkflow directly. Poll get_evals.
 
     Set hosted_dataset to load a hosted Langfuse dataset; otherwise dataset
     selects a bundled local dataset: kilt-v1 (default) or musique-v1; each
     dataset is answered from its own corpus (kilt or musique index).
-    strategy="oracle" skips search and answers from each case's gold
-    paragraphs, a ceiling for retrieval improvements.
+    runtime picks the answer workflow: pipeline (one search), oracle (skips
+    search and answers from each case's gold paragraphs, a ceiling for
+    retrieval improvements) or decompose (plans sub-questions, then searches
+    and answers each in order).
     limit defaults to three cases for either source; pass None for all eligible cases.
     Use case_id to select an item, or tags to filter metadata.
     Pass tags=[] to disable tag filtering. Hosted datasets default to no tag filter.
@@ -216,7 +218,7 @@ async def run_evals(
         experiment_name=experiment_name,
         hosted_dataset=hosted_dataset,
         dataset=dataset,
-        strategy=strategy,
+        runtime=runtime,
         trace_context=current_context(),
     )
     return await _start_evals(request)
@@ -323,7 +325,7 @@ async def create_dataset_from_eval(
 def main() -> None:
     import argparse
 
-    parser = argparse.ArgumentParser(description="MCP entrypoint for AnswerWorkflow")
+    parser = argparse.ArgumentParser(description="MCP entrypoint for PipelineWorkflow")
     parser.add_argument(
         "--transport", choices=("stdio", "streamable-http"), default="stdio"
     )

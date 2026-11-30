@@ -579,7 +579,7 @@ async def test_ollama_quote_and_generation_use_identical_article_context(
     evidence,
     mode,
 ):
-    from apps.mcp.agent.activities import AnswerActivities
+    from apps.agent.runtimes.steps import StepActivities
     from backend.domains.kilt import ArticleEvidence
 
     config = settings("ollama_chat/qwen3.8").model_copy(
@@ -593,7 +593,7 @@ async def test_ollama_quote_and_generation_use_identical_article_context(
             ArticleEvidence("1", "v", "1", "Magazine", [evidence.text]),
         ],
     )
-    activities = AnswerActivities(Mock(), adapter)
+    activities = StepActivities(Mock(), adapter)
     await activities.aquote_synthesis(data)
     result = await activities.agenerate(data)
     assert result.short_answer == "1844"

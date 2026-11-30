@@ -25,11 +25,11 @@ from backend.services.kilt.kilt import KiltService
 
 @pytest.fixture
 def retrieval_activity(monkeypatch):
-    from apps.mcp import telemetry
+    from backend.observability import tracing
 
-    monkeypatch.setattr(telemetry, "client", lambda: None)
+    monkeypatch.setattr(tracing, "client", lambda: None)
     monkeypatch.setattr(
-        telemetry.activity,
+        tracing.activity,
         "info",
         lambda: Mock(workflow_id="retrieval-run", workflow_run_id="execution"),
     )
@@ -150,7 +150,7 @@ def test_run_summary_and_response_schema_preserve_recall():
     assert response["retrieval_summary"]["recall@50_count"] == 2
     assert response["summary"]["correctness"] == 0.5
 
-    assert response["summary"] == {"correctness": 0.5, "correctness_count": 2}
+    assert response["summary"]["correctness_count"] == 2
 
 
 async def test_retrieval_activity_uses_production_retriever_and_bounds_output(
@@ -216,10 +216,10 @@ async def test_retrieval_reports_recall_and_reference_pages_to_experiment(
     retrieval_activity,
 ):
     from apps.evals import activities, experiments
-    from apps.mcp import telemetry
+    from backend.observability import tracing
 
     instance = Mock(get_current_observation_id=Mock(return_value="root"))
-    monkeypatch.setattr(telemetry, "client", lambda: instance)
+    monkeypatch.setattr(tracing, "client", lambda: instance)
     monkeypatch.setattr(activities, "current_context", lambda: {"trace_id": "trace"})
     root = Mock()
     monkeypatch.setattr(experiments.trace, "get_current_span", lambda: root)
@@ -233,7 +233,7 @@ async def test_retrieval_reports_recall_and_reference_pages_to_experiment(
     def observation(*args, **kwargs):
         yield Mock()
 
-    monkeypatch.setattr(telemetry, "observation", observation)
+    monkeypatch.setattr(tracing, "observation", observation)
     activity, _ = retrieval_activity
     result = await activity.evaluate(
         EvalCaseRequest(

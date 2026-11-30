@@ -13,7 +13,7 @@ with workflow.unsafe.imports_passed_through():
         EvalCase,
         EvalType,
         LocalDataset,
-        Strategy,
+        Runtime,
         VerificationTag,
     )
     from backend.config import Settings
@@ -37,7 +37,7 @@ class EvalRunRequest:
     # Bundled local dataset; ignored when hosted_dataset is set.
     dataset: LocalDataset = DEFAULT_LOCAL_DATASET
     # oracle answers from each case's first gold evidence set, skipping search.
-    strategy: Strategy = Strategy.PIPELINE
+    runtime: Runtime = Runtime.PIPELINE
 
     def __post_init__(self) -> None:
         settings = Settings.from_timeout_snapshot(self.timeout_settings)
@@ -65,10 +65,10 @@ class EvalRunRequest:
             raise ValueError("hosted_dataset must not be blank")
         if self.limit is not None and self.limit <= 0:
             raise ValueError("limit must be positive")
-        if self.strategy not in tuple(Strategy):
-            raise ValueError("strategy must be one of " + ", ".join(Strategy))
-        if self.strategy == Strategy.ORACLE and self.eval_type != EvalType.ANSWER:
-            raise ValueError("the oracle strategy applies to answer evals only")
+        if self.runtime not in tuple(Runtime):
+            raise ValueError("runtime must be one of " + ", ".join(Runtime))
+        if self.runtime != Runtime.PIPELINE and self.eval_type != EvalType.ANSWER:
+            raise ValueError(f"the {self.runtime} runtime applies to answer evals only")
         if self.hosted_dataset is None and self.dataset not in tuple(LocalDataset):
             raise ValueError("dataset must be one of " + ", ".join(LocalDataset))
 
@@ -84,7 +84,7 @@ class EvalCaseRequest:
     timeout_settings: dict[str, float | int] | None = None
     dataset: LocalDataset = DEFAULT_LOCAL_DATASET
     # oracle answers from each case's first gold evidence set, skipping search.
-    strategy: Strategy = Strategy.PIPELINE
+    runtime: Runtime = Runtime.PIPELINE
 
     def __post_init__(self) -> None:
         settings = Settings.from_timeout_snapshot(self.timeout_settings)
@@ -134,7 +134,7 @@ class EvalWorkflow:
                         retrieval_limit=request.retrieval_limit,
                         timeout_settings=settings.timeout_snapshot(),
                         dataset=request.dataset,
-                        strategy=request.strategy,
+                        runtime=request.runtime,
                     ),
                     result_type=dict,
                     start_to_close_timeout=timedelta(

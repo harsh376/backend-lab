@@ -32,10 +32,10 @@ async def test_eval_trace(monkeypatch, status, score, enabled, evaluator_count):
             yield child if enabled else None
 
     monkeypatch.setattr(activities, "observation", observation)
-    monkeypatch.setattr(activities.telemetry, "observation", observation)
+    monkeypatch.setattr(activities.tracing, "observation", observation)
     instance = Mock(update_current_span=span.update, score_current_span=span.score)
     monkeypatch.setattr(
-        activities.telemetry, "client", lambda: instance if enabled else None
+        activities.tracing, "client", lambda: instance if enabled else None
     )
     monkeypatch.setattr(activities.activity, "in_activity", lambda: True)
 
@@ -91,6 +91,7 @@ async def test_eval_trace(monkeypatch, status, score, enabled, evaluator_count):
         600,
         {"trace_id": "eval-trace"} if enabled else None,
         None,
+        runtime="pipeline",
     )
     assert [name for name, _ in children] == [entry[0] for entry in evaluators]
     judge.assert_awaited_once_with(case, result["output"])
@@ -138,7 +139,7 @@ async def test_eval_trace(monkeypatch, status, score, enabled, evaluator_count):
 
 
 async def test_direct_answer_continues_experiment_trace(monkeypatch):
-    from apps.mcp.agent.models import AnswerResult
+    from apps.agent.models import AnswerResult
 
     case = load_cases(Path(__file__).parent / "datasets/kilt-v1/dev.json")[0]
     monkeypatch.setattr(
@@ -171,7 +172,7 @@ async def test_direct_answer_continues_experiment_trace(monkeypatch):
     monkeypatch.setattr(activities.Client, "connect", AsyncMock(return_value=client))
     result = await activities._generate_answer(case, 10, {"trace_id": "eval-trace"})
     invocation = client.start_workflow.call_args
-    assert invocation.args[0] == activities.AnswerWorkflow.run
+    assert invocation.args[0] == activities.PipelineWorkflow.run
     request = invocation.args[1]
     assert request.question == case.question
     assert request.limit == 10
@@ -240,7 +241,7 @@ async def test_decorated_evaluators_are_direct_children(
             )
         ),
     )
-    monkeypatch.setattr(activities.telemetry, "client", lambda: instance)
+    monkeypatch.setattr(activities.tracing, "client", lambda: instance)
     monkeypatch.setattr(
         instance, "get_trace_url", lambda **kw: "https://example.com/project/p/traces/t"
     )
@@ -320,7 +321,7 @@ async def test_decorated_evaluators_are_direct_children(
         }
         assert observed["eval_type"] == "answer"
         assert observed["corpus"] == "kilt"
-        assert observed["strategy"] == "pipeline"
+        assert observed["runtime"] == "pipeline"
         assert ("dataset_name" if hosted else "local_dataset") in observed
         # Existing span metadata is merged, not replaced.
         assert observed["case_id"] == case.case_id
@@ -403,6 +404,22 @@ async def test_load_eval_cases_reads_musique_and_routes_its_corpus(monkeypatch):
         await activities.load_eval_cases(EvalRunRequest(dataset="nope"))
 
 
+def test_each_runtime_starts_its_own_workflow():
+    from apps.agent.models import OracleRequest
+    from apps.agent.runtimes import OracleWorkflow, PipelineWorkflow
+
+    case = load_cases(Path(__file__).parent / "datasets/musique-v1/dev.json")[0]
+    run, make = activities.RUNTIMES["pipeline"]
+    assert run == PipelineWorkflow.run
+    assert type(make(case, limit=10)) is activities.AnswerRequest
+    run, make = activities.RUNTIMES["oracle"]
+    assert run == OracleWorkflow.run
+    request = make(case, limit=10, corpus=case.corpus)
+    assert isinstance(request, OracleRequest)
+    assert request.gold_paragraphs == activities.gold_paragraphs(case)
+    assert set(activities.RUNTIMES) == set(activities.Runtime)
+
+
 def test_gold_paragraphs_expand_ranges_in_evidence_order():
     from apps.evals.models import EvalCase
 
@@ -447,10 +464,10 @@ def test_gold_paragraphs_expand_ranges_in_evidence_order():
 
 @pytest.mark.parametrize(
     "fields",
-    [{"strategy": "agent"}, {"strategy": "oracle", "eval_type": "retrieval"}],
+    [{"runtime": "agent"}, {"runtime": "oracle", "eval_type": "retrieval"}],
 )
-def test_invalid_strategy_is_rejected(fields):
-    with pytest.raises(ValueError, match="strategy"):
+def test_invalid_runtime_is_rejected(fields):
+    with pytest.raises(ValueError, match="runtime"):
         EvalRunRequest(**fields).validate()
 
 
@@ -463,7 +480,7 @@ async def test_load_eval_cases_observes_selection(monkeypatch):
         observed.update(name=name, **kwargs)
         yield span
 
-    monkeypatch.setattr(activities.telemetry, "observation", observation)
+    monkeypatch.setattr(activities.tracing, "observation", observation)
     monkeypatch.setattr(
         activities.activity, "info", lambda: Mock(workflow_id="eval-run")
     )
@@ -489,7 +506,7 @@ async def test_load_eval_cases_observes_selection(monkeypatch):
 
 def test_cost_fields_are_not_emitted_as_scores(monkeypatch):
     instance = Mock()
-    monkeypatch.setattr(activities.telemetry, "client", lambda: instance)
+    monkeypatch.setattr(activities.tracing, "client", lambda: instance)
     activities._record_evaluation(
         {
             "output": {"status": "COMPLETED"},
@@ -516,10 +533,10 @@ def test_cost_fields_are_not_emitted_as_scores(monkeypatch):
 
 
 @pytest.mark.parametrize("status", ["COMPLETED", "TIMEOUT", "FAILED"])
-async def test_e2e_only_scores_correctness(monkeypatch, status):
+async def test_e2e_scores_correctness_and_search(monkeypatch, status):
     case = load_cases(Path(__file__).parent / "datasets/kilt-v1/dev.json")[0]
     instance = Mock()
-    monkeypatch.setattr(activities.telemetry, "client", lambda: instance)
+    monkeypatch.setattr(activities.tracing, "client", lambda: instance)
     judge = AsyncMock(return_value={"correctness": 1})
     monkeypatch.setattr(activities, "evaluate_correctness", judge)
 
@@ -537,7 +554,7 @@ async def test_e2e_only_scores_correctness(monkeypatch, status):
     judgments = await activities._run_evaluators(case, result["output"])
     assert result == original
     result["evaluators"] = judgments
-    assert set(judgments) == {"answer_correctness"}
+    assert set(judgments) == {"answer_correctness", "search"}
     if status == "COMPLETED":
         judge.assert_awaited_once_with(case, "answer", abstained=False)
     else:
@@ -551,12 +568,13 @@ async def test_e2e_only_scores_correctness(monkeypatch, status):
     }
     expected = {}
     if status == "COMPLETED":
-        expected["correctness"] = 1
+        # No searches recorded: recall is unscored, counts are zero.
+        expected.update(correctness=1, searches=0, model_calls=0)
     assert scores == expected
 
 
 async def test_generate_answer_exposes_candidates_in_span_output(monkeypatch):
-    from apps.mcp.agent.models import AnswerResult, ArticleCandidates
+    from apps.agent.models import AnswerResult, ArticleCandidates
 
     monkeypatch.setattr(
         activities.activity,

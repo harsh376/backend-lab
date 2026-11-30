@@ -4,14 +4,14 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 from temporalio.converter import DataConverter
 
-from apps.mcp.agent.activities import AnswerActivities
-from apps.mcp.agent.models import (
+from apps.agent.models import (
     AnswerRequest,
     AnswerResult,
     ArticleEvidence,
     Paragraph,
     SynthesisInput,
 )
+from apps.agent.runtimes.steps import StepActivities
 from backend.config import Settings
 from backend.domains.indexes import IndexName
 from backend.repositories.kilt import ElasticsearchKiltRepository
@@ -65,7 +65,7 @@ async def test_abstention_and_forged_citations():
         async def _synthesize(self, data):
             return AnswerResult("answer", "", [forged])
 
-    activities = AnswerActivities(Mock(), ForgedSynthesisService())
+    activities = StepActivities(Mock(), ForgedSynthesisService())
     assert (await activities.agenerate(SynthesisInput("question", [p]))).abstained
     result = await ExtractiveSynthesisService().synthesize(
         SynthesisInput("question", [p])
@@ -83,28 +83,56 @@ async def test_temporal_result_round_trip():
     assert await converter.decode(payloads, [AnswerResult]) == [result]
 
 
-async def test_gold_paragraphs_round_trip_and_skip_search():
+async def test_oracle_request_round_trips_and_reads_gold_from_its_corpus():
     from unittest.mock import AsyncMock
 
-    from apps.mcp.agent.activities import AnswerActivities
+    from apps.agent.models import OracleRequest
 
-    request = AnswerRequest("q", gold_paragraphs=[("a", 1), ("b", 2)], corpus="musique")
+    request = OracleRequest("q", corpus="musique", gold_paragraphs=[("a", 1), ("b", 2)])
     converter = DataConverter.default
     payloads = await converter.encode([request])
-    (decoded,) = await converter.decode(payloads, [AnswerRequest])
+    (decoded,) = await converter.decode(payloads, [OracleRequest])
     assert decoded.corpus is IndexName.MUSIQUE
     kilt = AsyncMock()
     musique = AsyncMock()
-    await AnswerActivities({"kilt": kilt, "musique": musique}, AsyncMock()).aretrieve(
-        decoded
-    )
+    from apps.agent.runtimes.oracle_runtime import OracleActivities
+
+    await OracleActivities({"kilt": kilt, "musique": musique}).aretrieve_gold(decoded)
     musique.agold_evidences.assert_awaited_once_with([("a", 1), ("b", 2)])
     musique.asearch_evidences.assert_not_awaited()
     kilt.agold_evidences.assert_not_awaited()
     with pytest.raises(ValueError):
-        AnswerRequest("q", gold_paragraphs=[]).validate()
+        OracleRequest("q").validate()
     with pytest.raises(ValueError, match="corpus"):
         AnswerRequest("q", corpus="hotpot").validate()
+
+
+@pytest.mark.parametrize("runtime", ["pipeline", "oracle"])
+async def test_each_runtime_workflow_retrieves_with_its_own_activity(
+    monkeypatch, runtime
+):
+    from apps.agent.models import OracleRequest
+    from apps.agent.runtimes import pipeline_runtime as module
+    from apps.agent.runtimes.oracle_runtime import OracleWorkflow
+
+    calls = []
+
+    async def execute(name, argument, **kwargs):
+        calls.append(name)
+        if name.startswith("retrieve_"):
+            return []
+        if name == "synthesize_answer":
+            return AnswerResult("", "nothing", abstained=True)
+        return None
+
+    monkeypatch.setattr(module.workflow, "execute_activity", execute)
+    if runtime == "pipeline":
+        await module.PipelineWorkflow().run(AnswerRequest("q"))
+        retrieval = "retrieve_answer_evidence"
+    else:
+        await OracleWorkflow().run(OracleRequest("q", gold_paragraphs=[("a", 1)]))
+        retrieval = "retrieve_gold_evidence"
+    assert calls == [retrieval, "synthesize_answer", "record_answer_result"]
 
 
 @pytest.mark.parametrize("question,limit", [(" ", 5), ("q", 0), ("q", 101)])
@@ -115,7 +143,7 @@ def test_request_validation(question, limit):
 
 @pytest.mark.parametrize("ceiling,overhead", [(180, 30), (240, 45)])
 async def test_workflow_retrieves_then_synthesizes(monkeypatch, ceiling, overhead):
-    from apps.mcp.agent import workflow as module
+    from apps.agent.runtimes import pipeline_runtime as module
 
     p = Paragraph("v:1:0", "v", "1", 0, "Title", "Evidence")
     calls = []
@@ -139,7 +167,7 @@ async def test_workflow_retrieves_then_synthesizes(monkeypatch, ceiling, overhea
         return await ExtractiveSynthesisService().synthesize(argument)
 
     monkeypatch.setattr(module.workflow, "execute_activity", execute)
-    result = await module.AnswerWorkflow().run(
+    result = await module.PipelineWorkflow().run(
         AnswerRequest(
             "question",
             session_id="codex:chat-a",
@@ -158,45 +186,21 @@ async def test_workflow_retrieves_then_synthesizes(monkeypatch, ceiling, overhea
     assert "retrieved_evidences" not in asdict(result)
 
 
-async def test_mcp_polling(monkeypatch):
-    from temporalio.client import WorkflowExecutionStatus
-
-    from apps.mcp import server
-
-    handle = Mock()
-    handle.describe = AsyncMock(
-        return_value=Mock(status=WorkflowExecutionStatus.RUNNING)
-    )
-    handle.result = AsyncMock(return_value=AnswerResult("evidence", "quote"))
-    client = Mock()
-    client.get_workflow_handle.return_value = handle
-    client.start_workflow = AsyncMock()
-    monkeypatch.setattr(server, "temporal_client", AsyncMock(return_value=client))
-    started = await server.answer("question")
-    assert started["status"] == "RUNNING"
-    pending = await server.get_answer(started["run_id"])
-    assert "result" not in pending
-    handle.result.assert_not_awaited()
-    handle.describe.return_value.status = WorkflowExecutionStatus.COMPLETED
-    completed = await server.get_answer(started["run_id"])
-    assert completed["result"]["short_answer"] == "evidence"
-
-
 async def test_workflow_returns_abstention(monkeypatch):
-    from apps.mcp.agent import workflow as module
+    from apps.agent.runtimes import pipeline_runtime as module
 
     candidate = AnswerResult("", "No evidence", abstained=True)
     execute = AsyncMock(side_effect=[[], candidate, None])
     monkeypatch.setattr(module.workflow, "execute_activity", execute)
-    assert await module.AnswerWorkflow().run(AnswerRequest("question")) == candidate
+    assert await module.PipelineWorkflow().run(AnswerRequest("question")) == candidate
     assert execute.await_count == 3
 
 
 async def test_workflow_preserves_article_candidates_before_paragraph_filtering(
     monkeypatch,
 ):
-    from apps.mcp.agent import workflow as module
-    from apps.mcp.agent.models import ArticleCandidates
+    from apps.agent.models import ArticleCandidates
+    from apps.agent.runtimes import pipeline_runtime as module
 
     paragraph = Paragraph("v:1:0", "v", "1", 0, "Title", "Evidence")
     candidates = ArticleCandidates(["1", "2"], 100, "v")
@@ -215,7 +219,7 @@ async def test_workflow_preserves_article_candidates_before_paragraph_filtering(
         assert argument.answer.article_candidates == candidates
 
     monkeypatch.setattr(module.workflow, "execute_activity", execute)
-    result = await module.AnswerWorkflow().run(AnswerRequest("question", limit=100))
+    result = await module.PipelineWorkflow().run(AnswerRequest("question", limit=100))
     assert result.article_candidates == candidates
     assert "retrieved_evidences" not in asdict(result)
     converter = DataConverter.default

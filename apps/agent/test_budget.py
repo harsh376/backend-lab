@@ -5,8 +5,8 @@ import pytest
 from temporalio.converter import DataConverter
 from temporalio.exceptions import ActivityError
 
-from apps.mcp.agent import workflow as module
-from apps.mcp.agent.models import AnswerRequest, ArticleEvidence
+from apps.agent.models import AnswerRequest, ArticleEvidence
+from apps.agent.runtimes import pipeline_runtime as module
 from backend.budget import BudgetReport, Reservation, current_reservation
 from backend.config import Settings
 from backend.llm import LiteLLMStructuredModel, ModelProviderError
@@ -80,7 +80,7 @@ async def test_workflow_budget(
         return candidate
 
     monkeypatch.setattr(module.workflow, "execute_activity", execute)
-    result = await module.AnswerWorkflow().run(
+    result = await module.PipelineWorkflow().run(
         AnswerRequest("question", budget_usd=limit)
     )
     assert calls == dispatched
@@ -119,7 +119,7 @@ async def test_quote_failure_abstains_before_dispatch(monkeypatch):
         ]
     )
     monkeypatch.setattr(module.workflow, "execute_activity", execute)
-    result = await module.AnswerWorkflow().run(AnswerRequest("q", budget_usd=1))
+    result = await module.PipelineWorkflow().run(AnswerRequest("q", budget_usd=1))
     assert result.abstained
     assert result.budget.entries == []
     assert result.budget.stop_reason == "reservation_unavailable"
@@ -155,19 +155,10 @@ async def test_model_checks_reservation_before_provider_call(monkeypatch):
         model.quote(messages, SynthesisResponse)
 
 
-async def test_budget_forwarded_by_mcp(monkeypatch):
-    from apps.mcp import server
-
-    client = Mock(start_workflow=AsyncMock())
-    monkeypatch.setattr(server, "temporal_client", AsyncMock(return_value=client))
-    await server.answer("question", budget_usd=0.05)
-    assert client.start_workflow.call_args.args[1].budget_usd == 0.05
-
-
 async def test_no_evidence_spends_nothing(monkeypatch):
     execute = AsyncMock(return_value=[])
     monkeypatch.setattr(module.workflow, "execute_activity", execute)
-    result = await module.AnswerWorkflow().run(AnswerRequest("q", budget_usd=0.1))
+    result = await module.PipelineWorkflow().run(AnswerRequest("q", budget_usd=0.1))
     assert result.abstained
     assert result.budget.entries == []
     assert execute.await_count == 2
@@ -212,14 +203,14 @@ async def test_reserved_model_call_dispatches_and_rejects_price_increase(monkeyp
 
 
 async def test_budget_scope_reconciles_on_exit(monkeypatch):
-    from apps.mcp.agent.budget import budget_stage
+    from apps.agent.budget import budget_stage
 
     report = BudgetReport(0.1)
     quote = Reservation("model", 10, 0.08)
     monkeypatch.setattr(
         module.workflow, "execute_activity", AsyncMock(return_value=quote)
     )
-    from apps.mcp.agent.models import SynthesisInput
+    from apps.agent.models import SynthesisInput
 
     data = SynthesisInput("q", [])
     async with budget_stage(report, "synthesis", data) as stage:
@@ -234,8 +225,8 @@ async def test_budget_scope_reconciles_on_exit(monkeypatch):
 async def test_budget_scope_without_usage_stops_with_unresolved_reservation(
     monkeypatch,
 ):
-    from apps.mcp.agent.budget import BudgetStopped, budget_stage
-    from apps.mcp.agent.models import SynthesisInput
+    from apps.agent.budget import BudgetStopped, budget_stage
+    from apps.agent.models import SynthesisInput
 
     report = BudgetReport(0.1)
     monkeypatch.setattr(
@@ -252,8 +243,8 @@ async def test_budget_scope_without_usage_stops_with_unresolved_reservation(
 
 
 async def test_unlimited_scope_skips_quotes_and_preserves_activity_failure(monkeypatch):
-    from apps.mcp.agent.budget import budget_stage
-    from apps.mcp.agent.models import SynthesisInput
+    from apps.agent.budget import budget_stage
+    from apps.agent.models import SynthesisInput
 
     execute = AsyncMock()
     monkeypatch.setattr(module.workflow, "execute_activity", execute)
@@ -275,34 +266,13 @@ async def test_unlimited_scope_skips_quotes_and_preserves_activity_failure(monke
     execute.assert_not_awaited()
 
 
-async def test_computed_overrun_is_returned_by_mcp(monkeypatch):
-    from temporalio.client import WorkflowExecutionStatus
-
-    from apps.mcp import server
-
-    report = BudgetReport(0.1)
-    report.reserve("synthesis", Reservation("model", 10, 0.08))
-    assert report.overrun_usd == 0
-    report.reconcile(0.12)
-    answer = AnswerResult("answer", "explanation", budget=report)
-    handle = Mock(
-        describe=AsyncMock(return_value=Mock(status=WorkflowExecutionStatus.COMPLETED)),
-        result=AsyncMock(return_value=answer),
-    )
-    client = Mock()
-    client.get_workflow_handle.return_value = handle
-    monkeypatch.setattr(server, "temporal_client", AsyncMock(return_value=client))
-    result = await server.get_answer("answer-test")
-    assert result["result"]["budget"]["overrun_usd"] == pytest.approx(0.02)
-
-
 async def test_final_result_span_contains_reconciled_budget_and_trace(monkeypatch):
     from contextlib import contextmanager
     from dataclasses import asdict
 
-    from apps.mcp import telemetry
-    from apps.mcp.agent.activities import AnswerActivities
-    from apps.mcp.agent.models import FinalAnswerInput, FinalAnswerOutput
+    from apps.agent.models import FinalAnswerInput, FinalAnswerOutput
+    from apps.agent.runtimes.steps import StepActivities
+    from backend.observability import tracing
 
     report = BudgetReport(0.1)
     report.reserve("synthesis", Reservation("model", 10, 0.08))
@@ -316,8 +286,8 @@ async def test_final_result_span_contains_reconciled_budget_and_trace(monkeypatc
         observations.append((name, kwargs))
         yield span
 
-    monkeypatch.setattr(telemetry, "observation", observation)
-    activities = AnswerActivities(Mock(), Mock())
+    monkeypatch.setattr(tracing, "observation", observation)
+    activities = StepActivities(Mock(), Mock())
     result = await activities.arecord_result(
         FinalAnswerInput(
             answer=AnswerResult(
@@ -362,8 +332,8 @@ async def test_final_result_span_contains_reconciled_budget_and_trace(monkeypatc
 @pytest.mark.parametrize("budget_limit", [None, 0.1])
 @pytest.mark.parametrize("synthesis_cost", [0.02, 0.0, None])
 async def test_final_result_total_cost(budget_limit, synthesis_cost):
-    from apps.mcp.agent.activities import AnswerActivities
-    from apps.mcp.agent.models import FinalAnswerInput
+    from apps.agent.models import FinalAnswerInput
+    from apps.agent.runtimes.steps import StepActivities
 
     answer = AnswerResult(
         "answer",
@@ -371,7 +341,7 @@ async def test_final_result_total_cost(budget_limit, synthesis_cost):
         usage_cost_usd=synthesis_cost,
         budget=BudgetReport(budget_limit) if budget_limit is not None else None,
     )
-    result = await AnswerActivities(Mock(), Mock()).arecord_result(
+    result = await StepActivities(Mock(), Mock()).arecord_result(
         FinalAnswerInput(answer)
     )
     assert result.total_cost_usd == synthesis_cost

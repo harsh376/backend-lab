@@ -1,0 +1,1573 @@
+[
+  {
+    "case_id": "musique-train-2hop__737968_57673",
+    "group_id": "question-203fe3982e406ddc",
+    "question": "How many number 1 hits did the performer of Jump have?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "2hop__737968_57673",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "thirteen",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 737968,
+            "question": "Jump >> performer",
+            "answer": "Van Halen",
+            "paragraph_support_idx": 17
+          },
+          {
+            "id": 57673,
+            "question": "how many number 1 hits did #1 have",
+            "answer": "thirteen",
+            "paragraph_support_idx": 16
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "thirteen"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-5a4620138dad6681",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Jump (Van Halen song)",
+          "text_sha256": "706bc0c544e8d9d1185de3362bf9cf62b044c02f605e22c77050a00dc9977a71"
+        },
+        {
+          "wikipedia_id": "msq-524ba214704f05f7",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Van Halen discography",
+          "text_sha256": "069f9c99bc36b4b47b8647decc977cd2cc0fbf36c5b0344adf4a173c32dcd777"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-2hop__536760_4018",
+    "group_id": "question-b0aa7a57ca0c3ae1",
+    "question": "When does the country Bafwasende is located experience dry season?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "2hop__536760_4018",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "June to August",
+        "answer_aliases": [
+          "June",
+          "Jun"
+        ],
+        "question_decomposition": [
+          {
+            "id": 536760,
+            "question": "Bafwasende >> country",
+            "answer": "Congo",
+            "paragraph_support_idx": 18
+          },
+          {
+            "id": 4018,
+            "question": "When does the #1 experience dry season?",
+            "answer": "June to August",
+            "paragraph_support_idx": 8
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "June to August",
+      "June",
+      "Jun"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-f1f42ebe6e1b385b",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Trial and conviction of Joshua French and Tjostolv Moland",
+          "text_sha256": "9d5b8dc4fb72285f98192f2c23cf17fea293c7b1515fc1e1f259ce2baf989859"
+        },
+        {
+          "wikipedia_id": "msq-7491ff18fff69f4c",
+          "start_paragraph_id": 12,
+          "end_paragraph_id": 12,
+          "title": "Republic of the Congo",
+          "text_sha256": "c89940aacc3ca83f8098344b607032662ad69024376714c12fd00b9b53e6b841"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-2hop__54638_5370",
+    "group_id": "question-cac97ab6770a9f58",
+    "question": "What was the 2014 population estimate of the city where Kevin Durant played before Golden State?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "2hop__54638_5370",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "620,602",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 54638,
+            "question": "where did kevin durant play before golden state",
+            "answer": "Oklahoma City",
+            "paragraph_support_idx": 9
+          },
+          {
+            "id": 5370,
+            "question": "What was the estimated population of #1 in 2014",
+            "answer": "620,602",
+            "paragraph_support_idx": 3
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "620,602"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-595af2a479b4bb14",
+          "start_paragraph_id": 1,
+          "end_paragraph_id": 1,
+          "title": "Kevin Durant",
+          "text_sha256": "5f3524aa5e7c68f44310a19293b651711bb7ec9bd02105b81bac8f34a18b820e"
+        },
+        {
+          "wikipedia_id": "msq-0ecdc131d8749eb3",
+          "start_paragraph_id": 37,
+          "end_paragraph_id": 37,
+          "title": "Oklahoma City",
+          "text_sha256": "94d55ff0237facc0c1144a1fa2f21a7c2f91181f61e69b7295a920a240dae717"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-2hop__655515_160978",
+    "group_id": "question-a8fffe839efafa13",
+    "question": "What subject was studied in the birthplace of Ibn al-Tilmīdh?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "2hop__655515_160978",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "Islamic mathematics",
+        "answer_aliases": [
+          "Islam"
+        ],
+        "question_decomposition": [
+          {
+            "id": 655515,
+            "question": "Ibn al-Tilmīdh >> place of birth",
+            "answer": "Baghdad",
+            "paragraph_support_idx": 17
+          },
+          {
+            "id": 160978,
+            "question": "What subject was studied in #1 ?",
+            "answer": "Islamic mathematics",
+            "paragraph_support_idx": 19
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Islamic mathematics",
+      "Islam"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-911d2a4709e89b69",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Ibn al-Tilmidh",
+          "text_sha256": "6d932eb716c84a3c466bab8716701d4321e58459d5a04a6fbb8af65f20ccf776"
+        },
+        {
+          "wikipedia_id": "msq-c2ff4de4f9c74daf",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "History of mathematics",
+          "text_sha256": "ef01cb8550820a8405502f59d01310dcf1a75b45466dbaebf1afe31e795196e0"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-2hop__821210_56026",
+    "group_id": "question-32011e024494de88",
+    "question": "Who is the Finance Minister of the state Savarde is located in 2017?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "2hop__821210_56026",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "Sudhir Mungantiwar",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 821210,
+            "question": "Savarde >> located in the administrative territorial entity",
+            "answer": "Maharashtra",
+            "paragraph_support_idx": 3
+          },
+          {
+            "id": 56026,
+            "question": "who is the finance minister of #1 2017",
+            "answer": "Sudhir Mungantiwar",
+            "paragraph_support_idx": 8
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Sudhir Mungantiwar"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-84219ee8c2e3fe0b",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Savarde",
+          "text_sha256": "11fdd55a59d90da057e4eae72c0c7ade8109fa897efc8d34d67129e51da06657"
+        },
+        {
+          "wikipedia_id": "msq-d5106ab3b04a0170",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Sudhir Mungantiwar",
+          "text_sha256": "06cef99d8d88238121620f48c9d0829c17d2851e60e47ba0927c261691ae0eb5"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-2hop__531731_79705",
+    "group_id": "question-044b6289c83cbb89",
+    "question": "How many students attend the university where David J. Smith is a professor?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "2hop__531731_79705",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "72,000",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 531731,
+            "question": "David J. Smith >> employer",
+            "answer": "Arizona State University",
+            "paragraph_support_idx": 19
+          },
+          {
+            "id": 79705,
+            "question": "what is the enrollment at #1",
+            "answer": "72,000",
+            "paragraph_support_idx": 0
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "72,000"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-e119fc2de9615b35",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "David J. Smith (physicist)",
+          "text_sha256": "035fcb247c70df39df41020af47b8f9b377ebd30c77da46df6249cbf3e363310"
+        },
+        {
+          "wikipedia_id": "msq-60ad74dd5ad644f8",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Arizona State University",
+          "text_sha256": "5ad2be293d45fce97f0cc0f1b3bb9c4c93a18dc410f98d66ed1f02b3c4abfded"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-2hop__41649_10038",
+    "group_id": "question-1635a8a13a24d494",
+    "question": "What was the former name of Song dynasty's capital?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "2hop__41649_10038",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "Qiantang",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 41649,
+            "question": "What was the Song dynasty's capital?",
+            "answer": "Hangzhou",
+            "paragraph_support_idx": 8
+          },
+          {
+            "id": 10038,
+            "question": "What was the former name of #1 ?",
+            "answer": "Qiantang",
+            "paragraph_support_idx": 2
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Qiantang"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-2b4f9c9fd7ef1899",
+          "start_paragraph_id": 6,
+          "end_paragraph_id": 6,
+          "title": "Yuan dynasty",
+          "text_sha256": "64123ebe7dcece5e2ae488efbb42144772e07ad8e132aee9ff56b96db3711b24"
+        },
+        {
+          "wikipedia_id": "msq-6e908a6810a2609c",
+          "start_paragraph_id": 4,
+          "end_paragraph_id": 4,
+          "title": "Zhejiang",
+          "text_sha256": "db493a83f3ae08069e1b3c9818cd30ed34da9e61cbce07ad181ee0caf3ea182f"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-3hop1__348803_805015_48308",
+    "group_id": "question-0a868cb5eb116245",
+    "question": "There are several railway stations in the city where Ernest Frederick died. When did the U.S. declare war on the country that includes that city?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "3hop1__348803_805015_48308",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "11 December 1941",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 348803,
+            "question": "Ernest Frederick >> place of death",
+            "answer": "Coburg",
+            "paragraph_support_idx": 3
+          },
+          {
+            "id": 805015,
+            "question": "Railway stations in #1 >> country",
+            "answer": "Germany",
+            "paragraph_support_idx": 17
+          },
+          {
+            "id": 48308,
+            "question": "when did america declare war on #2 in ww2",
+            "answer": "11 December 1941",
+            "paragraph_support_idx": 15
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "11 December 1941"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-0a0288b86550564b",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Ernest Frederick, Duke of Saxe-Coburg-Saalfeld",
+          "text_sha256": "03f83005b906dd0416c64af83ccadbd19c3cb886dae3b0c8d358d5a4630b77c9"
+        },
+        {
+          "wikipedia_id": "msq-93745756b4acdffe",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Railway stations in Coburg",
+          "text_sha256": "e2d479de16d6bc8d49cc6b1da7857233729e78feb618c58ae90cd0d83f663a24"
+        },
+        {
+          "wikipedia_id": "msq-8e0323529514b4de",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "German declaration of war against the United States",
+          "text_sha256": "fdfd9fd1e0fd8b8280abdac2f76111ba58fe811269badf3590ec46f05c67536a"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-3hop1__787805_516419_40570",
+    "group_id": "question-ae3efb10ba1ad851",
+    "question": "What early Huguenot Church was established in the country where the author of Colonel Jack was a citizen?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "3hop1__787805_516419_40570",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "The French Protestant Church of London",
+        "answer_aliases": [
+          "French Protestant Church of London",
+          "The French Protestant Church"
+        ],
+        "question_decomposition": [
+          {
+            "id": 787805,
+            "question": "Colonel Jack >> author",
+            "answer": "Daniel Defoe",
+            "paragraph_support_idx": 11
+          },
+          {
+            "id": 516419,
+            "question": "#1 >> country of citizenship",
+            "answer": "England",
+            "paragraph_support_idx": 7
+          },
+          {
+            "id": 40570,
+            "question": "What early Huguenot Church was established in #2 ?",
+            "answer": "The French Protestant Church of London",
+            "paragraph_support_idx": 9
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "The French Protestant Church of London",
+      "French Protestant Church of London",
+      "The French Protestant Church"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-1956583bf3849241",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Colonel Jack",
+          "text_sha256": "e89a231602cd3337614366de66c0fdb95368d0479dcfa4a1b683cd118a944ebc"
+        },
+        {
+          "wikipedia_id": "msq-7e8b64ce8750267f",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "The True-Born Englishman",
+          "text_sha256": "73e5654f18cd577a0106e054d9703aeae541dd3fff00fb42ae4b311c1db2efa0"
+        },
+        {
+          "wikipedia_id": "msq-6ea7d82764d44456",
+          "start_paragraph_id": 16,
+          "end_paragraph_id": 16,
+          "title": "Huguenots",
+          "text_sha256": "5b38927a00cca8f78729fc0a7e1783aa49382db22072a7337823fda2888c3a8c"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-3hop1__123121_164954_75527",
+    "group_id": "question-66b36386fd524927",
+    "question": "When did settlers first arrive in the state where Richard S. Tedlow's alma mater is located?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "3hop1__123121_164954_75527",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "1620",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 123121,
+            "question": "What university did Richard S. Tedlow attend?",
+            "answer": "Harvard Business School",
+            "paragraph_support_idx": 7
+          },
+          {
+            "id": 164954,
+            "question": "#1 >> located in the administrative territorial entity",
+            "answer": "Massachusetts",
+            "paragraph_support_idx": 5
+          },
+          {
+            "id": 75527,
+            "question": "when did the first settlers come to #2",
+            "answer": "1620",
+            "paragraph_support_idx": 12
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "1620"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-0778d0ced7a050c1",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Richard S. Tedlow",
+          "text_sha256": "4c505ea588e57fd9c26b5a7e28c0c01d30c2b726ee3f09567036fc70f9ce1010"
+        },
+        {
+          "wikipedia_id": "msq-5ce9d6a9b149ec51",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "MIT Blackjack Team",
+          "text_sha256": "e6b776fedf860917a76da59986d89619408668704db55eef93b4687bea83b358"
+        },
+        {
+          "wikipedia_id": "msq-aa7fc396fce30547",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "History of Massachusetts",
+          "text_sha256": "522f387beeff55e1b3b660284770009c99ec1f1db5bd1d5bc6f80f24670de434"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-3hop1__334253_74047_484277",
+    "group_id": "question-325fe2bce05480f0",
+    "question": "What is the 1988 Tour, of the country sometimes known by another name, where the village of Purmerbuurt is located, an instance of?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "3hop1__334253_74047_484277",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "Ronde van Nederland",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 334253,
+            "question": "Purmerbuurt >> country",
+            "answer": "Holland",
+            "paragraph_support_idx": 18
+          },
+          {
+            "id": 74047,
+            "question": "what is the official name of the country sometimes known as #1",
+            "answer": "Netherlands",
+            "paragraph_support_idx": 8
+          },
+          {
+            "id": 484277,
+            "question": "1988 Tour of the #2 >> instance of",
+            "answer": "Ronde van Nederland",
+            "paragraph_support_idx": 13
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Ronde van Nederland"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-becdf38c5849cb7a",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Purmerbuurt",
+          "text_sha256": "507e81fc05bb4b742abc9778139098d691c9ab39fd4523016726106294970365"
+        },
+        {
+          "wikipedia_id": "msq-153a799bb14d92b6",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Holland",
+          "text_sha256": "6dd4b0e56d72ee2d1f7ed14c46cc9200b8d44fe32ddac237ab2095abf68c4be0"
+        },
+        {
+          "wikipedia_id": "msq-cf51b6970a9cdf70",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "1988 Ronde van Nederland",
+          "text_sha256": "186248910ca9a2d2d4f663ce02598e1a1c7b9c4147ce69b4107fea87f808a204"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-3hop1__520721_132413_16042",
+    "group_id": "question-2417bebd0b510c41",
+    "question": "How many more people are expected to live in the city where the Brother performer was founded by 2040?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "3hop1__520721_132413_16042",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "200,000",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 520721,
+            "question": "Brother >> performer",
+            "answer": "Pearl Jam",
+            "paragraph_support_idx": 4
+          },
+          {
+            "id": 132413,
+            "question": "What city was #1 formed in?",
+            "answer": "Seattle",
+            "paragraph_support_idx": 5
+          },
+          {
+            "id": 16042,
+            "question": "How many more people does #2 expect to have by 2040?",
+            "answer": "200,000",
+            "paragraph_support_idx": 6
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "200,000"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-c46f50adfb024da0",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Brother (Pearl Jam song)",
+          "text_sha256": "b31c4af365f7f3c9ebe1abe8db45e79c3f65214d7f36bccdffef843d006096b5"
+        },
+        {
+          "wikipedia_id": "msq-be6339fb428f482f",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Pearl Jam",
+          "text_sha256": "0684cbb85e2fc0a7e48b94774d5b3ef3420e69ce1255d656bca3de0b277c1935"
+        },
+        {
+          "wikipedia_id": "msq-52235717290f5d20",
+          "start_paragraph_id": 24,
+          "end_paragraph_id": 24,
+          "title": "Seattle",
+          "text_sha256": "a08b6e47eca60482f29d7f3dd35a9b9340fe2f714c50a9fd2a17f95ceb7e9bb6"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-3hop1__817382_627484_92189",
+    "group_id": "question-307220a8635d7e9c",
+    "question": "In what region of the state which contains the county that includes Riverdale Township are the badlands located?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "3hop1__817382_627484_92189",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "southwestern South Dakota",
+        "answer_aliases": [
+          "SD",
+          "South Dakota"
+        ],
+        "question_decomposition": [
+          {
+            "id": 817382,
+            "question": "Riverdale Township >> located in the administrative territorial entity",
+            "answer": "Buffalo County",
+            "paragraph_support_idx": 16
+          },
+          {
+            "id": 627484,
+            "question": "#1 >> located in the administrative territorial entity",
+            "answer": "South Dakota",
+            "paragraph_support_idx": 12
+          },
+          {
+            "id": 92189,
+            "question": "where are the badlands located in #2",
+            "answer": "southwestern South Dakota",
+            "paragraph_support_idx": 14
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "southwestern South Dakota",
+      "SD",
+      "South Dakota"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-70787daacd48b45a",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Riverdale Township, Buffalo County, Nebraska",
+          "text_sha256": "0f042a5b3f55755136f22e725b45b9bc9a3a523f5dd1c6b773ba6433d35598a2"
+        },
+        {
+          "wikipedia_id": "msq-2f7a4b822998a208",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Buffalo County, South Dakota",
+          "text_sha256": "9531f0fb691c0b807246423d90b06b46af570229b84d278d2a7b673507efecb9"
+        },
+        {
+          "wikipedia_id": "msq-0c2e81f1d9ba1ac0",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Badlands National Park",
+          "text_sha256": "a69856af3715ab476a7fe67a6b2295bb936ba5f3c2e30fff1780134b0a1cb7e6"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-3hop1__436970_676131_159432",
+    "group_id": "question-0b764561b7f51293",
+    "question": "In 2006 what percentage of non-indegenous people were in the country that broadcasted a show hosted by the performer on the album Jake's Progress?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "3hop1__436970_676131_159432",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "22.3",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 436970,
+            "question": "Jake's Progress >> performer",
+            "answer": "Elvis Costello",
+            "paragraph_support_idx": 10
+          },
+          {
+            "id": 676131,
+            "question": "Spectacle: #1 with... >> country",
+            "answer": "Canada",
+            "paragraph_support_idx": 19
+          },
+          {
+            "id": 159432,
+            "question": "What percentage of non-indegenous people were in #2 in 2006?",
+            "answer": "22.3",
+            "paragraph_support_idx": 4
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "22.3"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-55dd6a2e3602f229",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Jake's Progress (soundtrack)",
+          "text_sha256": "171decc581b391fa56fb7625c6ead37f9bc668e0f8158691fb2e844066b9c346"
+        },
+        {
+          "wikipedia_id": "msq-5bdee8148c2d5618",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Spectacle: Elvis Costello with...",
+          "text_sha256": "67bec2784f5c75cbee8546be1b387bc2e6ffaf7979e38807f33a7f9ab76306af"
+        },
+        {
+          "wikipedia_id": "msq-be55ef3f4c4e6c2d",
+          "start_paragraph_id": 4,
+          "end_paragraph_id": 4,
+          "title": "Canada",
+          "text_sha256": "c654823fb5746c32d9f8b8357c0ec2d469da23c464d3091d140cf7ae0c1a1dce"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-4hop3__502691_544708_764770_54023",
+    "group_id": "question-3b3a9666f33ad28f",
+    "question": "When did the first restaurant from which McDonaldization got its name open in the country where the author of Judgement of Martin Bucer Concerning Divorce was a citizen?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "4hop3__502691_544708_764770_54023",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "1974",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 502691,
+            "question": "Judgement of Martin Bucer Concerning Divorce >> author",
+            "answer": "John Milton",
+            "paragraph_support_idx": 2
+          },
+          {
+            "id": 544708,
+            "question": "#1 >> country of citizenship",
+            "answer": "England",
+            "paragraph_support_idx": 14
+          },
+          {
+            "id": 764770,
+            "question": "McDonaldization >> named after",
+            "answer": "McDonald's",
+            "paragraph_support_idx": 15
+          },
+          {
+            "id": 54023,
+            "question": "when did the first #3 open in #2",
+            "answer": "1974",
+            "paragraph_support_idx": 5
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "1974"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-5670fc1c350eb6c5",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Judgement of Martin Bucer Concerning Divorce",
+          "text_sha256": "87167f48b40bb673623eda8c5596ad93b9657d50a1ec5664e5c9f3f6b16470a7"
+        },
+        {
+          "wikipedia_id": "msq-4972531db9405dfc",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "John Milton",
+          "text_sha256": "ca71d5abb192edf489e3282be8357829a33c78c9dd05eb8a19b7d98e62ef08e5"
+        },
+        {
+          "wikipedia_id": "msq-bbbc1d1786726c73",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "McWorld",
+          "text_sha256": "4e8ebc1d34029965680adaf18bc21548d6629b86b6c4e758166fc03cb0ab53da"
+        },
+        {
+          "wikipedia_id": "msq-0fdfd73008ecc577",
+          "start_paragraph_id": 1,
+          "end_paragraph_id": 1,
+          "title": "History of McDonald's",
+          "text_sha256": "c35f393bed61c48c431fb39e8a1bd21cd133fbb394ed1dddc8a18b95840bc5c1"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop3",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-4hop3__3152_3356_32417_24628",
+    "group_id": "question-7c2c1c89b25d01fd",
+    "question": "In what year did voters vote for a candidate that dominated South Carolina's state legislature in the state an American Idol contestant who sang Fuel is from?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "4hop3__3152_3356_32417_24628",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "2008",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 3152,
+            "question": "Who performed a Fuel song on this season?",
+            "answer": "Chris Daughtry",
+            "paragraph_support_idx": 6
+          },
+          {
+            "id": 3356,
+            "question": "What state is American Idol contestant #1 from?",
+            "answer": "North Carolina",
+            "paragraph_support_idx": 2
+          },
+          {
+            "id": 32417,
+            "question": "Which party dominated South Carolina's state legislature?",
+            "answer": "Democrat",
+            "paragraph_support_idx": 4
+          },
+          {
+            "id": 24628,
+            "question": "What year did #2 voters once again vote for a #3 ?",
+            "answer": "2008",
+            "paragraph_support_idx": 7
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "2008"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-4622736574d07c0a",
+          "start_paragraph_id": 18,
+          "end_paragraph_id": 18,
+          "title": "American Idol",
+          "text_sha256": "dbcc7939ff9ea69b980012a8d98a379c3e85400e8812a106222618d7d81cf47c"
+        },
+        {
+          "wikipedia_id": "msq-4622736574d07c0a",
+          "start_paragraph_id": 71,
+          "end_paragraph_id": 71,
+          "title": "American Idol",
+          "text_sha256": "3033b4071d8e558250f8a86978f38605a4e2056e8a135d35e83ef34715a928ef"
+        },
+        {
+          "wikipedia_id": "msq-b70af6572119e4e6",
+          "start_paragraph_id": 25,
+          "end_paragraph_id": 25,
+          "title": "Charleston, South Carolina",
+          "text_sha256": "f0069d79f85f84609f8b0edf47d616497cee307cd0ce6cfd6bb5414d92370d8c"
+        },
+        {
+          "wikipedia_id": "msq-8318bbf6a2108829",
+          "start_paragraph_id": 8,
+          "end_paragraph_id": 8,
+          "title": "North Carolina",
+          "text_sha256": "3707aba8fa2bb133d27cbf715428f2bf8d326e0bb6a7f1ffe3e32975318a8ce4"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop3",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-4hop3__686976_637504_561108_170163",
+    "group_id": "question-f676a40b023d58be",
+    "question": "What genre is the organist with the Cheshire Cat album and the live album recorded at Montreux on the same label as the San Francisco Suite album's pianist?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "4hop3__686976_637504_561108_170163",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "jaz",
+        "answer_aliases": [
+          "jazz music",
+          "Jazz",
+          "jazz"
+        ],
+        "question_decomposition": [
+          {
+            "id": 686976,
+            "question": "San Francisco Suite >> performer",
+            "answer": "Freddie Redd",
+            "paragraph_support_idx": 15
+          },
+          {
+            "id": 637504,
+            "question": "#1 >> record label",
+            "answer": "Blue Note",
+            "paragraph_support_idx": 3
+          },
+          {
+            "id": 561108,
+            "question": "Cheshire Cat >> performer",
+            "answer": "Ronnie Foster",
+            "paragraph_support_idx": 1
+          },
+          {
+            "id": 170163,
+            "question": "#3 Live: Cookin' with #2 at Montreux >> genre",
+            "answer": "jaz",
+            "paragraph_support_idx": 5
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "jaz",
+      "jazz music",
+      "Jazz",
+      "jazz"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-fae23b26bb0c8b8a",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "San Francisco Suite",
+          "text_sha256": "aaa0aafcff436daa0b24b21c43724cfad8b18b79c1b4521d8dd174149f56f537"
+        },
+        {
+          "wikipedia_id": "msq-017664b32e045152",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Shades of Redd",
+          "text_sha256": "31f08cfc763befa783f856bde8c15ec35c75217d6b827c1343240c057de3f00f"
+        },
+        {
+          "wikipedia_id": "msq-aa1873c53866bde1",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Cheshire Cat (Ronnie Foster album)",
+          "text_sha256": "4de848cf04ca258272e09cc164a4653bef162274e7471b45a8465df7d226ed71"
+        },
+        {
+          "wikipedia_id": "msq-caeba6c07c9bea39",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Ronnie Foster Live: Cookin' with Blue Note at Montreux",
+          "text_sha256": "a43180b06d93d7f0bb86bb4bafc551fffd146ec915a15578218c973d0c07d806"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop3",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-4hop1__64964_84660_56765_148411",
+    "group_id": "question-6dc23a1994948906",
+    "question": "What's the position of the minister to the country Apache helicopters are based in the country with the most tornadoes in the world who negotiated a treaty in 1795?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "4hop1__64964_84660_56765_148411",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "Chief Justice of the United States",
+        "answer_aliases": [
+          "Secretary of State",
+          "Chief Justice",
+          "United States Secretary of State",
+          "Governor of New York"
+        ],
+        "question_decomposition": [
+          {
+            "id": 64964,
+            "question": "who has the most tornadoes in the world",
+            "answer": "the UK",
+            "paragraph_support_idx": 12
+          },
+          {
+            "id": 84660,
+            "question": "where are apache helicopters based in the #1",
+            "answer": "Britain",
+            "paragraph_support_idx": 3
+          },
+          {
+            "id": 56765,
+            "question": "minister to #2 who negotiated a treaty in 1795",
+            "answer": "John Jay",
+            "paragraph_support_idx": 19
+          },
+          {
+            "id": 148411,
+            "question": "What is the position of #3 ?",
+            "answer": "Chief Justice of the United States",
+            "paragraph_support_idx": 4
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Chief Justice of the United States",
+      "Secretary of State",
+      "Chief Justice",
+      "United States Secretary of State",
+      "Governor of New York"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-2e46511b161046e9",
+          "start_paragraph_id": 2,
+          "end_paragraph_id": 2,
+          "title": "Tornado climatology",
+          "text_sha256": "2380961c273dda1a1a6e2b679b8db4d9b246a11257cc6c58056682e4f0f18f93"
+        },
+        {
+          "wikipedia_id": "msq-f958b8f9802a791b",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Army Air Corps (United Kingdom)",
+          "text_sha256": "e14924ff93a5c2321c1637ffc6161ba6f455caaba644fba5b820616413218117"
+        },
+        {
+          "wikipedia_id": "msq-274ad2301cbfebb4",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Jay Treaty",
+          "text_sha256": "4ca06f3ca9329bcd86b58c2bea280b6fb25abe68efcbec0afc72889410ae5dae"
+        },
+        {
+          "wikipedia_id": "msq-af49602a195fa3bc",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "John Jay",
+          "text_sha256": "92669b0bfe5452dd2b491eb4560e31abfd355d56929612a7aa3509cd678c7809"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-4hop1__661054_783943_43666_426514",
+    "group_id": "question-f0eef042222599c3",
+    "question": "What is the genre of the ensemble having name starting with \"Out of the\" and ending with the name of the mascot of the US state having roads and freeways in the metropolitan headquartering Small Stone Records?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "4hop1__661054_783943_43666_426514",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "jaz",
+        "answer_aliases": [
+          "Jazz",
+          "jazz"
+        ],
+        "question_decomposition": [
+          {
+            "id": 661054,
+            "question": "Small Stone Records >> headquarters location",
+            "answer": "Detroit",
+            "paragraph_support_idx": 9
+          },
+          {
+            "id": 783943,
+            "question": "Roads and freeways in metropolitan #1 >> located in the administrative territorial entity",
+            "answer": "Michigan",
+            "paragraph_support_idx": 6
+          },
+          {
+            "id": 43666,
+            "question": "what is the name of #2 's mascot",
+            "answer": "BLUE",
+            "paragraph_support_idx": 8
+          },
+          {
+            "id": 426514,
+            "question": "Out of the #3 >> genre",
+            "answer": "jaz",
+            "paragraph_support_idx": 17
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "jaz",
+      "Jazz",
+      "jazz"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-e674988f31350675",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Small Stone Records",
+          "text_sha256": "c40924f65c864e91dc012862016049f787754c278b1b734a7fe15cb886418515"
+        },
+        {
+          "wikipedia_id": "msq-63bff5543866e4cc",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Mile Road System (Michigan)",
+          "text_sha256": "bc7ab352f7ba8d3f2a818b2dce61b7408cff7de8310192cae3034f0d492ca127"
+        },
+        {
+          "wikipedia_id": "msq-a6c123c2e7038798",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Biff, the Michigan Wolverine",
+          "text_sha256": "faea52731c45a3ca6a56008c2b89f55f031761312b5deae080c523842593ebb9"
+        },
+        {
+          "wikipedia_id": "msq-eaf1ee6b1bbab07d",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Out of the Blue (American band)",
+          "text_sha256": "6bfce75d54b233a3db052bf6b047387d241caf57db5d42bfec43634bc082dd7c"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-4hop3__786436_280480_58096_606586",
+    "group_id": "question-8dbdfd11d91f07b0",
+    "question": "In what country is Logan, in the county that shares a border with the county containing Hickory Corners, and the state where The Ozarks takes place?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "4hop3__786436_280480_58096_606586",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "U.S.",
+        "answer_aliases": [
+          "USA",
+          "U.S",
+          "the United States",
+          "United States",
+          "US"
+        ],
+        "question_decomposition": [
+          {
+            "id": 786436,
+            "question": "Hickory Corners >> located in the administrative territorial entity",
+            "answer": "Barry County",
+            "paragraph_support_idx": 15
+          },
+          {
+            "id": 280480,
+            "question": "#1 >> shares border with",
+            "answer": "Lawrence County",
+            "paragraph_support_idx": 2
+          },
+          {
+            "id": 58096,
+            "question": "where does the show the ozarks take place",
+            "answer": "Missouri",
+            "paragraph_support_idx": 14
+          },
+          {
+            "id": 606586,
+            "question": "Logan, #2 , #3 >> country",
+            "answer": "U.S.",
+            "paragraph_support_idx": 7
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "U.S.",
+      "USA",
+      "U.S",
+      "the United States",
+      "United States",
+      "US"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-568701c8e167fdff",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Hickory Corners, Michigan",
+          "text_sha256": "d276992aebf0e7ecf33aea0ab6ad919e4b302eb001b7eee10209f15aa858a8a3"
+        },
+        {
+          "wikipedia_id": "msq-4a51afc6c08dcf7b",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Monett, Missouri",
+          "text_sha256": "753ee46a2bd41043e15eddae5af450ca80a864413cfd0fc729b21bf4f81f9d8e"
+        },
+        {
+          "wikipedia_id": "msq-e7e3774cc9dda77d",
+          "start_paragraph_id": 1,
+          "end_paragraph_id": 1,
+          "title": "Ozark (TV series)",
+          "text_sha256": "408df034d379eeac81387327b6c1fc9fd223e81fe972eb367bfde4b6e4a77ffb"
+        },
+        {
+          "wikipedia_id": "msq-b63826fd2039bc88",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Logan, Lawrence County, Missouri",
+          "text_sha256": "a93cb5197500a82a6a4d01654baf8aaf06580e3395f94d6a1ab8ecfb5fb88107"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop3",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-train-4hop1__579907_415728_50519_158615",
+    "group_id": "question-5e233865a1dd994d",
+    "question": "What are the roles of Muslims across the country where the director of The Mystic Masseur was born?",
+    "source": {
+      "dataset": "musique",
+      "split": "train",
+      "record_id": "4hop1__579907_415728_50519_158615",
+      "filename": "musique_ans_v1.0_train.jsonl",
+      "original_output": {
+        "answer": "economics, politics, and culture of India",
+        "answer_aliases": [
+          "India",
+          "IND",
+          "in",
+          "IN"
+        ],
+        "question_decomposition": [
+          {
+            "id": 579907,
+            "question": "The Mystic Masseur >> director",
+            "answer": "Ismail Merchant",
+            "paragraph_support_idx": 7
+          },
+          {
+            "id": 415728,
+            "question": "#1 >> place of birth",
+            "answer": "Bombay",
+            "paragraph_support_idx": 6
+          },
+          {
+            "id": 50519,
+            "question": "in which country is the city of #2",
+            "answer": "India",
+            "paragraph_support_idx": 3
+          },
+          {
+            "id": 158615,
+            "question": "What are the roles of Muslims across #3 ?",
+            "answer": "economics, politics, and culture of India",
+            "paragraph_support_idx": 11
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "economics, politics, and culture of India",
+      "India",
+      "IND",
+      "in",
+      "IN"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-5e68c04639d4fe92",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "The Mystic Masseur",
+          "text_sha256": "4b58ddfa494521cc9aa8d3186f9c1fb8e31bc8789f2e7573a48d2128f9d6a509"
+        },
+        {
+          "wikipedia_id": "msq-6ff3e3b9e3ab3bea",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "The Courtesans of Bombay",
+          "text_sha256": "32c86e3ac4bf3a481a47a3136cda90942958adf9db2d04d69934bc783371a1a6"
+        },
+        {
+          "wikipedia_id": "msq-9f2ba6981e36ea0f",
+          "start_paragraph_id": 2,
+          "end_paragraph_id": 2,
+          "title": "Mumbai",
+          "text_sha256": "1d0c2b7bc4d510f47d83abd09918adf5f36de3c7b22dfe0c853f1abf9e4bc1c4"
+        },
+        {
+          "wikipedia_id": "msq-2b17107265abe7b9",
+          "start_paragraph_id": 1,
+          "end_paragraph_id": 1,
+          "title": "Islam in India",
+          "text_sha256": "1a265d574fa08e80b878293486076315dbf655ee8b41f45c10fcbd2873b98d85"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  }
+]

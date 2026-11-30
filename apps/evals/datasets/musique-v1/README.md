@@ -89,7 +89,7 @@ Each case records `corpus: musique`. Workers hold services for both corpora and
 pick one per case (`AnswerRequest.corpus`), so no restart is needed, and cases
 exported to a hosted dataset are still answered from this index. Pass `dataset: "musique-v1"` to `run_evals` or
 `run_retrieval_evals`, for example `{"dataset": "musique-v1", "limit": null}`.
-Add `strategy: "oracle"` to `run_evals` to answer from the gold paragraphs only.
+Add `runtime: "oracle"` to `run_evals` to answer from the gold paragraphs only.
 
 ## Citation and license
 

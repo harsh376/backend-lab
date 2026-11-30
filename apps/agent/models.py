@@ -10,17 +10,26 @@ from backend.services.answer_synthesis.answer_synthesis import (
     ArticleCandidates,
     ArticleEvidence,
     Paragraph,
+    SearchStep,
     SynthesisInput,
+)
+from backend.services.question_decomposition.question_decomposition import (
+    Decomposition,
+    DecompositionInput,
 )
 
 __all__ = [
     "AnswerRequest",
     "AnswerResult",
+    "Decomposition",
+    "DecompositionInput",
     "ArticleCandidates",
     "ArticleEvidence",
     "FinalAnswerInput",
     "FinalAnswerOutput",
+    "OracleRequest",
     "Paragraph",
+    "SearchStep",
     "SynthesisInput",
 ]
 
@@ -34,9 +43,6 @@ class AnswerRequest:
 
     budget_usd: float | None = None
     timeout_settings: dict[str, float | int] | None = None
-    # Oracle runs skip search and answer from these (article ID, paragraph ID)
-    # pairs only, giving a ceiling for retrieval improvements.
-    gold_paragraphs: list[tuple[str, int]] | None = None
     # Which corpus to search: kilt or musique.
     corpus: IndexName = IndexName.KILT
 
@@ -51,7 +57,20 @@ class AnswerRequest:
             raise ValueError("limit must be between 1 and 100")
         if self.corpus not in tuple(IndexName):
             raise ValueError("corpus must be one of " + ", ".join(IndexName))
-        if self.gold_paragraphs is not None and not self.gold_paragraphs:
+
+
+@dataclass
+class OracleRequest(AnswerRequest):
+    """Answer from these (article ID, paragraph ID) pairs instead of searching.
+
+    Gives a ceiling for retrieval improvements.
+    """
+
+    gold_paragraphs: list[tuple[str, int]] = field(default_factory=list)
+
+    def validate(self) -> None:
+        super().validate()
+        if not self.gold_paragraphs:
             raise ValueError("gold_paragraphs must not be empty")
 
 

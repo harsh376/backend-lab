@@ -7,9 +7,9 @@ from mcp import ClientSession
 from mcp.shared.memory import create_client_server_memory_streams
 from temporalio.client import WorkflowExecutionStatus
 
+from apps.agent.models import AnswerRequest, AnswerResult, Paragraph
+from apps.agent.runtimes import PipelineWorkflow
 from apps.mcp import server
-from apps.mcp.agent.models import AnswerRequest, AnswerResult, Paragraph
-from apps.mcp.agent.workflow import AnswerWorkflow
 from backend.config import Settings
 
 
@@ -61,7 +61,7 @@ async def test_mcp_answer_protocol(monkeypatch):
             assert not started.is_error
             run = json.loads(started.content[0].text)
             client.start_workflow.assert_awaited_once_with(
-                AnswerWorkflow.run,
+                PipelineWorkflow.run,
                 AnswerRequest(
                     "question", 5, timeout_settings=Settings().timeout_snapshot()
                 ),
@@ -159,7 +159,7 @@ async def test_idempotent_retry_returns_existing_run(monkeypatch, status):
         return_value=description
     )
     client.start_workflow.side_effect = WorkflowAlreadyStartedError(
-        first["run_id"], "AnswerWorkflow"
+        first["run_id"], "PipelineWorkflow"
     )
     retry = await server.answer("question", idempotency_key="eval:run:case")
     assert retry == {"run_id": first["run_id"], "status": status.name}
@@ -331,3 +331,58 @@ async def test_eval_limit_passes_through_for_either_source(
     monkeypatch.setattr(server.Client, "connect", AsyncMock(return_value=client))
     await server.run_evals(hosted_dataset=hosted_dataset, limit=limit)
     assert client.start_workflow.call_args.args[1].limit == limit
+
+
+async def test_budget_forwarded_by_mcp(monkeypatch):
+    from apps.mcp import server
+
+    client = Mock(start_workflow=AsyncMock())
+    monkeypatch.setattr(server, "temporal_client", AsyncMock(return_value=client))
+    await server.answer("question", budget_usd=0.05)
+    assert client.start_workflow.call_args.args[1].budget_usd == 0.05
+
+
+async def test_computed_overrun_is_returned_by_mcp(monkeypatch):
+    from temporalio.client import WorkflowExecutionStatus
+
+    from apps.mcp import server
+    from backend.budget import BudgetReport, Reservation
+
+    report = BudgetReport(0.1)
+    report.reserve("synthesis", Reservation("model", 10, 0.08))
+    assert report.overrun_usd == 0
+    report.reconcile(0.12)
+    answer = AnswerResult("answer", "explanation", budget=report)
+    handle = Mock(
+        describe=AsyncMock(return_value=Mock(status=WorkflowExecutionStatus.COMPLETED)),
+        result=AsyncMock(return_value=answer),
+    )
+    client = Mock()
+    client.get_workflow_handle.return_value = handle
+    monkeypatch.setattr(server, "temporal_client", AsyncMock(return_value=client))
+    result = await server.get_answer("answer-test")
+    assert result["result"]["budget"]["overrun_usd"] == pytest.approx(0.02)
+
+
+async def test_mcp_polling(monkeypatch):
+    from temporalio.client import WorkflowExecutionStatus
+
+    from apps.mcp import server
+
+    handle = Mock()
+    handle.describe = AsyncMock(
+        return_value=Mock(status=WorkflowExecutionStatus.RUNNING)
+    )
+    handle.result = AsyncMock(return_value=AnswerResult("evidence", "quote"))
+    client = Mock()
+    client.get_workflow_handle.return_value = handle
+    client.start_workflow = AsyncMock()
+    monkeypatch.setattr(server, "temporal_client", AsyncMock(return_value=client))
+    started = await server.answer("question")
+    assert started["status"] == "RUNNING"
+    pending = await server.get_answer(started["run_id"])
+    assert "result" not in pending
+    handle.result.assert_not_awaited()
+    handle.describe.return_value.status = WorkflowExecutionStatus.COMPLETED
+    completed = await server.get_answer(started["run_id"])
+    assert completed["result"]["short_answer"] == "evidence"

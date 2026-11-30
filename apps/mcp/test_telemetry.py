@@ -8,9 +8,11 @@ from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 from opentelemetry.trace import StatusCode
 
-from apps.mcp import server, telemetry
-from apps.mcp.agent.activities import AnswerActivities
-from apps.mcp.agent.models import AnswerRequest, Paragraph, SynthesisInput
+from apps.agent.models import AnswerRequest, Paragraph, SynthesisInput
+from apps.agent.runtimes.steps import StepActivities
+from apps.mcp import server
+from apps.mcp.sessions import chat_session
+from backend.observability import tracing
 from backend.services.answer_synthesis.answer_synthesis import (
     ExtractiveSynthesisService,
 )
@@ -19,12 +21,12 @@ from backend.services.answer_synthesis.answer_synthesis import (
 def test_disabled_without_credentials(monkeypatch):
     monkeypatch.delenv("LANGFUSE_PUBLIC_KEY", raising=False)
     monkeypatch.delenv("LANGFUSE_SECRET_KEY", raising=False)
-    telemetry.client.cache_clear()
-    assert telemetry.client() is None
-    with telemetry.observation("disabled") as span:
+    tracing.client.cache_clear()
+    assert tracing.client() is None
+    with tracing.observation("disabled") as span:
         assert span is None
-    assert telemetry.current_context() is None
-    telemetry.client.cache_clear()
+    assert tracing.current_context() is None
+    tracing.client.cache_clear()
 
 
 @pytest.mark.parametrize("sha", ["a" * 40, ""])
@@ -34,14 +36,14 @@ def test_client_records_build_commit_as_release(monkeypatch, sha):
     monkeypatch.setenv("LANGFUSE_TRACING_ENABLED", "true")
     monkeypatch.setenv("GIT_COMMIT_SHA", sha)
     factory = Mock()
-    monkeypatch.setattr(telemetry, "Langfuse", factory)
-    monkeypatch.setattr(telemetry.atexit, "register", Mock())
-    telemetry.client.cache_clear()
+    monkeypatch.setattr(tracing, "Langfuse", factory)
+    monkeypatch.setattr(tracing.atexit, "register", Mock())
+    tracing.client.cache_clear()
     try:
-        assert telemetry.client() is factory.return_value
+        assert tracing.client() is factory.return_value
         assert factory.call_args.kwargs["release"] == (sha or None)
     finally:
-        telemetry.client.cache_clear()
+        tracing.client.cache_clear()
 
 
 async def test_cross_process_context_and_errors(monkeypatch):
@@ -53,7 +55,7 @@ async def test_cross_process_context_and_errors(monkeypatch):
         tracer_provider=provider,
         span_exporter=exporter,
     )
-    monkeypatch.setattr(telemetry, "client", lambda: instance)
+    monkeypatch.setattr(tracing, "client", lambda: instance)
     temporal = Mock()
     temporal.start_workflow = AsyncMock()
     monkeypatch.setattr(server, "temporal_client", AsyncMock(return_value=temporal))
@@ -72,7 +74,7 @@ async def test_cross_process_context_and_errors(monkeypatch):
                 return_value=[ArticleEvidence("1", "v", "1", "Title", [paragraph.text])]
             )
         )
-        activities = AnswerActivities({"kilt": kilt}, ExtractiveSynthesisService())
+        activities = StepActivities({"kilt": kilt}, ExtractiveSynthesisService())
         assert (await activities.aretrieve(request))[0].citation_paragraphs() == [
             paragraph
         ]
@@ -185,10 +187,10 @@ async def test_experiment_cost_attribution_survives_temporal_boundary(
     from opentelemetry import baggage, context
     from temporalio.converter import DataConverter
 
+    from apps.agent.models import AnswerResult
     from apps.evals.datasets.dataset import load_cases
     from apps.evals.experiments import experiment_item
     from apps.evals.workflow import EvalCaseRequest
-    from apps.mcp.agent.models import AnswerResult
 
     exporter = InMemorySpanExporter()
     instance = Langfuse(
@@ -200,10 +202,10 @@ async def test_experiment_cost_attribution_survives_temporal_boundary(
             transport=httpx.MockTransport(lambda _: httpx.Response(200, json={}))
         ),
     )
-    monkeypatch.setattr(telemetry, "client", lambda: instance)
+    monkeypatch.setattr(tracing, "client", lambda: instance)
     monkeypatch.setattr(instance, "get_trace_url", lambda **_: None)
     monkeypatch.setattr(
-        telemetry.activity,
+        tracing.activity,
         "info",
         lambda: Mock(workflow_id="eval", workflow_run_id="run"),
     )
@@ -215,26 +217,26 @@ async def test_experiment_cost_attribution_survives_temporal_boundary(
     answer = AnswerResult("answer", "explanation")
 
     async def generate(_):
-        with telemetry.observation("synthesis", as_type="generation") as span:
+        with tracing.observation("synthesis", as_type="generation") as span:
             span.update(cost_details={"total": 0.4})
         return answer
 
-    activities = AnswerActivities(Mock(), Mock(synthesize=generate))
+    activities = StepActivities(Mock(), Mock(synthesize=generate))
     try:
         with (
-            telemetry.observation("eval_case"),
+            tracing.observation("eval_case"),
             experiment_item(EvalCaseRequest(case, experiment_name="test-limit-5")),
         ):
-            with telemetry.observation("answer"):
+            with tracing.observation("answer"):
                 # Arbitrary baggage must not be copied into workflow payloads.
                 token = context.attach(baggage.set_baggage("private", "excluded"))
                 try:
                     request = AnswerRequest(
-                        "question", trace_context=telemetry.current_context()
+                        "question", trace_context=tracing.current_context()
                     )
                 finally:
                     context.detach(token)
-            with telemetry.observation("judge", as_type="generation") as span:
+            with tracing.observation("judge", as_type="generation") as span:
                 span.update(cost_details={"total": 0.0008})
         converter = DataConverter.default
         request = (
@@ -248,7 +250,7 @@ async def test_experiment_cost_attribution_survives_temporal_boundary(
                 SynthesisInput("question", [], request.trace_context)
             )
             assert not baggage.get_all()
-            with telemetry.observation("unrelated"):
+            with tracing.observation("unrelated"):
                 pass
         finally:
             context.detach(token)
@@ -283,11 +285,11 @@ def test_settings_disable_tracing(monkeypatch, enabled):
     monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "pk-lf-test")
     monkeypatch.setenv("LANGFUSE_SECRET_KEY", "sk-lf-test")
     monkeypatch.setenv("LANGFUSE_TRACING_ENABLED", enabled)
-    telemetry.client.cache_clear()
+    tracing.client.cache_clear()
     try:
-        assert telemetry.client() is None
+        assert tracing.client() is None
     finally:
-        telemetry.client.cache_clear()
+        tracing.client.cache_clear()
 
 
 def test_client_uses_settings_explicitly(monkeypatch):
@@ -301,15 +303,15 @@ def test_client_uses_settings_explicitly(monkeypatch):
         langfuse_tracing_enabled=True,
         git_commit_sha="b" * 40,
     )
-    monkeypatch.setattr(telemetry, "Settings", lambda: settings)
+    monkeypatch.setattr(tracing, "Settings", lambda: settings)
     factory = Mock()
-    monkeypatch.setattr(telemetry, "Langfuse", factory)
+    monkeypatch.setattr(tracing, "Langfuse", factory)
     register = Mock()
-    monkeypatch.setattr(telemetry.atexit, "register", register)
-    telemetry.client.cache_clear()
+    monkeypatch.setattr(tracing.atexit, "register", register)
+    tracing.client.cache_clear()
     try:
-        assert telemetry.client() is factory.return_value
-        assert telemetry.client() is factory.return_value
+        assert tracing.client() is factory.return_value
+        assert tracing.client() is factory.return_value
         factory.assert_called_once_with(
             public_key="pk-lf-config",
             secret_key="sk-lf-config",
@@ -321,18 +323,18 @@ def test_client_uses_settings_explicitly(monkeypatch):
         register.assert_called_once_with(factory.return_value.shutdown)
         assert "sk-lf-config" not in repr(settings)
     finally:
-        telemetry.client.cache_clear()
+        tracing.client.cache_clear()
 
 
 async def test_observe_disabled_preserves_signature_and_defaults(monkeypatch):
     from inspect import signature
 
-    monkeypatch.setattr(telemetry, "client", lambda: None)
+    monkeypatch.setattr(tracing, "client", lambda: None)
 
     async def original(question: str, limit: int = 5) -> dict:
         return {"question": question, "limit": limit}
 
-    decorated = telemetry.observe("test")(original)
+    decorated = tracing.observe("test")(original)
     assert signature(decorated) == signature(original)
     assert await decorated(question="question") == {"question": "question", "limit": 5}
 
@@ -350,10 +352,10 @@ async def test_observe_infers_context_and_activity_metadata(monkeypatch, input_k
         captured.update(kwargs)
         yield span
 
-    monkeypatch.setattr(telemetry, "observation", observation)
-    monkeypatch.setattr(telemetry.activity, "in_activity", lambda: True)
+    monkeypatch.setattr(tracing, "observation", observation)
+    monkeypatch.setattr(tracing.activity, "in_activity", lambda: True)
     monkeypatch.setattr(
-        telemetry.activity,
+        tracing.activity,
         "info",
         lambda: Mock(
             workflow_id="answer-1",
@@ -363,7 +365,7 @@ async def test_observe_infers_context_and_activity_metadata(monkeypatch, input_k
         ),
     )
 
-    @telemetry.observe("test")
+    @tracing.observe("test")
     async def execute(data=None, trace_context=None):
         return "done"
 
@@ -395,18 +397,18 @@ async def test_observe_infers_function_and_registered_activity_names(monkeypatch
         names.append(name)
         yield None
 
-    monkeypatch.setattr(telemetry, "observation", observation)
+    monkeypatch.setattr(tracing, "observation", observation)
 
-    @telemetry.observe()
+    @tracing.observe()
     async def plain_function():
         return "done"
 
     @activity.defn(name="registered-activity")
-    @telemetry.observe()
+    @tracing.observe()
     async def activity_function():
         return "done"
 
-    @telemetry.observe("explicit")
+    @tracing.observe("explicit")
     async def overridden():
         return "done"
 
@@ -421,11 +423,11 @@ async def test_chat_session_missing_or_invalid_metadata(thread_id):
     ctx = Mock(method="tools/call", meta={"threadId": thread_id})
 
     async def call_next(ctx):
-        assert telemetry.current_session_id() is None
+        assert tracing.current_session_id() is None
         return "done"
 
-    assert await telemetry.chat_session(ctx, call_next) == "done"
-    assert telemetry.current_session_id() is None
+    assert await chat_session(ctx, call_next) == "done"
+    assert tracing.current_session_id() is None
 
 
 async def test_chat_sessions_propagate_without_leaking(monkeypatch):
@@ -439,7 +441,7 @@ async def test_chat_sessions_propagate_without_leaking(monkeypatch):
         tracer_provider=provider,
         span_exporter=exporter,
     )
-    monkeypatch.setattr(telemetry, "client", lambda: instance)
+    monkeypatch.setattr(tracing, "client", lambda: instance)
     temporal = Mock(start_workflow=AsyncMock())
     monkeypatch.setattr(server, "temporal_client", AsyncMock(return_value=temporal))
     monkeypatch.setattr(
@@ -458,7 +460,7 @@ async def test_chat_sessions_propagate_without_leaking(monkeypatch):
             with provider.get_tracer("mcp-python-sdk").start_as_current_span(
                 "answer", attributes={"gen_ai.operation.name": "execute_tool"}
             ):
-                await telemetry.chat_session(ctx, submit)
+                await chat_session(ctx, submit)
             request = temporal.start_workflow.call_args.args[1]
             assert request.session_id == f"codex:{chat_id}"
             converter = DataConverter.default
@@ -467,7 +469,7 @@ async def test_chat_sessions_propagate_without_leaking(monkeypatch):
                     await converter.encode([request]), [AnswerRequest]
                 )
             )[0]
-            activities = AnswerActivities(
+            activities = StepActivities(
                 {"kilt": Mock(asearch_evidences=AsyncMock(return_value=[]))},
                 ExtractiveSynthesisService(),
             )
@@ -480,12 +482,12 @@ async def test_chat_sessions_propagate_without_leaking(monkeypatch):
             with provider.get_tracer("mcp-python-sdk").start_as_current_span(
                 "get_answer", attributes={"gen_ai.operation.name": "execute_tool"}
             ):
-                await telemetry.chat_session(ctx, poll)
-            assert telemetry.current_session_id() is None
+                await chat_session(ctx, poll)
+            assert tracing.current_session_id() is None
         with provider.get_tracer("mcp-python-sdk").start_as_current_span(
             "no-chat", attributes={"gen_ai.operation.name": "execute_tool"}
         ):
-            await telemetry.chat_session(Mock(method="tools/call", meta=None), poll)
+            await chat_session(Mock(method="tools/call", meta=None), poll)
         instance.flush()
         spans = exporter.get_finished_spans()
         for index, chat_id in enumerate(["chat-a", "chat-b", "chat-a"]):
@@ -501,14 +503,12 @@ async def test_chat_sessions_propagate_without_leaking(monkeypatch):
 
 async def test_chat_session_resets_after_error():
     async def fail(ctx):
-        assert telemetry.current_session_id() == "codex:chat-a"
+        assert tracing.current_session_id() == "codex:chat-a"
         raise RuntimeError("failed")
 
     with pytest.raises(RuntimeError, match="failed"):
-        await telemetry.chat_session(
-            Mock(method="tools/call", meta={"threadId": "chat-a"}), fail
-        )
-    assert telemetry.current_session_id() is None
+        await chat_session(Mock(method="tools/call", meta={"threadId": "chat-a"}), fail)
+    assert tracing.current_session_id() is None
 
 
 async def test_eval_tools_enrich_sdk_root_spans(monkeypatch):
@@ -522,7 +522,7 @@ async def test_eval_tools_enrich_sdk_root_spans(monkeypatch):
         tracer_provider=provider,
         span_exporter=exporter,
     )
-    monkeypatch.setattr(telemetry, "client", lambda: instance)
+    monkeypatch.setattr(tracing, "client", lambda: instance)
     results = [{"case_id": "case", "evaluators": {"answers": {"correctness": 1}}}]
     handle = Mock(
         describe=AsyncMock(return_value=Mock(status=WorkflowExecutionStatus.COMPLETED)),
@@ -536,7 +536,7 @@ async def test_eval_tools_enrich_sdk_root_spans(monkeypatch):
             "run_evals", attributes={"gen_ai.operation.name": "execute_tool"}
         ):
             started = await server.run_evals(limit=1)
-            parent = telemetry.current_context()
+            parent = tracing.current_context()
         assert temporal.start_workflow.call_args.args[1].trace_context == parent
         assert temporal.start_workflow.call_args.args[1].timeout == 600
         with provider.get_tracer("mcp-python-sdk").start_as_current_span(
@@ -556,7 +556,7 @@ async def test_eval_tools_enrich_sdk_root_spans(monkeypatch):
             "experiment_name": None,
             "hosted_dataset": None,
             "dataset": "kilt-v1",
-            "strategy": "pipeline",
+            "runtime": "pipeline",
         }
         assert (
             json.loads(submission.attributes["langfuse.observation.output"]) == started

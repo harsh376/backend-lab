@@ -30,7 +30,6 @@ from backend.repositories.musique import (  # noqa: E402
     ElasticsearchMusiqueRepository,
 )
 from backend.services.musique.corpus import (  # noqa: E402
-    DEV_FILE,
     Corpus,
     build_corpus,
     read_jsonl,
@@ -70,7 +69,7 @@ def hop_count(record: dict) -> int:
     return int(match.group(1))
 
 
-def make_case(record: dict, corpus: Corpus, filename: str = DEV_FILE) -> dict:
+def make_case(record: dict, corpus: Corpus, split: str = "dev") -> dict:
     paragraphs = record["paragraphs"]
     decomposition = record["question_decomposition"]
     # Order evidence by reasoning step; fall back to supporting flags.
@@ -107,14 +106,14 @@ def make_case(record: dict, corpus: Corpus, filename: str = DEV_FILE) -> dict:
         )
     )
     case = {
-        "case_id": f"musique-dev-{record['id']}",
+        "case_id": f"musique-{split}-{record['id']}",
         "group_id": question_group_id(record["question"]),
         "question": record["question"],
         "source": {
             "dataset": "musique",
-            "split": "dev",
+            "split": split,
             "record_id": record["id"],
-            "filename": filename,
+            "filename": split_file(split),
             "original_output": {
                 "answer": record["answer"],
                 "answer_aliases": record.get("answer_aliases", []),
@@ -164,44 +163,49 @@ def sample_records(
     return selected, counts
 
 
+def split_file(split: str) -> str:
+    return f"musique_ans_v1.0_{split}.jsonl"
+
+
 def build_dataset(args) -> Path:
-    output_dir = Path(args.output_dir)
-    dev_path = output_dir / "dev.json"
-    if dev_path.exists() and not args.overwrite:
-        raise FileExistsError(f"{dev_path} exists; pass --overwrite")
+    split = args.split
+    output_dir = Path(args.output_dir or DATASET_DIR.with_name(dataset_name(split)))
+    cases_path = output_dir / f"{split}.json"
+    if cases_path.exists() and not args.overwrite:
+        raise FileExistsError(f"{cases_path} exists; pass --overwrite")
     data_dir = Path(args.data_dir).expanduser()
     corpus = build_corpus(data_dir)
-    records = list(read_jsonl(data_dir / DEV_FILE))
+    records = list(read_jsonl(data_dir / split_file(split)))
     selected, counts = sample_records(records, args.per_hop, args.seed)
-    cases = [make_case(record, corpus) for record in selected]
+    cases = [make_case(record, corpus, split) for record in selected]
     output_dir.mkdir(parents=True, exist_ok=True)
-    dev_path.write_text(json.dumps(cases, indent=2, ensure_ascii=False) + "\n")
-    dev_source = next(s for s in corpus.sources if s["filename"] == DEV_FILE)
+    cases_path.write_text(json.dumps(cases, indent=2, ensure_ascii=False) + "\n")
+    source = next(s for s in corpus.sources if s["filename"] == split_file(split))
     manifest = {
-        "dataset_version": "musique-v1",
+        "dataset_version": dataset_name(split),
         "schema_version": 1,
         "corpus": IndexName.MUSIQUE,
         "corpus_index": args.index,
         "source": SOURCE,
         "corpus_snapshot": corpus.snapshot(),
-        "files": {"dev": "dev.json"},
-        "case_counts": {"dev": len(cases)},
-        "status": "dev_unreviewed",
+        "files": {split: cases_path.name},
+        "case_counts": {split: len(cases)},
+        "status": f"{split}_unreviewed",
         "split_seed": args.seed,
         "split_group_key": "group_id",
         "sampling": {
             "seed": args.seed,
             "method": (
                 "one random.Random(seed); for hop counts 2, 3, 4 in order, sort "
-                "answerable dev records by id, shuffle, and take the first "
+                f"answerable {split} records by id, shuffle, and take the first "
                 "per_hop unique normalized questions"
             ),
             "per_hop": args.per_hop,
             "source": {
                 "dataset": "musique",
-                "split": "dev",
-                "filename": DEV_FILE,
-                "sha256": dev_source["sha256"],
+                "split": split,
+                "filename": split_file(split),
+                "sha256": source["sha256"],
                 "source_record_count": len(records),
             },
             "strata": counts,
@@ -209,7 +213,12 @@ def build_dataset(args) -> Path:
         "built_at": datetime.now(UTC).isoformat(timespec="seconds"),
     }
     (output_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    return dev_path
+    return cases_path
+
+
+def dataset_name(split: str) -> str:
+    """The dev sample is the eval set; other splits get their own directory."""
+    return "musique-v1" if split == "dev" else f"musique-v1-{split}"
 
 
 async def index_corpus(args) -> int:
@@ -334,7 +343,13 @@ def make_parser() -> argparse.ArgumentParser:
     build.add_argument("--data-dir", required=True)
     build.add_argument("--per-hop", type=int, default=20)
     build.add_argument("--seed", type=int, default=42)
-    build.add_argument("--output-dir", default=str(DATASET_DIR))
+    build.add_argument(
+        "--split",
+        choices=["dev", "train"],
+        default="dev",
+        help="train samples a tuning set into musique-v1-train",
+    )
+    build.add_argument("--output-dir", help="default: the split's dataset directory")
     build.add_argument("--overwrite", action="store_true")
     build.add_argument("--verify", action="store_true")
     elasticsearch(build)
@@ -361,7 +376,8 @@ def main() -> None:
             if args.verify:
                 args.dataset, args.write = str(path), True
                 args.report = str(
-                    DATASET_DIR.parents[1] / "runs/musique-v1-verification.json"
+                    DATASET_DIR.parents[1]
+                    / f"runs/{dataset_name(args.split)}-verification.json"
                 )
                 sys.exit(asyncio.run(verify_dataset(args)))
             return

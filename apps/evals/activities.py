@@ -10,6 +10,8 @@ from temporalio import activity
 from temporalio.client import Client, WorkflowFailureError
 from temporalio.exceptions import ApplicationError
 
+from apps.agent.models import AnswerRequest, OracleRequest
+from apps.agent.runtimes import DecomposeWorkflow, OracleWorkflow, PipelineWorkflow
 from apps.evals.datasets.dataset import load_cases, local_dataset_path, select_cases
 from apps.evals.datasets.hosted_dataset import HostedDatasetService
 from apps.evals.evaluators.answers import evaluate_correctness
@@ -18,18 +20,21 @@ from apps.evals.evaluators.retrieval import (
     RETRIEVAL_METRICS,
     evaluate_retrieval,
 )
+from apps.evals.evaluators.search import (
+    COST_METRICS,
+    SEARCH_METRICS,
+    evaluate_search,
+)
 from apps.evals.experiments import (
     case_trace_context,
     experiment_item,
 )
-from apps.evals.models import EvalCase, EvalType, Strategy
+from apps.evals.models import EvalCase, EvalType, Runtime
 from apps.evals.workflow import EvalCaseRequest, EvalRunRequest
-from apps.mcp import telemetry
-from apps.mcp.agent.models import AnswerRequest
-from apps.mcp.agent.workflow import AnswerWorkflow
-from apps.mcp.telemetry import current_context, observation, observe
 from backend.config import Settings
 from backend.domains.run_ids import RunIdPrefix
+from backend.observability import tracing
+from backend.observability.tracing import current_context, observation, observe
 from backend.services.answer_synthesis.answer_synthesis import (
     AnswerSynthesisService,
     SynthesisInput,
@@ -46,8 +51,13 @@ async def _evaluate_answer_correctness(case: EvalCase, output: dict) -> dict:
     )
 
 
+async def _evaluate_search(case: EvalCase, output: dict) -> dict:
+    return evaluate_search(case, output)
+
+
 EVALUATORS = [
     ("answer_correctness", _evaluate_answer_correctness),
+    ("search", _evaluate_search),
 ]
 
 
@@ -112,11 +122,7 @@ async def evaluate_mcp_case(request: EvalCaseRequest) -> dict:
             request.timeout,
             context,
             request.timeout_settings,
-            **(
-                {"gold_paragraphs": gold_paragraphs(case)}
-                if request.strategy == Strategy.ORACLE
-                else {}
-            ),
+            runtime=request.runtime,
         )
         result["evaluators"] = await _run_evaluators(case, result["output"])
         if context:
@@ -153,13 +159,13 @@ async def _evaluate_one(case, output, evaluator_name, evaluator):
 
 
 def _mark_evaluator_error(message):
-    instance = telemetry.client()
+    instance = tracing.client()
     if instance is not None:
         instance.update_current_span(level="ERROR", status_message=message)
 
 
 def _record_evaluation(result):
-    instance = telemetry.client()
+    instance = tracing.client()
     if instance is None:
         return
     instance.update_current_span(
@@ -170,9 +176,11 @@ def _record_evaluation(result):
     )
     for name, judgment in result["evaluators"].items():
         for metric, value in judgment.items():
-            if (metric == "correctness" or metric in RETRIEVAL_METRICS) and isinstance(
-                value, (int, float)
-            ):
+            if (
+                metric == "correctness"
+                or metric in RETRIEVAL_METRICS
+                or metric in SEARCH_METRICS + COST_METRICS
+            ) and isinstance(value, (int, float)):
                 instance.score_current_span(
                     name=metric,
                     value=value,
@@ -203,13 +211,29 @@ def gold_paragraphs(case: EvalCase) -> list[tuple[str, int]]:
     return pairs
 
 
+def _pipeline_request(case: EvalCase, **common) -> AnswerRequest:
+    return AnswerRequest(case.question, **common)
+
+
+def _oracle_request(case: EvalCase, **common) -> OracleRequest:
+    return OracleRequest(case.question, gold_paragraphs=gold_paragraphs(case), **common)
+
+
+# The one place a runtime is chosen: its workflow and how a case becomes its input.
+RUNTIMES = {
+    Runtime.PIPELINE: (PipelineWorkflow.run, _pipeline_request),
+    Runtime.ORACLE: (OracleWorkflow.run, _oracle_request),
+    Runtime.DECOMPOSE: (DecomposeWorkflow.run, _pipeline_request),
+}
+
+
 async def _generate_answer(
     case,
     timeout,
     eval_context,
     timeout_settings=None,
     *,
-    gold_paragraphs=None,
+    runtime=Runtime.PIPELINE,
 ):
     """Run the answer directly; stable IDs prevent duplicate submissions."""
     info = activity.info()
@@ -239,12 +263,12 @@ async def _generate_answer(
         try:
             async with asyncio.timeout(timeout):
                 client = await Client.connect(Settings().temporal_address)
+                run, make_request = RUNTIMES[runtime]
                 handle = await client.start_workflow(
-                    AnswerWorkflow.run,
-                    AnswerRequest(
-                        case.question,
+                    run,
+                    make_request(
+                        case,
                         limit=10,
-                        gold_paragraphs=gold_paragraphs,
                         corpus=case.corpus,
                         timeout_settings=timeout_settings,
                         trace_context=current_context(),
