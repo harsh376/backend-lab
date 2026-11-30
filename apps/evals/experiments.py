@@ -61,7 +61,7 @@ def experiment_item(request):
         )
     else:
         metadata.update(
-            answer_model=settings.mcp_answer_model,
+            answer_model=settings.agent_answer_model,
             judge_model=settings.eval_judge_model,
             runtime=getattr(request, "runtime", Runtime.PIPELINE),
             corpus=request.case.corpus,

@@ -6,7 +6,7 @@ from abc import ABC, abstractmethod
 from collections import Counter
 from collections.abc import Callable
 from contextlib import AbstractContextManager
-from dataclasses import dataclass, field, replace
+from dataclasses import asdict, dataclass, field, replace
 
 import litellm
 from pydantic import BaseModel, ConfigDict, ValidationError
@@ -30,6 +30,14 @@ class ArticleCandidates:
 
 
 @dataclass
+class Finding:
+    """A sub-question a runtime already answered on the way to the question."""
+
+    question: str
+    answer: str
+
+
+@dataclass
 class SynthesisInput:
     question: str
     paragraphs: list[Paragraph] = field(default_factory=list)
@@ -37,6 +45,8 @@ class SynthesisInput:
     session_id: str | None = None
     reservation: Reservation | None = None
     evidences: list[ArticleEvidence] | None = None
+    # Earlier sub-question answers, shown alongside the paragraphs.
+    findings: list[Finding] = field(default_factory=list)
 
     def citation_paragraphs(self) -> list[Paragraph]:
         if self.evidences is not None:
@@ -70,6 +80,8 @@ class AnswerResult:
     search_steps: list[SearchStep] = field(default_factory=list)
     # Model calls the runtime made, including those whose answer was not final.
     model_calls: int = 0
+    # Why a runtime stopped short of its normal path (budget stops excepted).
+    stop_reason: str | None = None
 
 
 class AnswerSynthesisService(ABC):
@@ -144,6 +156,15 @@ COMPACT_SYSTEM_PROMPT = FULL_SYSTEM_PROMPT.replace(
 )
 
 
+FINDINGS_PROMPT_SUFFIX = "+findings-v1"
+FINDINGS_SYSTEM_PROMPT = """
+Findings are short answers to sub-questions, found earlier from these same
+paragraphs. Use them to follow the chain from the question to its answer, but
+cite only paragraph_ref values: a finding is not evidence on its own, and an
+answer must still be supported by the cited paragraphs.
+"""
+
+
 class SynthesisResponse(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
@@ -189,7 +210,8 @@ class ModelAnswerSynthesisService(AnswerSynthesisService):
             messages,
             response_schema=SynthesisResponse,
             schema_name="evidence_answer",
-            prompt_version=self.prompt_version,
+            prompt_version=self.prompt_version
+            + (FINDINGS_PROMPT_SUFFIX if data.findings else ""),
             observation_name="answer_model",
         )
         return self._parse_response(
@@ -253,13 +275,21 @@ class ModelAnswerSynthesisService(AnswerSynthesisService):
         return [
             {
                 "role": "system",
-                "content": self.system_prompt,
+                "content": self.system_prompt
+                + (FINDINGS_SYSTEM_PROMPT if data.findings else ""),
             },
             {
                 "role": "user",
                 "content": json.dumps(
                     {
                         "question": data.question,
+                        # Only runtimes that answer sub-questions send findings,
+                        # so other prompts are unchanged.
+                        **(
+                            {"findings": [asdict(f) for f in data.findings]}
+                            if data.findings
+                            else {}
+                        ),
                         "articles": articles,
                     }
                 ),
@@ -335,8 +365,10 @@ class CompactArticleSynthesisService(ModelAnswerSynthesisService):
     ):
         super().__init__(settings, model=model, observation_factory=observation_factory)
         context_settings = settings or Settings()
-        self.context_max_tokens = context_settings.mcp_answer_context_max_tokens
-        self.context_max_paragraphs = context_settings.mcp_answer_context_max_paragraphs
+        self.context_max_tokens = context_settings.agent_answer_context_max_tokens
+        self.context_max_paragraphs = (
+            context_settings.agent_answer_context_max_paragraphs
+        )
         self.passage_ranker = passage_ranker or create_passage_ranker(context_settings)
 
     async def prepare_input(self, data: SynthesisInput) -> SynthesisInput:
@@ -442,5 +474,5 @@ def create_synthesis_service(
     observation_factory: Callable[..., AbstractContextManager] = no_observation,
 ) -> ModelAnswerSynthesisService:
     """Resolve configuration once; services own experiment-specific behavior."""
-    service_class = _SYNTHESIS_SERVICES[settings.mcp_answer_context_mode]
+    service_class = _SYNTHESIS_SERVICES[settings.agent_answer_context_mode]
     return service_class(settings, model=model, observation_factory=observation_factory)

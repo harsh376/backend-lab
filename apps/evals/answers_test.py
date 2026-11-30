@@ -112,7 +112,7 @@ def test_summary_excludes_unscored_answers(values, expected, count):
 async def test_default_judge_uses_configured_temperature(monkeypatch):
     from apps.evals.evaluators import answers
 
-    monkeypatch.setenv("MCP_ANSWER_MODEL", "ollama_chat/qwen3.8")
+    monkeypatch.setenv("AGENT_ANSWER_MODEL", "ollama_chat/qwen3.8")
     monkeypatch.setenv("EVAL_JUDGE_TEMPERATURE", "0")
     response = litellm.ModelResponse(
         choices=[

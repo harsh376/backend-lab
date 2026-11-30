@@ -86,7 +86,7 @@ async def test_ollama_translation_without_cloud_credentials(monkeypatch):
     model = LiteLLMStructuredModel(
         Settings(
             _env_file=None,
-            mcp_answer_model="ollama_chat/qwen3.8",
+            agent_answer_model="ollama_chat/qwen3.8",
             timeout_model_request_seconds=180,
             openai_api_key=None,
             anthropic_api_key=None,
@@ -124,7 +124,7 @@ async def test_temperature_is_sent_only_when_configured(monkeypatch, temperature
     acompletion = AsyncMock(return_value=response)
     monkeypatch.setattr(litellm, "acompletion", acompletion)
     model = LiteLLMStructuredModel(
-        Settings(_env_file=None, mcp_answer_model="ollama_chat/qwen3.8"),
+        Settings(_env_file=None, agent_answer_model="ollama_chat/qwen3.8"),
         temperature=temperature,
     )
     await model.complete(

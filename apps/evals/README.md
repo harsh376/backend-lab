@@ -113,14 +113,14 @@ Configure the answer worker through environment variables (also forwarded by
 `compose/mcp.yaml`):
 
 ```dotenv
-MCP_ANSWER_CONTEXT_MODE=compact
-MCP_ANSWER_CONTEXT_MAX_TOKENS=5000
-MCP_ANSWER_CONTEXT_MAX_PARAGRAPHS=12
-MCP_ANSWER_PASSAGE_RANKER=bm25
+AGENT_ANSWER_CONTEXT_MODE=compact
+AGENT_ANSWER_CONTEXT_MAX_TOKENS=5000
+AGENT_ANSWER_CONTEXT_MAX_PARAGRAPHS=12
+AGENT_ANSWER_PASSAGE_RANKER=bm25
 ```
 
 Paragraph scoring is delegated to a `PassageRanker`
-(`backend/services/passage_ranking`), selected by `MCP_ANSWER_PASSAGE_RANKER`.
+(`backend/services/passage_ranking`), selected by `AGENT_ANSWER_PASSAGE_RANKER`.
 Rankers receive each candidate paragraph with its article's zero-based retrieval
 rank and return one score per candidate; diversity, deduplication, and the
 token/paragraph budget remain in compact synthesis. `bm25` is the window scorer
@@ -128,7 +128,7 @@ described above. Retrieval eval results record the active `passage_ranker`.
 
 The token budget includes the serialized system/user messages, question,
 citation metadata, response schema, and a small framing allowance. It excludes
-output tokens, which remain controlled by `MCP_ANSWER_MAX_TOKENS`. LiteLLM uses a
+output tokens, which remain controlled by `AGENT_ANSWER_MAX_TOKENS`. LiteLLM uses a
 generic tokenizer for unknown models, so this is an estimate; actual provider
 counts may differ, particularly for local Ollama models.
 
@@ -155,7 +155,7 @@ Selection runs outside the worker event loop, uses no model calls, and is shared
 by budget quoting and generation. Retrieval remains
 unchanged; retrieval-to-synthesis Temporal payloads still carry complete articles.
 
-Set `MCP_ANSWER_CONTEXT_MODE=full` for the full-article control. Full mode ignores
+Set `AGENT_ANSWER_CONTEXT_MODE=full` for the full-article control. Full mode ignores
 both Compact limits and retains the previous `article-synthesis-v3` prompt.
 Compact generations use `compact-synthesis-v1`; inspect generation inputs and
 reported prompt tokens alongside that version. Rebuild/restart the answer worker
@@ -249,7 +249,7 @@ Invalid arguments, missing cases, or invalid datasets fail the workflow.
 Completed results include final-answer correctness and a mean correctness summary
 with a count of scored cases. Intermediate operations are not evaluated.
 
-The correctness judge (`EVAL_JUDGE_MODEL`, defaulting to `MCP_ANSWER_MODEL`) runs
+The correctness judge (`EVAL_JUDGE_MODEL`, defaulting to `AGENT_ANSWER_MODEL`) runs
 at `EVAL_JUDGE_TEMPERATURE`, default `0`, and each judgment records the
 temperature it used. At the model's default sampling, an offline re-judge of 66
 saved answers (2026-10-29) flipped verdicts on 4 answers across 3 samples and
@@ -417,7 +417,7 @@ passages come from the inclusive paragraph ranges in `evidence_sets`; overlappin
 ranges and repeated paragraphs count once. In `full` mode every retrieved
 paragraph is kept; in `compact` mode a reference paragraph in a retrieved article
 earns no credit unless it survives ranking and the
-`MCP_ANSWER_CONTEXT_MAX_TOKENS`/`MCP_ANSWER_CONTEXT_MAX_PARAGRAPHS` budget, so
+`AGENT_ANSWER_CONTEXT_MAX_TOKENS`/`AGENT_ANSWER_CONTEXT_MAX_PARAGRAPHS` budget, so
 configure the eval worker's context settings to match the answer worker. Results
 record `synthesis_service` and per-cutoff `synthesis_paragraph_counts`, without
 article text. Passage scores require `passage_verified`; page-only verified cases
@@ -431,7 +431,7 @@ Retrieval and scoring execute inside one eval activity using the same
 `KiltService.asearch_evidences` path as the answer worker. Full article text never
 enters Temporal activity outputs or workflow results for retrieval evals. No
 answer worker is needed and no model is called; synthesis preparation only counts
-tokens for `MCP_ANSWER_MODEL`, but the worker builds that model's client at
+tokens for `AGENT_ANSWER_MODEL`, but the worker builds that model's client at
 startup, so OpenAI/Anthropic models still require their API key to be set. The
 eval worker needs Elasticsearch:
 configure `ELASTICSEARCH_URL` and `KILT_INDEX` (Compose defaults to

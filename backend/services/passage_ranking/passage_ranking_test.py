@@ -35,7 +35,7 @@ class RecordingRanker(PassageRanker):
 def compact(ranker, **overrides):
     config = Settings(
         _env_file=None,
-        mcp_answer_model="ollama_chat/qwen3.8",
+        agent_answer_model="ollama_chat/qwen3.8",
         **overrides,
     )
     return CompactArticleSynthesisService(config, passage_ranker=ranker)
@@ -63,7 +63,7 @@ def test_factory_resolves_configured_ranker():
 
 def test_compact_defaults_to_configured_ranker():
     service = CompactArticleSynthesisService(
-        Settings(_env_file=None, mcp_answer_model="ollama_chat/qwen3.8")
+        Settings(_env_file=None, agent_answer_model="ollama_chat/qwen3.8")
     )
     assert isinstance(service.passage_ranker, BM25PassageRanker)
 
@@ -102,7 +102,7 @@ async def test_compact_ranks_paragraph_input_by_first_article_appearance():
 
 async def test_compact_selects_by_injected_ranker_scores():
     paragraphs = [paragraph("1", i, f"Paragraph {i}") for i in range(4)]
-    service = compact(RecordingRanker(), mcp_answer_context_max_paragraphs=2)
+    service = compact(RecordingRanker(), agent_answer_context_max_paragraphs=2)
     prepared = await service.prepare_input(SynthesisInput("question", paragraphs))
     # Highest scores are the last two candidates; output keeps original order.
     assert [p.paragraph_id for p in prepared.paragraphs] == [2, 3]
@@ -112,6 +112,6 @@ async def test_compact_selects_by_injected_ranker_scores():
 def test_invalid_ranker_setting_is_rejected(monkeypatch, value):
     from pydantic import ValidationError
 
-    monkeypatch.setenv("MCP_ANSWER_PASSAGE_RANKER", value)
+    monkeypatch.setenv("AGENT_ANSWER_PASSAGE_RANKER", value)
     with pytest.raises(ValidationError):
         Settings(_env_file=None)

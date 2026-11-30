@@ -27,9 +27,9 @@ def _clear_env(monkeypatch) -> None:
 
 
 @pytest.mark.parametrize("override", [None, "", "anthropic/judge"])
-def test_model_fallback_resolved_in_settings(monkeypatch, override):
-    field = "eval_judge_model"
-    monkeypatch.setenv("MCP_ANSWER_MODEL", "ollama_chat/answer")
+@pytest.mark.parametrize("field", ["eval_judge_model", "agent_planner_model"])
+def test_model_fallback_resolved_in_settings(monkeypatch, override, field):
+    monkeypatch.setenv("AGENT_ANSWER_MODEL", "ollama_chat/answer")
     monkeypatch.delenv(field.upper(), raising=False)
     if override is not None:
         monkeypatch.setenv(field.upper(), override)
@@ -126,9 +126,9 @@ def test_reads_environment_variables(monkeypatch) -> None:
 @pytest.mark.parametrize(
     "field,value",
     [
-        ("MCP_ANSWER_CONTEXT_MODE", "unknown"),
-        ("MCP_ANSWER_CONTEXT_MAX_TOKENS", "0"),
-        ("MCP_ANSWER_CONTEXT_MAX_PARAGRAPHS", "-1"),
+        ("AGENT_ANSWER_CONTEXT_MODE", "unknown"),
+        ("AGENT_ANSWER_CONTEXT_MAX_TOKENS", "0"),
+        ("AGENT_ANSWER_CONTEXT_MAX_PARAGRAPHS", "-1"),
     ],
 )
 def test_invalid_synthesis_context_settings(monkeypatch, field, value):
@@ -138,14 +138,14 @@ def test_invalid_synthesis_context_settings(monkeypatch, field, value):
 
 
 def test_synthesis_context_environment(monkeypatch):
-    monkeypatch.setenv("MCP_ANSWER_CONTEXT_MODE", "full")
-    monkeypatch.setenv("MCP_ANSWER_CONTEXT_MAX_TOKENS", "4000")
-    monkeypatch.setenv("MCP_ANSWER_CONTEXT_MAX_PARAGRAPHS", "8")
+    monkeypatch.setenv("AGENT_ANSWER_CONTEXT_MODE", "full")
+    monkeypatch.setenv("AGENT_ANSWER_CONTEXT_MAX_TOKENS", "4000")
+    monkeypatch.setenv("AGENT_ANSWER_CONTEXT_MAX_PARAGRAPHS", "8")
     config = Settings(_env_file=None)
-    assert config.mcp_answer_context_mode == "full"
-    assert config.mcp_answer_context_max_tokens == 4000
-    assert config.mcp_answer_context_max_paragraphs == 8
-    assert "mcp_answer_context_mode" not in config.timeout_snapshot()
+    assert config.agent_answer_context_mode == "full"
+    assert config.agent_answer_context_max_tokens == 4000
+    assert config.agent_answer_context_max_paragraphs == 8
+    assert "agent_answer_context_mode" not in config.timeout_snapshot()
 
 
 def test_judge_temperature_defaults_to_deterministic(monkeypatch):

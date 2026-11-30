@@ -35,5 +35,6 @@ def evaluate_search(case: EvalCase, output: dict) -> dict:
         "model_calls": result.get("model_calls", 0),
         "prompt_tokens": usage.get("prompt_tokens"),
         "completion_tokens": usage.get("completion_tokens"),
+        "stop_reason": result.get("stop_reason"),
         "depth": SEARCH_DEPTH,
     }

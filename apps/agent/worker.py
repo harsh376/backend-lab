@@ -4,9 +4,9 @@ from elasticsearch import AsyncElasticsearch
 from temporalio.client import Client
 from temporalio.worker import Worker
 
-from apps.agent.runtimes import DecomposeWorkflow, OracleWorkflow, PipelineWorkflow
-from apps.agent.runtimes.decompose_runtime import DecomposeActivities
+from apps.agent.runtimes import OracleWorkflow, PipelineWorkflow, PlanExecuteWorkflow
 from apps.agent.runtimes.oracle_runtime import OracleActivities
+from apps.agent.runtimes.plan_execute_runtime import PlanExecuteActivities
 from apps.agent.runtimes.steps import StepActivities
 from backend.config import Settings
 from backend.observability.tracing import client as telemetry_client
@@ -15,9 +15,7 @@ from backend.services.answer_synthesis.answer_synthesis import (
     create_synthesis_service,
 )
 from backend.services.corpora import create_evidence_services
-from backend.services.question_decomposition.question_decomposition import (
-    QuestionDecompositionService,
-)
+from backend.services.planning.planning import PlanningService
 
 TASK_QUEUE = "kilt-answers"
 
@@ -32,21 +30,21 @@ async def main() -> None:
             create_synthesis_service(settings, observation_factory=observation),
         )
         oracle = OracleActivities(evidence_services)
-        decompose = DecomposeActivities(
-            QuestionDecompositionService(settings, observation_factory=observation)
+        plan_execute = PlanExecuteActivities(
+            PlanningService(settings, observation_factory=observation)
         )
         worker = Worker(
             client,
             task_queue=TASK_QUEUE,
-            workflows=[PipelineWorkflow, OracleWorkflow, DecomposeWorkflow],
+            workflows=[PipelineWorkflow, OracleWorkflow, PlanExecuteWorkflow],
             activities=[
                 steps.aretrieve,
                 steps.aquote_synthesis,
                 steps.agenerate,
                 steps.arecord_result,
                 oracle.aretrieve_gold,
-                decompose.aquote_decomposition,
-                decompose.adecompose,
+                plan_execute.aquote_plan,
+                plan_execute.aplan,
             ],
             # Activities are coroutines on the event loop, so bound them here
             # rather than by a thread pool size.

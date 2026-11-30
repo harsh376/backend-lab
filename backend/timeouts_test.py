@@ -3,7 +3,7 @@
 from temporalio import workflow
 from temporalio.worker.workflow_sandbox import SandboxedWorkflowRunner
 
-from apps.agent.runtimes import DecomposeWorkflow, OracleWorkflow, PipelineWorkflow
+from apps.agent.runtimes import OracleWorkflow, PipelineWorkflow, PlanExecuteWorkflow
 from apps.evals.workflow import EvalWorkflow
 from backend.config import Settings
 
@@ -29,5 +29,5 @@ def test_outer_deadlines_allow_model_calls_and_scoring():
 
 async def test_workflow_timeout_imports_are_sandbox_safe():
     runner = SandboxedWorkflowRunner()
-    for cls in (PipelineWorkflow, OracleWorkflow, DecomposeWorkflow, EvalWorkflow):
+    for cls in (PipelineWorkflow, OracleWorkflow, PlanExecuteWorkflow, EvalWorkflow):
         runner.prepare_workflow(workflow._Definition.must_from_class(cls))

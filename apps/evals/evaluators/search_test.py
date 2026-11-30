@@ -46,18 +46,27 @@ def test_no_search_is_unscored_and_failures_are_skipped():
 
 
 def test_summary_counts_outcomes_and_averages_search():
-    def run(correct, abstained, recall):
+    def run(correct, abstained, recall, stop_reason=None):
         return {
             "output": {"status": "COMPLETED", "result": {"abstained": abstained}},
             "evaluators": {
                 "answer_correctness": {"correctness": correct},
-                "search": {"search_recall@10": recall, "searches": 2},
+                "search": {
+                    "search_recall@10": recall,
+                    "searches": 2,
+                    "stop_reason": stop_reason,
+                },
             },
         }
 
     summary = summarize_answers(
-        [run(1, False, 1.0), run(0, False, 0.5), run(0, True, None)]
+        [
+            run(1, False, 1.0),
+            run(0, False, 0.5),
+            run(0, True, None, "plan_fallback: invalid JSON"),
+        ]
     )
+    assert summary["search"]["stop_reasons"] == {"plan_fallback": 1}
     assert (summary["right"], summary["wrong"], summary["abstained"]) == (1, 1, 1)
     assert summary["right_when_answered"] == 0.5
     assert summary["search"]["search_recall@10"] == 0.75

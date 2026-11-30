@@ -109,13 +109,16 @@ class Settings(DatabaseSettings):
     kilt_index: str = IndexName.KILT
     musique_index: str = IndexName.MUSIQUE
 
-    mcp_answer_model: str = "openai/gpt-5.6-terra"
-    mcp_answer_max_tokens: PositiveInt = 1024
-    mcp_answer_context_mode: Literal["compact", "full"] = "compact"
-    mcp_answer_context_max_tokens: PositiveInt = 5000
-    mcp_answer_context_max_paragraphs: PositiveInt = 12
-    mcp_answer_passage_ranker: Literal["bm25"] = "bm25"
+    agent_answer_model: str = "openai/gpt-5.6-terra"
+    agent_answer_max_tokens: PositiveInt = 1024
+    agent_answer_context_mode: Literal["compact", "full"] = "compact"
+    agent_answer_context_max_tokens: PositiveInt = 5000
+    agent_answer_context_max_paragraphs: PositiveInt = 12
+    agent_answer_passage_ranker: Literal["bm25"] = "bm25"
     eval_judge_model: str = ""
+    # Planning calls (which tools to call, in what order); answering stays on
+    # AGENT_ANSWER_MODEL.
+    agent_planner_model: str = ""
     # Deterministic judging; empty uses the provider default for models that
     # reject temperature overrides.
     eval_judge_temperature: NonNegativeFloat | None = 0
@@ -141,10 +144,10 @@ class Settings(DatabaseSettings):
     def empty_temperature_uses_provider_default(cls, value):
         return None if value == "" else value
 
-    @field_validator("eval_judge_model", mode="before")
+    @field_validator("eval_judge_model", "agent_planner_model", mode="before")
     @classmethod
     def resolve_answer_model_fallback(cls, value, info: ValidationInfo) -> str:
-        return value or info.data["mcp_answer_model"]
+        return value or info.data["agent_answer_model"]
 
     @property
     def otlp_enabled(self) -> bool:

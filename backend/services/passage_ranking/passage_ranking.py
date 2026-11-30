@@ -51,4 +51,4 @@ _PASSAGE_RANKERS: dict[str, type[PassageRanker]] = {
 
 def create_passage_ranker(settings: Settings) -> PassageRanker:
     """Resolve the configured ranker once, like synthesis services."""
-    return _PASSAGE_RANKERS[settings.mcp_answer_passage_ranker]()
+    return _PASSAGE_RANKERS[settings.agent_answer_passage_ranker]()

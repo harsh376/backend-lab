@@ -127,7 +127,7 @@ async def test_quote_failure_abstains_before_dispatch(monkeypatch):
 
 async def test_model_checks_reservation_before_provider_call(monkeypatch):
     model = LiteLLMStructuredModel(
-        Settings(mcp_answer_model="openai/test", openai_api_key="test")
+        Settings(agent_answer_model="openai/test", openai_api_key="test")
     )
     pricing = Mock(return_value=(0.01, 0.02))
     monkeypatch.setattr(litellm, "cost_per_token", pricing)
@@ -166,7 +166,7 @@ async def test_no_evidence_spends_nothing(monkeypatch):
 
 async def test_reserved_model_call_dispatches_and_rejects_price_increase(monkeypatch):
     model = LiteLLMStructuredModel(
-        Settings(mcp_answer_model="openai/test", openai_api_key="test")
+        Settings(agent_answer_model="openai/test", openai_api_key="test")
     )
     pricing = Mock(return_value=(0.01, 0.02))
     monkeypatch.setattr(litellm, "cost_per_token", pricing)

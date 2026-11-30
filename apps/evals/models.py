@@ -18,7 +18,7 @@ class AnswerSummary(TypedDict):
     wrong: NotRequired[int]
     abstained: NotRequired[int]
     right_when_answered: NotRequired[float | None]
-    search: NotRequired[dict[str, float | int | None]]
+    search: NotRequired[dict[str, float | int | dict[str, int] | None]]
 
 
 class EvalRunResponse(TypedDict):
@@ -43,8 +43,8 @@ class Runtime(StrEnum):
     PIPELINE = "pipeline"
     # Answer from each case's first gold evidence set, skipping search.
     ORACLE = "oracle"
-    # Plan sub-questions, then search and answer each in order.
-    DECOMPOSE = "decompose"
+    # Plan a graph of search and answer calls, run it, then synthesize.
+    PLAN_EXECUTE = "plan_execute"
 
 
 class LocalDataset(StrEnum):

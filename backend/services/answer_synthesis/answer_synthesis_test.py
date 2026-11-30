@@ -55,7 +55,7 @@ def completion(monkeypatch, evidence):
 
 def settings(model="openai/gpt-5.6-terra"):
     return Settings(
-        mcp_answer_model=model,
+        agent_answer_model=model,
         openai_api_key="test-openai-key",
         anthropic_api_key="test-anthropic-key",
     )
@@ -78,7 +78,7 @@ def settings(model="openai/gpt-5.6-terra"):
 async def test_provider_selection_and_original_citations(
     completion, evidence, model, key, mode, adapter_class, prompt_version
 ):
-    config = settings(model).model_copy(update={"mcp_answer_context_mode": mode})
+    config = settings(model).model_copy(update={"agent_answer_context_mode": mode})
     adapter = create_synthesis_service(config)
     assert isinstance(adapter, adapter_class)
     synthesize = adapter
@@ -203,7 +203,7 @@ async def test_unknown_pricing_keeps_answer(completion, evidence, monkeypatch):
 
 @pytest.mark.parametrize("model", ["gpt-5.6-terra", "openai/", "gemini/model"])
 def test_invalid_provider_configuration(model):
-    with pytest.raises(ValueError, match="MCP_ANSWER_MODEL"):
+    with pytest.raises(ValueError, match="AGENT_ANSWER_MODEL"):
         create_synthesis_service(settings(model))
 
 
@@ -444,7 +444,7 @@ async def test_article_evidences_remain_separate_and_citations_keep_article_iden
 def compact_adapter(**overrides):
     config = settings().model_copy(
         update={
-            "mcp_answer_context_mode": "compact",
+            "agent_answer_context_mode": "compact",
             **overrides,
         }
     )
@@ -493,7 +493,7 @@ async def test_compact_budget_skips_oversized_paragraph_without_truncating_citat
         Paragraph("v:1:0", "v", "1", 0, "Magazine", "magazine began " * 5000),
         Paragraph("v:2:7", "v", "2", 7, "Magazine", "The magazine began in 1844."),
     ]
-    adapter = compact_adapter(mcp_answer_context_max_tokens=700)
+    adapter = compact_adapter(agent_answer_context_max_tokens=700)
     data = SynthesisInput("When did the magazine begin?", paragraphs)
     prepared = await adapter.prepare_input(data)
     assert prepared.paragraphs == [paragraphs[1]]
@@ -508,7 +508,7 @@ async def test_compact_keeps_multiple_articles_and_original_paragraph_order():
         Paragraph("v:1:2", "v", "1", 2, "One", "Alpha publisher was founded earlier."),
         Paragraph("v:2:4", "v", "2", 4, "Two", "Beta publisher is Acme."),
     ]
-    adapter = compact_adapter(mcp_answer_context_max_paragraphs=2)
+    adapter = compact_adapter(agent_answer_context_max_paragraphs=2)
     prepared = await adapter.prepare_input(
         SynthesisInput("Alpha Beta publisher", paragraphs)
     )
@@ -534,7 +534,7 @@ async def test_compact_rejects_citation_to_retrieved_but_omitted_paragraph(
         paragraph_id=9,
         text="Magazine magazine began in 1900.",
     )
-    adapter = compact_adapter(mcp_answer_context_max_paragraphs=1)
+    adapter = compact_adapter(agent_answer_context_max_paragraphs=1)
     data = SynthesisInput("When did magazine magazine begin?", [evidence, other])
     selected = (await adapter.prepare_input(data)).paragraphs
     omitted = next(p for p in [evidence, other] if p not in selected)
@@ -551,7 +551,7 @@ async def test_compact_rejects_citation_to_retrieved_but_omitted_paragraph(
 
 
 async def test_compact_no_fitting_context_skips_model(completion, evidence):
-    adapter = compact_adapter(mcp_answer_context_max_tokens=1)
+    adapter = compact_adapter(agent_answer_context_max_tokens=1)
     result = await adapter.synthesize(SynthesisInput("When?", [evidence]))
     assert result.abstained
     completion.assert_not_awaited()
@@ -560,9 +560,9 @@ async def test_compact_no_fitting_context_skips_model(completion, evidence):
 async def test_full_mode_bypasses_compact_limits(evidence):
     config = settings().model_copy(
         update={
-            "mcp_answer_context_mode": "full",
-            "mcp_answer_context_max_tokens": 1,
-            "mcp_answer_context_max_paragraphs": 1,
+            "agent_answer_context_mode": "full",
+            "agent_answer_context_max_tokens": 1,
+            "agent_answer_context_max_paragraphs": 1,
         }
     )
     adapter = FullArticleSynthesisService(config)
@@ -583,7 +583,7 @@ async def test_ollama_quote_and_generation_use_identical_article_context(
     from backend.domains.kilt import ArticleEvidence
 
     config = settings("ollama_chat/qwen3.8").model_copy(
-        update={"mcp_answer_context_mode": mode}
+        update={"agent_answer_context_mode": mode}
     )
     adapter = create_synthesis_service(config)
     adapter.model.quote = Mock(return_value=None)
@@ -602,3 +602,30 @@ async def test_ollama_quote_and_generation_use_identical_article_context(
     )
     if isinstance(adapter, CompactArticleSynthesisService):
         assert adapter._context_tokens(await adapter.prepare_input(data)) <= 2000
+
+
+def test_findings_are_sent_only_when_present():
+    import json
+    from unittest.mock import Mock
+
+    from backend.services.answer_synthesis.answer_synthesis import (
+        FINDINGS_SYSTEM_PROMPT,
+        Finding,
+        FullArticleSynthesisService,
+        Paragraph,
+        SynthesisInput,
+    )
+
+    service = FullArticleSynthesisService(model=Mock())
+    paragraph = Paragraph("v:1:0", "v", "1", 0, "Band", "Ann leads Band.")
+    plain = service._serialize_messages(SynthesisInput("Who leads?", [paragraph]))
+    assert FINDINGS_SYSTEM_PROMPT not in plain[0]["content"]
+    assert "findings" not in json.loads(plain[1]["content"])
+
+    noted = service._serialize_messages(
+        SynthesisInput("Who leads?", [paragraph], findings=[Finding("Band?", "Band")])
+    )
+    assert noted[0]["content"].endswith(FINDINGS_SYSTEM_PROMPT)
+    assert json.loads(noted[1]["content"])["findings"] == [
+        {"question": "Band?", "answer": "Band"}
+    ]

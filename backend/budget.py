@@ -59,8 +59,12 @@ class BudgetReport:
         self.entries.append(BudgetEntry(stage, quote))
         return True
 
-    def reconcile(self, cost: float | None) -> bool:
-        entry = self.entries[-1]
+    def reconcile(self, cost: float | None, entry: BudgetEntry | None = None) -> bool:
+        """Settle a reservation; entry defaults to the latest one.
+
+        Pass the entry when model calls run concurrently.
+        """
+        entry = entry or self.entries[-1]
         if cost is None or not math.isfinite(cost) or cost < 0:
             entry.status = "unresolved"
             self.stop_reason = "unknown_cost"

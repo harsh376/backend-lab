@@ -123,6 +123,14 @@ def summarize_answers(results: list[dict]) -> AnswerSummary:
         ]
         search[metric] = sum(scored) / len(scored) if scored else None
         search[f"{metric}_count"] = len(scored)
+    stop_reasons: dict[str, int] = {}
+    for result in results:
+        reason = result.get("evaluators", {}).get("search", {}).get("stop_reason")
+        if reason:
+            # Group by kind, e.g. "plan_fallback: invalid JSON" -> plan_fallback.
+            kind = reason.split(":", 1)[0]
+            stop_reasons[kind] = stop_reasons.get(kind, 0) + 1
+    search["stop_reasons"] = stop_reasons
     return {
         "correctness": sum(values) / len(values) if values else None,
         "correctness_count": len(values),

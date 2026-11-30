@@ -9,7 +9,7 @@ from temporalio.common import RetryPolicy
 from temporalio.exceptions import ActivityError
 
 with workflow.unsafe.imports_passed_through():
-    from apps.agent.models import DecompositionInput, SynthesisInput
+    from apps.agent.models import PlanInput, SynthesisInput
     from backend.budget import BudgetReport, Reservation
     from backend.config import Settings
 
@@ -30,7 +30,7 @@ class BudgetStage:
 async def budget_stage(
     budget_report: BudgetReport | None,
     stage: str,
-    data: SynthesisInput | DecompositionInput,
+    data: SynthesisInput | PlanInput,
     *,
     settings: Settings | None = None,
 ):
@@ -56,14 +56,16 @@ async def budget_stage(
         raise BudgetStopped from error
     if not budget_report.reserve(stage, quote):
         raise BudgetStopped
+    # Captured before any await: concurrent stages each settle their own entry.
+    entry = budget_report.entries[-1]
     # The quote is recorded before the model activity is scheduled.
     data.reservation = quote
     accounting = BudgetStage()
     try:
         yield accounting
-        if not budget_report.reconcile(accounting.usage_cost_usd):
+        if not budget_report.reconcile(accounting.usage_cost_usd, entry):
             raise BudgetStopped
     except ActivityError as error:
-        budget_report.entries[-1].status = "unresolved"
+        entry.status = "unresolved"
         budget_report.stop_reason = "unknown_provider_outcome"
         raise BudgetStopped from error

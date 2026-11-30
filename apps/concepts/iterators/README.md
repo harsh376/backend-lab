@@ -11,8 +11,10 @@ It doesn't track position, so it can be looped over many times.
 
 ```python
 nums = [1, 2, 3]
-for x in nums: ...   # fresh iterator each time
-for x in nums: ...   # works again
+for x in nums:
+    ...  # fresh iterator each time
+for x in nums:
+    ...  # works again
 ```
 
 ### Iterator: a cursor that remembers its position
@@ -21,17 +23,19 @@ Has `__next__()` (returns the next item or raises `StopIteration`) and `__iter__
 
 ```python
 it = iter([1, 2, 3])
-next(it)   # 1
-list(it)   # [2, 3]
-list(it)   # []  (already used up)
+next(it)  # 1
+list(it)  # [2, 3]
+list(it)  # []  (already used up)
 ```
 
 ```python
 class Countdown:
     def __init__(self, start: int) -> None:
         self.current = start
+
     def __iter__(self) -> "Countdown":
         return self
+
     def __next__(self) -> int:
         if self.current <= 0:
             raise StopIteration
@@ -61,7 +65,8 @@ def countdown(start: int) -> Iterator[int]:
         yield start
         start -= 1
 
-squares = (x * x for x in range(10))   # generator expression, lazy
+
+squares = (x * x for x in range(10))  # generator expression, lazy
 ```
 
 ### Comparison
@@ -77,8 +82,8 @@ squares = (x * x for x in range(10))   # generator expression, lazy
 
 ```python
 e = (x for x in range(10) if x % 2 == 0)
-sum(e)   # 20
-max(e)   # ValueError: max() arg is an empty sequence
+sum(e)  # 20
+max(e)  # ValueError: max() arg is an empty sequence
 ```
 
 To loop more than once, make `__iter__` a generator:
@@ -87,6 +92,7 @@ To loop more than once, make `__iter__` a generator:
 class Evens:
     def __init__(self, n: int) -> None:
         self.n = n
+
     def __iter__(self) -> Iterator[int]:
         yield from (x for x in range(self.n) if x % 2 == 0)
 ```
@@ -112,8 +118,10 @@ class Evens:
 class Ticker:
     def __init__(self, n: int) -> None:
         self.i, self.n = 0, n
-    def __aiter__(self) -> Self:            # not async
+
+    def __aiter__(self) -> Self:  # not async
         return self
+
     async def __anext__(self) -> int:
         if self.i >= self.n:
             raise StopAsyncIteration
@@ -121,13 +129,16 @@ class Ticker:
         self.i += 1
         return self.i
 
-async def ticker(n: int) -> AsyncIterator[int]:   # async generator, the usual form
+
+async def ticker(n: int) -> AsyncIterator[int]:  # async generator, the usual form
     for i in range(1, n + 1):
         await asyncio.sleep(0.1)
         yield i
 
+
 async def main() -> None:
-    async for t in ticker(3): ...
+    async for t in ticker(3):
+        ...
     squares = [x * x async for x in ticker(3)]
     first = await anext(ticker(3))
 ```

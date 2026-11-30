@@ -53,7 +53,7 @@ def completion(monkeypatch, evidence):
 
 def settings(model="openai/gpt-5.6-terra"):
     return Settings(
-        mcp_answer_model=model,
+        agent_answer_model=model,
         openai_api_key="test-openai-key",
         anthropic_api_key="test-anthropic-key",
     )

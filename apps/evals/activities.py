@@ -11,7 +11,7 @@ from temporalio.client import Client, WorkflowFailureError
 from temporalio.exceptions import ApplicationError
 
 from apps.agent.models import AnswerRequest, OracleRequest
-from apps.agent.runtimes import DecomposeWorkflow, OracleWorkflow, PipelineWorkflow
+from apps.agent.runtimes import OracleWorkflow, PipelineWorkflow, PlanExecuteWorkflow
 from apps.evals.datasets.dataset import load_cases, local_dataset_path, select_cases
 from apps.evals.datasets.hosted_dataset import HostedDatasetService
 from apps.evals.evaluators.answers import evaluate_correctness
@@ -223,7 +223,7 @@ def _oracle_request(case: EvalCase, **common) -> OracleRequest:
 RUNTIMES = {
     Runtime.PIPELINE: (PipelineWorkflow.run, _pipeline_request),
     Runtime.ORACLE: (OracleWorkflow.run, _oracle_request),
-    Runtime.DECOMPOSE: (DecomposeWorkflow.run, _pipeline_request),
+    Runtime.PLAN_EXECUTE: (PlanExecuteWorkflow.run, _pipeline_request),
 }
 
 

@@ -9,28 +9,27 @@ from backend.services.answer_synthesis.answer_synthesis import (
     AnswerResult,
     ArticleCandidates,
     ArticleEvidence,
+    Finding,
     Paragraph,
     SearchStep,
     SynthesisInput,
 )
-from backend.services.question_decomposition.question_decomposition import (
-    Decomposition,
-    DecompositionInput,
-)
+from backend.services.planning.planning import PlanInput, ToolPlan
 
 __all__ = [
     "AnswerRequest",
     "AnswerResult",
-    "Decomposition",
-    "DecompositionInput",
     "ArticleCandidates",
     "ArticleEvidence",
     "FinalAnswerInput",
     "FinalAnswerOutput",
+    "Finding",
     "OracleRequest",
+    "PlanInput",
     "Paragraph",
     "SearchStep",
     "SynthesisInput",
+    "ToolPlan",
 ]
 
 

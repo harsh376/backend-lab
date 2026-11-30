@@ -193,8 +193,8 @@ async def run_evals(
     dataset is answered from its own corpus (kilt or musique index).
     runtime picks the answer workflow: pipeline (one search), oracle (skips
     search and answers from each case's gold paragraphs, a ceiling for
-    retrieval improvements) or decompose (plans sub-questions, then searches
-    and answers each in order).
+    retrieval improvements) or plan_execute (plans a graph of search and
+    answer calls, runs it, then synthesizes).
     limit defaults to three cases for either source; pass None for all eligible cases.
     Use case_id to select an item, or tags to filter metadata.
     Pass tags=[] to disable tag filtering. Hosted datasets default to no tag filter.
