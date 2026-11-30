@@ -119,6 +119,8 @@ class Settings(DatabaseSettings):
     # Planning calls (which tools to call, in what order); answering stays on
     # AGENT_ANSWER_MODEL.
     agent_planner_model: str = ""
+    # A 10-call plan needs more output than a short answer.
+    agent_planner_max_tokens: PositiveInt = 2048
     # Deterministic judging; empty uses the provider default for models that
     # reject temperature overrides.
     eval_judge_temperature: NonNegativeFloat | None = 0

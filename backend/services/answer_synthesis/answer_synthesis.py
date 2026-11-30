@@ -85,6 +85,10 @@ class AnswerResult:
     stop_reason: str | None = None
     # The tool calls a planning runtime ran, as planned (plan_execute only).
     plan: list[dict[str, Any]] | None = None
+    # Mistakes in that plan fixed in code before it ran (plan_execute only).
+    plan_repairs: list[str] = field(default_factory=list)
+    # Plans the planner returned that could not run, with why (plan_execute only).
+    rejected_plans: list[dict[str, Any]] = field(default_factory=list)
 
 
 class AnswerSynthesisService(ABC):

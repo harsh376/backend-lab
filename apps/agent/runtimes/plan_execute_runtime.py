@@ -1,9 +1,11 @@
 """Runtime A: plan a graph of tool calls, then run it.
 
-The model plans once and never revises the plan. Calls whose inputs are ready
-run in parallel; an answer call's short answer is piped into later calls that
-reference it as {Ek}. A call whose input is missing is skipped. The plan's last
-call answers the question, and its result is the run's answer.
+The model plans once and never revises the plan after it starts running. A plan
+that cannot run gets one repair turn before the fallback plan is used. Calls
+whose inputs are ready run in parallel; an answer call's short answer is piped
+into later calls that reference it as {Ek}. A call whose input is missing is
+skipped. The plan's last call answers the question, and its result is the
+run's answer.
 """
 
 import asyncio
@@ -44,6 +46,7 @@ with workflow.unsafe.imports_passed_through():
         PlanInput,
         PlannedCall,
         PlanningService,
+        RejectedPlan,
         ToolPlan,
         fill,
     )
@@ -95,11 +98,19 @@ class PlanExecuteWorkflow:
         )
         stop_reason = None
         planned = None
+        repairs: list[str] = []
+        rejected: list[RejectedPlan] = []
         try:
             plan = await self._plan(state)
-            state.tally.add(plan.usage, plan.usage_cost_usd)
             if plan.problem is not None:
+                # One repair turn: the planner sees its plan and why it was
+                # rejected. If that plan is unusable too, run the fallback.
+                rejected.append(RejectedPlan(plan.problem, plan.response))
+                plan = await self._plan(state, rejected[-1])
+            if plan.problem is not None:
+                rejected.append(RejectedPlan(plan.problem, plan.response))
                 stop_reason = f"plan_fallback: {plan.problem}"
+            repairs = plan.repairs
             planned = [asdict(call) for call in plan.calls]
             state.final_id = plan.calls[-1].id
             await self._execute(plan.calls, state)
@@ -116,6 +127,8 @@ class PlanExecuteWorkflow:
             stop_reason = f"{stop_reason}; {failed}" if stop_reason else failed
         answer.stop_reason = stop_reason
         answer.plan = planned
+        answer.plan_repairs = repairs
+        answer.rejected_plans = [asdict(r) for r in rejected]
         searched = [e for found in state.searched.values() for e in found]
         return await finish(answer, state.budget_report, request, searched)
 
@@ -256,11 +269,12 @@ class PlanExecuteWorkflow:
         return fill(call.text, state.short_answers())
 
     @staticmethod
-    async def _plan(state: _Run) -> ToolPlan:
+    async def _plan(state: _Run, rejected: RejectedPlan | None = None) -> ToolPlan:
         data = PlanInput(
             state.request.question,
             state.request.trace_context,
             state.request.session_id,
+            rejected=rejected,
         )
         async with budget_stage(
             state.budget_report, "plan", data, settings=state.settings
@@ -278,6 +292,7 @@ class PlanExecuteWorkflow:
                 retry_policy=model_retry_policy(state.budget_report, state.settings),
             )
             stage.record_cost(plan.usage_cost_usd)
+        state.tally.add(plan.usage, plan.usage_cost_usd)
         return plan
 
 

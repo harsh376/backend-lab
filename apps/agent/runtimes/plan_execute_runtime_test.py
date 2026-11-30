@@ -14,7 +14,7 @@ from apps.agent.models import (
 )
 from apps.agent.runtimes import plan_execute_runtime as module
 from backend.budget import Reservation
-from backend.services.planning.planning import PlannedCall
+from backend.services.planning.planning import PlannedCall, RejectedPlan
 
 
 def paragraph(n):
@@ -25,9 +25,14 @@ class Fake:
     """Fake activities. A search returns one article named after its query;
     an answer call returns the result keyed by its filled question."""
 
-    def __init__(self, calls, answers, *, problem=None, quote=None, fail=None):
+    def __init__(
+        self, calls, answers, *, problem=None, quote=None, fail=None, plans=None
+    ):
         self.calls, self.answers = calls, answers
         self.problem, self.quote, self.fail = problem, quote, fail
+        # Plans returned in turn; by default every plan call returns calls.
+        self.plans = plans
+        self.plan_inputs = []
         self.log = []  # (activity, question)
         self.answer_inputs = {}  # question -> SynthesisInput
         self.active = self.peak = 0
@@ -35,6 +40,9 @@ class Fake:
     async def execute(self, name, data, **kwargs):
         self.log.append((name, getattr(data, "question", None)))
         if name == "plan_tool_calls":
+            self.plan_inputs.append(data)
+            if self.plans is not None:
+                return self.plans.pop(0)
             return ToolPlan(
                 self.calls,
                 usage={"prompt_tokens": 10},
@@ -163,15 +171,55 @@ async def test_an_abstained_final_call_is_the_runs_answer(monkeypatch):
     assert result.explanation == "no"
 
 
+FALLBACK = [
+    PlannedCall("E1", "search", "Who led it?"),
+    PlannedCall("E2", "answer", "Who led it?", ["E1"]),
+]
+
+
 async def test_fallback_plan_is_recorded_as_the_stop_reason(monkeypatch):
-    calls = [
-        PlannedCall("E1", "search", "Who led it?"),
-        PlannedCall("E2", "answer", "Who led it?", ["E1"]),
-    ]
-    fake = Fake(calls, {"Who led it?": hop("Ann", 1)}, problem="invalid JSON")
+    fake = Fake(FALLBACK, {"Who led it?": hop("Ann", 1)}, problem="invalid JSON")
     result = await run(monkeypatch, fake)
+    # The repair turn failed too, so the fallback ran.
+    assert len(fake.plan_inputs) == 2
     assert result.stop_reason == "plan_fallback: invalid JSON"
     assert result.short_answer == "Ann"
+    assert [r["problem"] for r in result.rejected_plans] == ["invalid JSON"] * 2
+
+
+async def test_a_rejected_plan_gets_one_repair_turn(monkeypatch):
+    plans = [
+        ToolPlan(
+            FALLBACK,
+            usage={"prompt_tokens": 10},
+            usage_cost_usd=0.01,
+            problem="the last call is not an answer call",
+            response="{bad}",
+        ),
+        ToolPlan(
+            CHAIN,
+            usage={"prompt_tokens": 20},
+            usage_cost_usd=0.02,
+            repairs=["E4: added E2 to depends_on"],
+        ),
+    ]
+    # Fresh answers: the run's final AnswerResult is updated in place.
+    answers = {"Which band is Joe in?": hop("Band", 1), "Who led it?": hop("Ann", 2)}
+    fake = Fake(CHAIN, answers, plans=plans)
+    result = await run(monkeypatch, fake)
+    assert fake.plan_inputs[0].rejected is None
+    assert fake.plan_inputs[1].rejected == RejectedPlan(
+        "the last call is not an answer call", "{bad}"
+    )
+    assert result.short_answer == "Ann"
+    assert result.stop_reason is None
+    assert result.rejected_plans == [
+        {"problem": "the last call is not an answer call", "response": "{bad}"}
+    ]
+    assert result.plan_repairs == ["E4: added E2 to depends_on"]
+    # Two plan calls and two answer calls.
+    assert result.model_calls == 4
+    assert result.usage == {"prompt_tokens": 230}
 
 
 async def test_parallel_model_calls_each_settle_their_own_reservation(monkeypatch):

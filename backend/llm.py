@@ -57,6 +57,7 @@ class LiteLLMStructuredModel:
         model_setting: str = "AGENT_ANSWER_MODEL",
         observation_factory: Callable[..., AbstractContextManager] = no_observation,
         temperature: float | None = None,
+        max_tokens: int | None = None,
     ):
         self._observation = observation_factory
         # None keeps the provider's default sampling.
@@ -87,7 +88,7 @@ class LiteLLMStructuredModel:
                     f"Missing {self.provider.upper()}_API_KEY for answer model."
                 )
             self._provider_options = {"api_key": key.get_secret_value()}
-        self.max_tokens = settings.agent_answer_max_tokens
+        self.max_tokens = max_tokens or settings.agent_answer_max_tokens
         self.timeout = settings.timeout_model_request_seconds
 
     @property

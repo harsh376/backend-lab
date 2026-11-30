@@ -10,8 +10,10 @@ from backend.services.planning.planning import (
     PlanInput,
     PlannedCall,
     PlanningService,
+    RejectedPlan,
     fill,
     plan_problem,
+    repair,
 )
 
 
@@ -74,6 +76,7 @@ async def test_unusable_plan_falls_back_to_the_pipeline(
     planner, _ = service(content, finish_reason)
     plan = await planner.plan(PlanInput("Q?"))
     assert plan.problem == problem
+    assert plan.response == content
     assert [(c.tool, c.text, c.depends_on) for c in plan.calls] == [
         ("search", "Q?", []),
         ("answer", "Q?", ["E1"]),
@@ -142,3 +145,69 @@ def test_planner_uses_its_own_model_setting():
         openai_api_key="test",
     )
     assert PlanningService(settings).model.model == "openai/planner"
+
+
+def test_repair_adds_quoted_answers_and_drops_self_dependencies():
+    calls = [
+        PlannedCall(**c)
+        for c in [
+            call("E1", "search", "a"),
+            call("E2", "answer", "A?", "E1", "E2"),
+            call("E3", "search", "about {E2}"),
+            call("E4", "answer", "{E2} and {E2}?", "E3"),
+        ]
+    ]
+    assert repair(calls) == [
+        "E2: removed its dependency on itself",
+        "E3: added E2 to depends_on",
+        "E4: added E2 to depends_on",
+    ]
+    assert [c.depends_on for c in calls] == [[], ["E1"], ["E2"], ["E3", "E2"]]
+    assert plan_problem(calls) is None
+
+
+def test_repair_leaves_placeholders_it_cannot_fix():
+    calls = [
+        PlannedCall(**c)
+        for c in [
+            call("E1", "search", "a"),
+            call("E2", "answer", "about {E1} and {E3}?", "E1"),
+            call("E3", "answer", "B?", "E1"),
+        ]
+    ]
+    assert repair(calls) == []
+    assert plan_problem(calls) == (
+        "E2 uses a placeholder that is not an answer dependency"
+    )
+
+
+async def test_repairs_are_reported_with_the_plan():
+    calls = [*CHAIN[:3], call("E4", "answer", "Who in {E2}?", "E3")]
+    planner, _ = service(json.dumps({"calls": calls}))
+    plan = await planner.plan(PlanInput("Q?"))
+    assert plan.problem is None
+    assert plan.calls[3].depends_on == ["E3", "E2"]
+    assert plan.repairs == ["E4: added E2 to depends_on"]
+
+
+async def test_the_repair_turn_shows_the_rejected_plan_and_problem():
+    planner, model = service(json.dumps({"calls": CHAIN}))
+    rejected = RejectedPlan("E3 is a search that depends on a search", "{...}")
+    await planner.plan(PlanInput("Q?", rejected=rejected))
+    messages = model.complete.call_args.args[0]
+    assert [m["role"] for m in messages] == ["system", "user", "assistant", "user"]
+    assert messages[2]["content"] == "{...}"
+    assert "E3 is a search that depends on a search" in messages[3]["content"]
+    assert model.complete.call_args.kwargs["prompt_version"] == (
+        "tool-plan-v4+repair-v1"
+    )
+    assert len(PlanningService.messages(PlanInput("Q?"))) == 2
+
+
+def test_planner_has_its_own_output_limit():
+    settings = Settings(
+        agent_answer_model="ollama_chat/answer",
+        agent_answer_max_tokens=1024,
+        agent_planner_max_tokens=2048,
+    )
+    assert PlanningService(settings).model.max_tokens == 2048

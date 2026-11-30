@@ -14,6 +14,7 @@ from backend.config import Settings
 from backend.llm import LiteLLMStructuredModel, StructuredModel, no_observation
 
 PROMPT_VERSION = "tool-plan-v4"
+REPAIR_PROMPT_SUFFIX = "+repair-v1"
 MAX_CALLS = 10
 SEARCH, ANSWER = "search", "answer"
 SYSTEM_PROMPT = """Plan the tool calls needed to answer the question. Do not answer it.
@@ -50,6 +51,8 @@ Example calls:
  {"id": "E3", "tool": "search", "text": "Who was the guitarist in {E2}?", "depends_on": ["E2"]},
  {"id": "E4", "tool": "answer", "text": "Who was the guitarist in the band that recorded Example Song?", "depends_on": ["E2", "E3"]}]
 """  # noqa: E501
+REPAIR_PROMPT = """That plan cannot run: {problem}.
+Return a corrected plan for the same question, following the same rules."""
 REFERENCE = re.compile(r"\{(E\d+)\}")
 
 
@@ -69,11 +72,22 @@ class PlanResponse(BaseModel):
 
 
 @dataclass
+class RejectedPlan:
+    """A plan that could not run, and why."""
+
+    problem: str
+    # The model's output as returned, possibly cut off or not JSON.
+    response: str | None
+
+
+@dataclass
 class PlanInput:
     question: str
     trace_context: dict[str, str] | None = None
     session_id: str | None = None
     reservation: Reservation | None = None
+    # Set for the repair turn: the planner sees its plan and why it was rejected.
+    rejected: RejectedPlan | None = None
 
 
 @dataclass
@@ -100,6 +114,10 @@ class ToolPlan:
     usage_cost_usd: float | None = None
     # Set when the model's plan was unusable and the fallback plan is used.
     problem: str | None = None
+    # The model's output when it was unusable.
+    response: str | None = None
+    # Mistakes fixed in code before validation, e.g. "E4: added E3 to depends_on".
+    repairs: list[str] = field(default_factory=list)
 
 
 def fallback_plan(question: str) -> list[PlannedCall]:
@@ -108,6 +126,31 @@ def fallback_plan(question: str) -> list[PlannedCall]:
         PlannedCall("E1", SEARCH, question),
         PlannedCall("E2", ANSWER, question, ["E1"]),
     ]
+
+
+def repair(calls: list[PlannedCall]) -> list[str]:
+    """Fix, in place, the mistakes that have exactly one correction.
+
+    A {Ek} placeholder that names an earlier answer call gets Ek added to
+    depends_on, and a call that depends on itself loses that dependency.
+    Returns what was changed; anything else is left for plan_problem.
+    """
+    repairs = []
+    tools: dict[str, str] = {}
+    for call in calls:
+        if call.id in call.depends_on:
+            call.depends_on = [d for d in call.depends_on if d != call.id]
+            repairs.append(f"{call.id}: removed its dependency on itself")
+        missing = [
+            ref
+            for ref in dict.fromkeys(REFERENCE.findall(call.text))
+            if tools.get(ref) == ANSWER and ref not in call.depends_on
+        ]
+        if missing:
+            call.depends_on = [*call.depends_on, *missing]
+            repairs.append(f"{call.id}: added {', '.join(missing)} to depends_on")
+        tools[call.id] = call.tool
+    return repairs
 
 
 def plan_problem(calls: list[PlannedCall]) -> str | None:
@@ -161,16 +204,26 @@ class PlanningService:
                 settings,
                 model=settings.agent_planner_model,
                 model_setting="AGENT_PLANNER_MODEL",
+                max_tokens=settings.agent_planner_max_tokens,
                 observation_factory=observation_factory,
             )
         self.model = model
 
     @staticmethod
     def messages(data: PlanInput) -> list[dict[str, str]]:
-        return [
+        messages = [
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": json.dumps({"question": data.question})},
         ]
+        if data.rejected is not None:
+            messages += [
+                {"role": "assistant", "content": data.rejected.response or ""},
+                {
+                    "role": "user",
+                    "content": REPAIR_PROMPT.format(problem=data.rejected.problem),
+                },
+            ]
+        return messages
 
     def quote(self, data: PlanInput) -> Reservation:
         return self.model.quote(self.messages(data), PlanResponse)
@@ -180,7 +233,8 @@ class PlanningService:
             self.messages(data),
             response_schema=PlanResponse,
             schema_name="tool_plan",
-            prompt_version=PROMPT_VERSION,
+            prompt_version=PROMPT_VERSION
+            + (REPAIR_PROMPT_SUFFIX if data.rejected is not None else ""),
             observation_name="planning_model",
         )
         result = ToolPlan(
@@ -191,19 +245,25 @@ class PlanningService:
             usage_cost_usd=completion.usage_cost_usd,
         )
         choice = completion.response.choices[0]
-        if choice.finish_reason != "stop" or not choice.message.content:
+        content = choice.message.content
+        if choice.finish_reason != "stop" or not content:
             result.problem = "incomplete response"
+            result.response = content
             return result
         try:
-            parsed = PlanResponse.model_validate_json(choice.message.content)
+            parsed = PlanResponse.model_validate_json(content)
         except ValidationError:
             result.problem = "invalid JSON"
+            result.response = content
             return result
         calls = [
             PlannedCall(c.id.strip(), c.tool, c.text.strip(), list(c.depends_on))
             for c in parsed.calls
         ]
+        result.repairs = repair(calls)
         result.problem = plan_problem(calls)
         if result.problem is None:
             result.calls = calls
+        else:
+            result.response = content
         return result
