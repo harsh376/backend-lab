@@ -5,7 +5,7 @@ import litellm
 import pytest
 
 from apps.evals.datasets.dataset import load_cases
-from apps.evals.datasets.test_dataset import DATASET
+from apps.evals.datasets.dataset_test import DATASET
 from apps.evals.evaluators.answers import evaluate_correctness
 from backend.llm import StructuredCompletion
 
