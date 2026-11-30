@@ -13,7 +13,7 @@ from backend.budget import Reservation
 from backend.config import Settings
 from backend.llm import LiteLLMStructuredModel, StructuredModel, no_observation
 
-PROMPT_VERSION = "tool-plan-v3"
+PROMPT_VERSION = "tool-plan-v4"
 MAX_CALLS = 10
 SEARCH, ANSWER = "search", "answer"
 SYSTEM_PROMPT = """Plan the tool calls needed to answer the question. Do not answer it.
@@ -26,11 +26,13 @@ Tools:
 Number the calls E1, E2 and so on, in order. depends_on lists the earlier
 calls a call waits for:
 - an earlier answer call, whose short answer replaces {E2} in this call's text;
-  write {E2} in the text for every answer call listed, and for no other;
+  write {E2} only for answer calls listed in depends_on. An answer call may
+  also depend on earlier answers it does not quote, to see them as findings;
 - for an answer call, earlier search calls whose paragraphs it reads.
 An answer call depends on at least one earlier call. The last call is an
-answer call that answers the whole question; its answer is the final answer.
-To combine two branches, the last call depends on both of their answers.
+answer call whose text is the original question, copied exactly; it depends
+on the answers and searches needed to answer it, and its answer is the final
+answer. To combine two branches, the last call depends on both answers.
 Each answer call asks for exactly one fact about one named thing or one {Ek}.
 Never combine two lookups: "Where was the director of X born?" is two lookups,
 "Who directed X?" and "Where was {E2} born?".
@@ -46,7 +48,7 @@ Example calls:
 [{"id": "E1", "tool": "search", "text": "Which band recorded Example Song?", "depends_on": []},
  {"id": "E2", "tool": "answer", "text": "Which band recorded Example Song?", "depends_on": ["E1"]},
  {"id": "E3", "tool": "search", "text": "Who was the guitarist in {E2}?", "depends_on": ["E2"]},
- {"id": "E4", "tool": "answer", "text": "Who was the guitarist in {E2}?", "depends_on": ["E2", "E3"]}]
+ {"id": "E4", "tool": "answer", "text": "Who was the guitarist in the band that recorded Example Song?", "depends_on": ["E2", "E3"]}]
 """  # noqa: E501
 REFERENCE = re.compile(r"\{(E\d+)\}")
 
@@ -124,8 +126,8 @@ def plan_problem(calls: list[PlannedCall]) -> str | None:
         if unknown:
             return f"{call.id} depends on {unknown[0]}, not an earlier call"
         answers = {d for d in call.depends_on if tools[d] == ANSWER}
-        if call.placeholders != answers:
-            return f"{call.id} placeholders do not match its answer dependencies"
+        if not call.placeholders <= answers:
+            return f"{call.id} uses a placeholder that is not an answer dependency"
         searches = [d for d in call.depends_on if tools[d] == SEARCH]
         if call.tool == SEARCH and searches:
             return f"{call.id} is a search that depends on a search"

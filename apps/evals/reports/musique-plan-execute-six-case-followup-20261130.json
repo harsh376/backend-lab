@@ -1,0 +1,707 @@
+{
+  "date": "2026-11-30",
+  "dataset": "musique-plan-execute-001-six-case-analysis-20261130",
+  "runtime": "plan_execute",
+  "changes": [
+    "placeholders must be declared answer dependencies (answers may be depended on without quoting)",
+    "last call answers the original question as written",
+    "plan stored in each answer result",
+    "planner prompt tool-plan-v4"
+  ],
+  "before": "musique-plan-execute-001 (eval-bba0c70d-d3e4-4e52-b206-0b191408058e): 1/6 right on these cases; pipeline 2/6",
+  "runs": [
+    {
+      "experiment_name": "musique-plan-execute-six-case-followup-001",
+      "run_id": "eval-ba8d3854-44cf-42ce-9b54-c1af6a35f75c",
+      "experiment_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/experiments/results?baseline=acf89c10e84e539a92f6b93714b2ed27",
+      "summary": {
+        "correctness": 0.6666666666666666,
+        "correctness_count": 6,
+        "right": 4,
+        "wrong": 0,
+        "abstained": 2,
+        "right_when_answered": 1.0,
+        "search": {
+          "search_recall@10": 0.9444444444444445,
+          "search_recall@10_count": 6,
+          "search_complete@10": 0.8333333333333334,
+          "search_complete@10_count": 6,
+          "searches": 2.3333333333333335,
+          "searches_count": 6,
+          "model_calls": 4.333333333333333,
+          "model_calls_count": 6,
+          "prompt_tokens": 6874.666666666667,
+          "prompt_tokens_count": 6,
+          "completion_tokens": 749.5,
+          "completion_tokens_count": 6,
+          "stop_reasons": {}
+        }
+      },
+      "cases": [
+        {
+          "case_id": "musique-dev-3hop1__140786_2053_52946",
+          "question": "When is Celebrity Big Brother coming to the broadcast company that, along with the network of Just Men!?, and ABC, is one of the major broadcasters based in New York?",
+          "accepted_answers": [
+            "February 7, 2018"
+          ],
+          "short_answer": "February 7, 2018",
+          "abstained": false,
+          "correctness": 1,
+          "stop_reason": null,
+          "plan": [
+            {
+              "depends_on": [],
+              "id": "E1",
+              "text": "Just Men!? network",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E1"
+              ],
+              "id": "E2",
+              "text": "What network is Just Men!? broadcast on?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [],
+              "id": "E3",
+              "text": "Major broadcasters based in New York City",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E2",
+                "E3"
+              ],
+              "id": "E4",
+              "text": "Which major broadcasters based in New York are mentioned alongside {E2} and ABC?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E4"
+              ],
+              "id": "E5",
+              "text": "Celebrity Big Brother {E4}",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E4",
+                "E5"
+              ],
+              "id": "E6",
+              "text": "When is Celebrity Big Brother coming to the broadcast company that, along with the network of Just Men!?, and ABC, is one of the major broadcasters based in New York?",
+              "tool": "answer"
+            }
+          ]
+        },
+        {
+          "case_id": "musique-dev-3hop1__691197_15840_36014",
+          "question": "What was Nintendo's limit on games per developer per year on the platform of Yoshi?",
+          "accepted_answers": [
+            "five"
+          ],
+          "short_answer": "five games per year",
+          "abstained": false,
+          "correctness": 1,
+          "stop_reason": null,
+          "plan": [
+            {
+              "depends_on": [],
+              "id": "E1",
+              "text": "What platform was Yoshi released on?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E1"
+              ],
+              "id": "E2",
+              "text": "What platform was Yoshi released on?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E2"
+              ],
+              "id": "E3",
+              "text": "What was Nintendo's limit on games per developer per year on {E2}?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E2",
+                "E3"
+              ],
+              "id": "E4",
+              "text": "What was Nintendo's limit on games per developer per year on the platform of Yoshi?",
+              "tool": "answer"
+            }
+          ]
+        },
+        {
+          "case_id": "musique-dev-3hop1__354480_834494_34053",
+          "question": "What was the wettest year for the city within the county that houses Eric Marcus Municipal Airport?",
+          "accepted_answers": [
+            "1905"
+          ],
+          "short_answer": "",
+          "abstained": true,
+          "correctness": 0,
+          "stop_reason": null,
+          "plan": [
+            {
+              "depends_on": [],
+              "id": "E1",
+              "text": "Which county houses Eric Marcus Municipal Airport?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E1"
+              ],
+              "id": "E2",
+              "text": "Which county houses Eric Marcus Municipal Airport?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E2"
+              ],
+              "id": "E3",
+              "text": "Which city is in {E2} county?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E2",
+                "E3"
+              ],
+              "id": "E4",
+              "text": "Which city is in {E2} county?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E4"
+              ],
+              "id": "E5",
+              "text": "What was the wettest year for {E4}?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E4",
+                "E5"
+              ],
+              "id": "E6",
+              "text": "What was the wettest year for {E4}?",
+              "tool": "answer"
+            }
+          ]
+        },
+        {
+          "case_id": "musique-dev-2hop__216256_141338",
+          "question": "What company is the school where Ernest G. McClain is employed a part of?",
+          "accepted_answers": [
+            "City University of New York",
+            "The City University of New York"
+          ],
+          "short_answer": "City University of New York",
+          "abstained": false,
+          "correctness": 1,
+          "stop_reason": null,
+          "plan": [
+            {
+              "depends_on": [],
+              "id": "E1",
+              "text": "Ernest G. McClain",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E1"
+              ],
+              "id": "E2",
+              "text": "What school is Ernest G. McClain employed at?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E2"
+              ],
+              "id": "E3",
+              "text": "{E2}",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E2",
+                "E3"
+              ],
+              "id": "E4",
+              "text": "What company is the school where Ernest G. McClain is employed a part of?",
+              "tool": "answer"
+            }
+          ]
+        },
+        {
+          "case_id": "musique-dev-2hop__160292_23241",
+          "question": "According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",
+          "accepted_answers": [
+            "48.8 percent"
+          ],
+          "short_answer": "48.8 percent",
+          "abstained": false,
+          "correctness": 1,
+          "stop_reason": null,
+          "plan": [
+            {
+              "depends_on": [],
+              "id": "E1",
+              "text": "What is the religion of most of the workers?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E1"
+              ],
+              "id": "E2",
+              "text": "What is the religion of most of the workers?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E2"
+              ],
+              "id": "E3",
+              "text": "According to Pew, in 2010, what percent of Nigeria's population practiced {E2}?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E2",
+                "E3"
+              ],
+              "id": "E4",
+              "text": "According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E4"
+              ],
+              "id": "E5",
+              "text": "According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E5"
+              ],
+              "id": "E6",
+              "text": "According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E6"
+              ],
+              "id": "E7",
+              "text": "According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E7"
+              ],
+              "id": "E8",
+              "text": "According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E8"
+              ],
+              "id": "E9",
+              "text": "According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E9"
+              ],
+              "id": "E10",
+              "text": "According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",
+              "tool": "answer"
+            }
+          ]
+        },
+        {
+          "case_id": "musique-dev-2hop__66149_85990",
+          "question": "Who were the leaders of the opposition party that was created as a result of the kansas-nebraska act?",
+          "accepted_answers": [
+            "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers"
+          ],
+          "short_answer": "",
+          "abstained": true,
+          "correctness": 0,
+          "stop_reason": null,
+          "plan": [
+            {
+              "depends_on": [],
+              "id": "E1",
+              "text": "Which opposition party was created as a result of the Kansas-Nebraska Act?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E1"
+              ],
+              "id": "E2",
+              "text": "Which opposition party was created as a result of the Kansas-Nebraska Act?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E2"
+              ],
+              "id": "E3",
+              "text": "Who were the leaders of {E2}?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E2",
+                "E3"
+              ],
+              "id": "E4",
+              "text": "Who were the leaders of the opposition party that was created as a result of the Kansas-Nebraska Act?",
+              "tool": "answer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "experiment_name": "musique-plan-execute-six-case-followup-002",
+      "run_id": "eval-413dd17a-7122-440d-9424-5e90a90d9aca",
+      "experiment_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/experiments/results?baseline=61a840eeb7815ceba1486eaf776e5b7a",
+      "summary": {
+        "correctness": 0.5,
+        "correctness_count": 6,
+        "right": 3,
+        "wrong": 1,
+        "abstained": 2,
+        "right_when_answered": 0.75,
+        "search": {
+          "search_recall@10": 0.75,
+          "search_recall@10_count": 6,
+          "search_complete@10": 0.6666666666666666,
+          "search_complete@10_count": 6,
+          "searches": 2.0,
+          "searches_count": 6,
+          "model_calls": 3.1666666666666665,
+          "model_calls_count": 6,
+          "prompt_tokens": 5745.666666666667,
+          "prompt_tokens_count": 6,
+          "completion_tokens": 517.0,
+          "completion_tokens_count": 6,
+          "stop_reasons": {}
+        }
+      },
+      "cases": [
+        {
+          "case_id": "musique-dev-3hop1__140786_2053_52946",
+          "question": "When is Celebrity Big Brother coming to the broadcast company that, along with the network of Just Men!?, and ABC, is one of the major broadcasters based in New York?",
+          "accepted_answers": [
+            "February 7, 2018"
+          ],
+          "short_answer": "February 7, 2018",
+          "abstained": false,
+          "correctness": 1,
+          "stop_reason": null,
+          "plan": [
+            {
+              "depends_on": [],
+              "id": "E1",
+              "text": "Just Men!? network",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E1"
+              ],
+              "id": "E2",
+              "text": "What network is Just Men!? on?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [],
+              "id": "E3",
+              "text": "major broadcasters based in New York",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E2",
+                "E3"
+              ],
+              "id": "E4",
+              "text": "Which major broadcaster based in New York, along with {E2} and ABC, is mentioned?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E4"
+              ],
+              "id": "E5",
+              "text": "Celebrity Big Brother {E4}",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E4",
+                "E5"
+              ],
+              "id": "E6",
+              "text": "When is Celebrity Big Brother coming to {E4}?",
+              "tool": "answer"
+            }
+          ]
+        },
+        {
+          "case_id": "musique-dev-3hop1__691197_15840_36014",
+          "question": "What was Nintendo's limit on games per developer per year on the platform of Yoshi?",
+          "accepted_answers": [
+            "five"
+          ],
+          "short_answer": "Five games",
+          "abstained": false,
+          "correctness": 1,
+          "stop_reason": null,
+          "plan": [
+            {
+              "depends_on": [],
+              "id": "E1",
+              "text": "What platform is Yoshi associated with?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E1"
+              ],
+              "id": "E2",
+              "text": "What platform is Yoshi associated with?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E2"
+              ],
+              "id": "E3",
+              "text": "What was Nintendo's limit on games per developer per year on {E2}?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E2",
+                "E3"
+              ],
+              "id": "E4",
+              "text": "What was Nintendo's limit on games per developer per year on the platform of Yoshi?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E4"
+              ],
+              "id": "E5",
+              "text": "What was Nintendo's limit on games per developer per year on the platform of Yoshi?",
+              "tool": "answer"
+            }
+          ]
+        },
+        {
+          "case_id": "musique-dev-3hop1__354480_834494_34053",
+          "question": "What was the wettest year for the city within the county that houses Eric Marcus Municipal Airport?",
+          "accepted_answers": [
+            "1905"
+          ],
+          "short_answer": "1905",
+          "abstained": false,
+          "correctness": 1,
+          "stop_reason": null,
+          "plan": [
+            {
+              "depends_on": [],
+              "id": "E1",
+              "text": "Which county houses Eric Marcus Municipal Airport?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E1"
+              ],
+              "id": "E2",
+              "text": "Which county houses Eric Marcus Municipal Airport?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E2"
+              ],
+              "id": "E3",
+              "text": "What city is in {E2}?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E3",
+                "E2"
+              ],
+              "id": "E4",
+              "text": "What city is in {E2}?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E4"
+              ],
+              "id": "E5",
+              "text": "What was the wettest year for {E4}?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E5",
+                "E4"
+              ],
+              "id": "E6",
+              "text": "What was the wettest year for the city within the county that houses Eric Marcus Municipal Airport?",
+              "tool": "answer"
+            }
+          ]
+        },
+        {
+          "case_id": "musique-dev-2hop__216256_141338",
+          "question": "What company is the school where Ernest G. McClain is employed a part of?",
+          "accepted_answers": [
+            "City University of New York",
+            "The City University of New York"
+          ],
+          "short_answer": "",
+          "abstained": true,
+          "correctness": 0,
+          "stop_reason": null,
+          "plan": [
+            {
+              "depends_on": [],
+              "id": "E1",
+              "text": "What company is the school where Ernest G. McClain is employed a part of?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E1"
+              ],
+              "id": "E2",
+              "text": "What company is the school where Ernest G. McClain is employed a part of?",
+              "tool": "answer"
+            }
+          ]
+        },
+        {
+          "case_id": "musique-dev-2hop__160292_23241",
+          "question": "According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",
+          "accepted_answers": [
+            "48.8 percent"
+          ],
+          "short_answer": "",
+          "abstained": true,
+          "correctness": 0,
+          "stop_reason": null,
+          "plan": [
+            {
+              "depends_on": [],
+              "id": "E1",
+              "text": "What religion do most workers practice?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E1"
+              ],
+              "id": "E2",
+              "text": "What religion do most workers practice?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E2"
+              ],
+              "id": "E3",
+              "text": "According to Pew, in 2010, what percent of Nigeria's population practiced {E2}?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E2",
+                "E3"
+              ],
+              "id": "E4",
+              "text": "According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",
+              "tool": "answer"
+            }
+          ]
+        },
+        {
+          "case_id": "musique-dev-2hop__66149_85990",
+          "question": "Who were the leaders of the opposition party that was created as a result of the kansas-nebraska act?",
+          "accepted_answers": [
+            "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers"
+          ],
+          "short_answer": "Abraham Lincoln and Andrew Johnson",
+          "abstained": false,
+          "correctness": 0,
+          "stop_reason": null,
+          "plan": [
+            {
+              "depends_on": [],
+              "id": "E1",
+              "text": "Which opposition party was created as a result of the Kansas-Nebraska Act?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E1"
+              ],
+              "id": "E2",
+              "text": "Which opposition party was created as a result of the Kansas-Nebraska Act?",
+              "tool": "answer"
+            },
+            {
+              "depends_on": [
+                "E2"
+              ],
+              "id": "E3",
+              "text": "Who were the leaders of {E2}?",
+              "tool": "search"
+            },
+            {
+              "depends_on": [
+                "E2",
+                "E3"
+              ],
+              "id": "E4",
+              "text": "Who were the leaders of the opposition party that was created as a result of the Kansas-Nebraska Act?",
+              "tool": "answer"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

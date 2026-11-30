@@ -7,7 +7,7 @@ call answers the question, and its result is the run's answer.
 """
 
 import asyncio
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from datetime import timedelta
 
 from temporalio import activity, workflow
@@ -76,6 +76,8 @@ class _Run:
         self.answers: dict[str, AnswerResult] = {}  # answer calls, incl. abstained
         self.findings: dict[str, Finding] = {}  # answer calls that answered
         self.failed: list[str] = []  # e.g. "E3 search"
+        # The plan's last call answers the original question as written.
+        self.final_id: str | None = None
 
     def short_answers(self) -> dict[str, str]:
         return {i: f.answer for i, f in self.findings.items()}
@@ -92,11 +94,14 @@ class PlanExecuteWorkflow:
             "", "The plan's final answer call did not run.", abstained=True
         )
         stop_reason = None
+        planned = None
         try:
             plan = await self._plan(state)
             state.tally.add(plan.usage, plan.usage_cost_usd)
             if plan.problem is not None:
                 stop_reason = f"plan_fallback: {plan.problem}"
+            planned = [asdict(call) for call in plan.calls]
+            state.final_id = plan.calls[-1].id
             await self._execute(plan.calls, state)
             # A valid plan ends with the answer call for the whole question.
             answer = state.answers.get(plan.calls[-1].id, answer)
@@ -110,6 +115,7 @@ class PlanExecuteWorkflow:
             failed = "tool_failed: " + ", ".join(state.failed)
             stop_reason = f"{stop_reason}; {failed}" if stop_reason else failed
         answer.stop_reason = stop_reason
+        answer.plan = planned
         searched = [e for found in state.searched.values() for e in found]
         return await finish(answer, state.budget_report, request, searched)
 
@@ -155,7 +161,7 @@ class PlanExecuteWorkflow:
         are skipped. A budget stop raises BudgetStopped.
         """
         # None when an {Ek} answer it uses abstained or was skipped.
-        text = fill(call.text, state.short_answers())
+        text = self._text(call, state)
         if call.tool == SEARCH:
             if text is None:
                 return None
@@ -228,7 +234,7 @@ class PlanExecuteWorkflow:
             state.answers[call.id] = outcome
             if not outcome.abstained:
                 # Filled with earlier answers only, as the call itself was.
-                question = fill(call.text, state.short_answers())
+                question = PlanExecuteWorkflow._text(call, state)
                 state.findings[call.id] = Finding(question, outcome.short_answer)
                 for dependency in call.depends_on:
                     step = state.steps.get(dependency)
@@ -236,6 +242,18 @@ class PlanExecuteWorkflow:
                         step.answer = outcome.short_answer
         else:
             raise TypeError(f"unexpected result for {call.id}: {outcome!r}")
+
+    @staticmethod
+    def _text(call: PlannedCall, state: _Run) -> str | None:
+        """The call's question or query, with earlier answers filled in.
+
+        The last call asks the original question, so the planner cannot drop
+        or invent qualifiers in the final answer; its answer dependencies
+        still reach it as findings.
+        """
+        if call.id == state.final_id:
+            return state.request.question
+        return fill(call.text, state.short_answers())
 
     @staticmethod
     async def _plan(state: _Run) -> ToolPlan:

@@ -1,0 +1,2259 @@
+{
+  "date": "2026-11-30",
+  "scope": "Six user-selected cases; no model reruns or implementation changes",
+  "sources": {
+    "plan": {
+      "run_id": "eval-bba0c70d-d3e4-4e52-b206-0b191408058e",
+      "status": "COMPLETED",
+      "summary": {
+        "correctness": 0.26666666666666666,
+        "correctness_count": 60,
+        "right": 16,
+        "wrong": 5,
+        "abstained": 39,
+        "right_when_answered": 0.7619047619047619,
+        "search": {
+          "search_recall@10": 0.601388888888889,
+          "search_recall@10_count": 60,
+          "search_complete@10": 0.3333333333333333,
+          "search_complete@10_count": 60,
+          "searches": 1.9333333333333333,
+          "searches_count": 60,
+          "model_calls": 2.933333333333333,
+          "model_calls_count": 60,
+          "prompt_tokens": 5081.483333333334,
+          "prompt_tokens_count": 60,
+          "completion_tokens": 556.5333333333333,
+          "completion_tokens_count": 60,
+          "stop_reasons": {
+            "plan_fallback": 15
+          }
+        }
+      },
+      "experiment_id": "0cb27fe4f8a958d482d9f39b26aea375",
+      "experiment_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/experiments/results?baseline=0cb27fe4f8a958d482d9f39b26aea375",
+      "coverage": {
+        "total": 60,
+        "completed": 60,
+        "failed": 0,
+        "correctness_scored": 60,
+        "correctness_skipped": 0
+      }
+    },
+    "pipeline": {
+      "run_id": "eval-a3136567-652e-4dcf-a7e5-47ff81c05e9c",
+      "status": "COMPLETED",
+      "summary": {
+        "correctness": 0.15,
+        "correctness_count": 60,
+        "right": 9,
+        "wrong": 1,
+        "abstained": 50,
+        "right_when_answered": 0.9,
+        "search": {
+          "search_recall@10": 0.4847222222222222,
+          "search_recall@10_count": 60,
+          "search_complete@10": 0.13333333333333333,
+          "search_complete@10_count": 60,
+          "searches": 1.0,
+          "searches_count": 60,
+          "model_calls": 1.0,
+          "model_calls_count": 60,
+          "prompt_tokens": 2409.45,
+          "prompt_tokens_count": 60,
+          "completion_tokens": 180.11666666666667,
+          "completion_tokens_count": 60,
+          "stop_reasons": {}
+        }
+      },
+      "experiment_id": "81f8a269f3335b0c94c80820c95146ee",
+      "experiment_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/experiments/results?baseline=81f8a269f3335b0c94c80820c95146ee",
+      "coverage": {
+        "total": 60,
+        "completed": 60,
+        "failed": 0,
+        "correctness_scored": 60,
+        "correctness_skipped": 0
+      }
+    },
+    "oracle": {
+      "experiment_name": "musique-answer-oracle-ircot-no-verifier-001",
+      "run_id": "kilt-eval-925f652c-bea6-4c70-a91f-e2ab5bab5a83",
+      "experiment_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/experiments/results?baseline=096461a35e87581eac6f1b63804efdaf",
+      "summary": {
+        "correctness": 0.7333333333333333,
+        "correctness_count": 60
+      },
+      "coverage": {
+        "total": 60,
+        "completed": 60,
+        "failed": 0,
+        "correctness_scored": 60,
+        "correctness_skipped": 0
+      }
+    },
+    "oracle_source": "Existing checked-in report musique-ircot-corpus-20261128.json; not independently re-fetched",
+    "duplicate_name": "eval-62ce3325-7172-4c49-85d5-cfef3a0321da is TERMINATED; analysis uses completed eval-bba0c70d-d3e4-4e52-b206-0b191408058e",
+    "verification": "Read Temporal activity histories and Langfuse v2 observations including actual compact model inputs"
+  },
+  "metric_interpretation": "search_recall@10 is union of top ten pages from every search; search_complete@10 is float(recall == 1). Neither measures paragraph availability or reasoning correctness. Correctness scores short answer against references independently of citation support.",
+  "hosted_dataset": {
+    "name": "musique-plan-execute-001-six-case-analysis-20261130",
+    "id": "cmx3p6cz202suad0ecebe4bpw",
+    "verified_cases": 6,
+    "url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/datasets/cmx3p6cz202suad0ecebe4bpw"
+  },
+  "cases": [
+    {
+      "case": {
+        "case_id": "musique-dev-2hop__66149_85990",
+        "group_id": "question-6c06de9cf4bd0ae0",
+        "question": "Who were the leaders of the opposition party that was created as a result of the kansas-nebraska act?",
+        "source": {
+          "kind": "local",
+          "dataset_id": null,
+          "version": null,
+          "dataset": "musique",
+          "split": "dev",
+          "record_id": "2hop__66149_85990",
+          "filename": "musique_ans_v1.0_dev.jsonl",
+          "original_output": {
+            "answer": "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers",
+            "answer_aliases": [],
+            "question_decomposition": [
+              {
+                "id": 66149,
+                "question": "what new political party was created as a result of the kansas-nebraska act",
+                "answer": "Republican Party",
+                "paragraph_support_idx": 19
+              },
+              {
+                "id": 85990,
+                "question": "who were the leaders of the opposition #1",
+                "answer": "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers",
+                "paragraph_support_idx": 17
+              }
+            ]
+          }
+        },
+        "accepted_answers": [
+          "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers"
+        ],
+        "answerable": true,
+        "corpus": "musique",
+        "evidence_sets": [
+          [
+            {
+              "wikipedia_id": "msq-3357269597b89917",
+              "start_paragraph_id": 0,
+              "end_paragraph_id": 0,
+              "title": "Kansas\u2013Nebraska Act",
+              "text_sha256": "8e0c32c30482579f646dd5b4389666e3803b281f3d451149b42e2122b9c392d9"
+            },
+            {
+              "wikipedia_id": "msq-740009f254396542",
+              "start_paragraph_id": 0,
+              "end_paragraph_id": 0,
+              "title": "Republican Party (United States)",
+              "text_sha256": "f94f2e171467c2aeda0b911e1a49809973464f6e874e5d1ae7eaae05f3d0828f"
+            }
+          ]
+        ],
+        "tags": [
+          "multi-hop",
+          "2-hop",
+          "musique-2hop",
+          "page_verified",
+          "passage_verified"
+        ],
+        "review": null
+      },
+      "classification": "historical_scope_loss",
+      "analysis": "Party identification is correct, but final question becomes generic leaders of Republican Party. Founding-coalition gold paragraph is present in actual final model input, yet the model picks named congressional leaders across later eras. Preserve founding/opposition context. Reference describes founding groups rather than named leaders; wording warrants review.",
+      "comparison": {
+        "plan": {
+          "answer": "Nicholas Longworth, Charles A. Halleck, John Boehner, James Blaine, James A. Garfield",
+          "abstained": false,
+          "evaluators": {
+            "answer_correctness": {
+              "correctness": 0,
+              "reason": "The actual answer lists specific historical figures (some of whom, like John Boehner, are anachronistic or incorrect in this context) rather than the groups of people (anti-slavery activists, ex-Whigs, ex-Free Soilers) specified in the accepted answers. The question asks for the leaders/constituents of the party (the Republican Party) formed by the Act, and the provided names do not match the accepted reference groups.",
+              "prompt_version": "answer-correctness-v1",
+              "temperature": 0.0,
+              "model": "ollama_chat/qwen3.8",
+              "usage": {
+                "prompt_tokens": 231,
+                "completion_tokens": 104,
+                "total_tokens": 335
+              }
+            },
+            "search": {
+              "search_recall@10": 1.0,
+              "search_complete@10": 1.0,
+              "searches": 2,
+              "model_calls": 3,
+              "prompt_tokens": 6148,
+              "completion_tokens": 699,
+              "stop_reason": null,
+              "depth": 10
+            }
+          },
+          "trace_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/traces/a208bce5bddbd3d597c6e90d70edc7ec"
+        },
+        "pipeline": {
+          "answer": "",
+          "abstained": true,
+          "evaluators": {
+            "answer_correctness": {
+              "correctness": 0,
+              "reason": "The actual answer is empty and the model abstained, whereas the question is answerable based on the provided reference answers.",
+              "prompt_version": "answer-correctness-v1",
+              "temperature": 0.0,
+              "model": "ollama_chat/qwen3.8",
+              "usage": {
+                "prompt_tokens": 207,
+                "completion_tokens": 38,
+                "total_tokens": 245
+              }
+            },
+            "search": {
+              "search_recall@10": 1.0,
+              "search_complete@10": 1.0,
+              "searches": 1,
+              "model_calls": 1,
+              "prompt_tokens": 3115,
+              "completion_tokens": 196,
+              "stop_reason": null,
+              "depth": 10
+            }
+          },
+          "trace_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/traces/7a29a2456affd87a5b7213b83cd18cc9"
+        },
+        "oracle": {
+          "case_id": "musique-dev-2hop__66149_85990",
+          "hops": 2,
+          "correctness": 1,
+          "abstained": false,
+          "short_answer": "Anti-slavery activists, modernizers, ex Whigs, and ex Free Soilers",
+          "answer_elapsed_seconds": 12.11,
+          "prompt_tokens": 582,
+          "answer_trace_id": "75bbf83292f55a179e569fe6636d5c91"
+        }
+      },
+      "plan": {
+        "calls": [
+          {
+            "id": "E1",
+            "tool": "search",
+            "text": "opposition party created as a result of the Kansas-Nebraska Act",
+            "depends_on": []
+          },
+          {
+            "id": "E2",
+            "tool": "answer",
+            "text": "Which opposition party was created as a result of the Kansas-Nebraska Act?",
+            "depends_on": [
+              "E1"
+            ]
+          },
+          {
+            "id": "E3",
+            "tool": "search",
+            "text": "leaders of {E2}",
+            "depends_on": [
+              "E2"
+            ]
+          },
+          {
+            "id": "E4",
+            "tool": "answer",
+            "text": "Who were the leaders of {E2}?",
+            "depends_on": [
+              "E2",
+              "E3"
+            ]
+          }
+        ],
+        "provider": "ollama_chat",
+        "model": "ollama_chat/qwen3.8",
+        "usage": {
+          "prompt_tokens": 534,
+          "completion_tokens": 235,
+          "total_tokens": 769
+        },
+        "usage_cost_usd": 0.0,
+        "problem": null
+      },
+      "answer_generations": [
+        {
+          "observation_id": "17b1ef264fe1b613",
+          "question": "Who were the leaders of Republican Party?",
+          "findings": [
+            {
+              "question": "Which opposition party was created as a result of the Kansas-Nebraska Act?",
+              "answer": "Republican Party"
+            }
+          ],
+          "selected_paragraphs": [
+            {
+              "title": "Jules Gr\u00e9vy",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-9f6c226774e1703b:0"
+            },
+            {
+              "title": "Democratic-Republican Party",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-078d93fa0ae8abb1:0"
+            },
+            {
+              "title": "Party leaders of the United States House of Representatives",
+              "paragraph_id": 1,
+              "paragraph_ref": "musique:msq-9c257587b56bd6bf:1"
+            },
+            {
+              "title": "Party leaders of the United States House of Representatives",
+              "paragraph_id": 15,
+              "paragraph_ref": "musique:msq-9c257587b56bd6bf:15"
+            },
+            {
+              "title": "Party leaders of the United States House of Representatives",
+              "paragraph_id": 19,
+              "paragraph_ref": "musique:msq-9c257587b56bd6bf:19"
+            },
+            {
+              "title": "Leaders of the Vietnam War",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-13b26ff6477cb30c:0"
+            },
+            {
+              "title": "Republican Conference Chair",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-b9c5fcdceb84babe:0"
+            },
+            {
+              "title": "Maghrebi Republican Party",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-a342adcd82bb02fb:0"
+            },
+            {
+              "title": "Republican National Committee",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-8e7719407926f4f1:0"
+            },
+            {
+              "title": "Republican Party (United States)",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-740009f254396542:0"
+            },
+            {
+              "title": "Party leaders of the United States Senate",
+              "paragraph_id": 2,
+              "paragraph_ref": "musique:msq-1ef7b1c8650a8b62:2"
+            },
+            {
+              "title": "Kansas\u2013Nebraska Act",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-3357269597b89917:0"
+            }
+          ],
+          "output": {
+            "short_answer": "Nicholas Longworth, Charles A. Halleck, John Boehner, James Blaine, James A. Garfield",
+            "explanation": "The provided text does not give a comprehensive list of all leaders of the Republican Party, but it identifies specific individuals who held leadership roles. Paragraph msq-9c257587b56bd6bf:15 mentions Nicholas Longworth as a Republican leader starting in 1925, Charles A. Halleck as Republican House leader and Minority Leader from 1959 to 1965, and John Boehner as Republican House leader and Minority Leader from 2007 to 2011. Paragraph msq-9c257587b56bd6bf:19 lists ex-Speaker James Blaine and former Appropriations Chairman James A. Garfield as prominent lawmakers nominated for Speaker when Republicans were in the minority. While the Republican National Committee provides national leadership (msq-8e7719407926f4f1:0), specific historical leaders are named in the House leadership context.",
+            "citation_ids": [
+              "musique:msq-9c257587b56bd6bf:15",
+              "musique:msq-9c257587b56bd6bf:19"
+            ],
+            "abstained": false
+          }
+        },
+        {
+          "observation_id": "a422b1199ce72df8",
+          "question": "Which opposition party was created as a result of the Kansas-Nebraska Act?",
+          "findings": [],
+          "selected_paragraphs": [
+            {
+              "title": "Green Party Korea",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-841e79b44a2dc91c:0"
+            },
+            {
+              "title": "Kansas\u2013Nebraska Act",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-3357269597b89917:0"
+            },
+            {
+              "title": "Bleeding Kansas",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-e43ed7ac6eeb2075:0"
+            },
+            {
+              "title": "Bleeding Kansas",
+              "paragraph_id": 1,
+              "paragraph_ref": "musique:msq-e43ed7ac6eeb2075:1"
+            },
+            {
+              "title": "Leader of the Opposition (Jamaica)",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-ae187159352d6b8c:0"
+            },
+            {
+              "title": "Republican Party (United States)",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-740009f254396542:0"
+            },
+            {
+              "title": "Republican Party (United States)",
+              "paragraph_id": 2,
+              "paragraph_ref": "musique:msq-740009f254396542:2"
+            },
+            {
+              "title": "European Union Referendum Act 2015",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-e89ca992e87ab853:0"
+            },
+            {
+              "title": "Opposition to World War I",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-78580786d766703b:0"
+            },
+            {
+              "title": "Lanham, Kansas and Nebraska",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-edbfd5e777571c29:0"
+            },
+            {
+              "title": "Nebraska Highway 17",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-3c34d2ad16cc6964:0"
+            },
+            {
+              "title": "Nebraska Highway 65",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-c494e5ee149c60e9:0"
+            }
+          ],
+          "output": {
+            "short_answer": "Republican Party",
+            "explanation": "The Kansas-Nebraska Act gave rise to the Republican Party, which quickly became the principal opposition to the dominant Democratic Party. The main cause for the party's creation was opposition to the Kansas-Nebraska Act, which repealed the Missouri Compromise.",
+            "citation_ids": [
+              "musique:msq-3357269597b89917:0",
+              "musique:msq-740009f254396542:0"
+            ],
+            "abstained": false
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "case_id": "musique-dev-2hop__160292_23241",
+        "group_id": "question-7afe5362d4a98b6f",
+        "question": "According to Pew, in 2010, what percent of Nigeria's population practiced the religion of most of the workers?",
+        "source": {
+          "kind": "local",
+          "dataset_id": null,
+          "version": null,
+          "dataset": "musique",
+          "split": "dev",
+          "record_id": "2hop__160292_23241",
+          "filename": "musique_ans_v1.0_dev.jsonl",
+          "original_output": {
+            "answer": "48.8 percent",
+            "answer_aliases": [],
+            "question_decomposition": [
+              {
+                "id": 160292,
+                "question": "What religion are most of the workers?",
+                "answer": "Muslim",
+                "paragraph_support_idx": 5
+              },
+              {
+                "id": 23241,
+                "question": "According to Pew, in 2010, what percent of Nigeria's population was #1 ?",
+                "answer": "48.8 percent",
+                "paragraph_support_idx": 15
+              }
+            ]
+          }
+        },
+        "accepted_answers": [
+          "48.8 percent"
+        ],
+        "answerable": true,
+        "corpus": "musique",
+        "evidence_sets": [
+          [
+            {
+              "wikipedia_id": "msq-e3ddbd8af4eeed81",
+              "start_paragraph_id": 0,
+              "end_paragraph_id": 0,
+              "title": "Religion in Saudi Arabia",
+              "text_sha256": "391e275a75c660598405cbdcdb06ab07310bd765f506c503a0308516e7696675"
+            },
+            {
+              "wikipedia_id": "msq-04952a0f984dccfa",
+              "start_paragraph_id": 5,
+              "end_paragraph_id": 5,
+              "title": "Nigeria",
+              "text_sha256": "a6305972e036dab6a2aeb05a5cb3303bf3fa0dbce144302e60f1e8c2b1034f4b"
+            }
+          ]
+        ],
+        "tags": [
+          "multi-hop",
+          "2-hop",
+          "musique-2hop",
+          "page_verified",
+          "passage_verified"
+        ],
+        "review": null
+      },
+      "classification": "invented_qualifier_and_abstention_cascade",
+      "analysis": "Planner invents workers in Nigeria according to Pew 2010. Actual model input contains Saudi foreign-workers Muslim evidence and Nigeria 48.8% evidence. The model correctly abstains on the invented question, and E3/E4 are skipped. Original question itself is underspecified about which workers; preserve this ambiguity rather than invent location.",
+      "comparison": {
+        "plan": {
+          "answer": "",
+          "abstained": true,
+          "evaluators": {
+            "answer_correctness": {
+              "correctness": 0,
+              "reason": "The actual answer is empty/abstained, but the question is answerable based on the provided reference.",
+              "prompt_version": "answer-correctness-v1",
+              "temperature": 0.0,
+              "model": "ollama_chat/qwen3.8",
+              "usage": {
+                "prompt_tokens": 200,
+                "completion_tokens": 32,
+                "total_tokens": 232
+              }
+            },
+            "search": {
+              "search_recall@10": 1.0,
+              "search_complete@10": 1.0,
+              "searches": 1,
+              "model_calls": 2,
+              "prompt_tokens": 3540,
+              "completion_tokens": 281,
+              "stop_reason": null,
+              "depth": 10
+            }
+          },
+          "trace_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/traces/42f29ccb342d8be6ca187da2dc064506"
+        },
+        "pipeline": {
+          "answer": "",
+          "abstained": true,
+          "evaluators": {
+            "answer_correctness": {
+              "correctness": 0,
+              "reason": "The actual answer is empty/abstained, but the question is answerable based on the provided reference.",
+              "prompt_version": "answer-correctness-v1",
+              "temperature": 0.0,
+              "model": "ollama_chat/qwen3.8",
+              "usage": {
+                "prompt_tokens": 200,
+                "completion_tokens": 32,
+                "total_tokens": 232
+              }
+            },
+            "search": {
+              "search_recall@10": 1.0,
+              "search_complete@10": 1.0,
+              "searches": 1,
+              "model_calls": 1,
+              "prompt_tokens": 3072,
+              "completion_tokens": 236,
+              "stop_reason": null,
+              "depth": 10
+            }
+          },
+          "trace_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/traces/7cdb667ebd2ef4becb63680f6837f909"
+        },
+        "oracle": {
+          "case_id": "musique-dev-2hop__160292_23241",
+          "hops": 2,
+          "correctness": 1,
+          "abstained": false,
+          "short_answer": "48.8%",
+          "answer_elapsed_seconds": 4.75,
+          "prompt_tokens": 670,
+          "answer_trace_id": "43189b3a8b205193b9801a9eca4aa17f"
+        }
+      },
+      "plan": {
+        "calls": [
+          {
+            "id": "E1",
+            "tool": "search",
+            "text": "Pew 2010 religion of most workers in Nigeria",
+            "depends_on": []
+          },
+          {
+            "id": "E2",
+            "tool": "answer",
+            "text": "What was the religion practiced by most workers in Nigeria according to Pew 2010?",
+            "depends_on": [
+              "E1"
+            ]
+          },
+          {
+            "id": "E3",
+            "tool": "search",
+            "text": "Pew 2010 percent of Nigeria's population practiced {E2}",
+            "depends_on": [
+              "E2"
+            ]
+          },
+          {
+            "id": "E4",
+            "tool": "answer",
+            "text": "According to Pew, in 2010, what percent of Nigeria's population practiced {E2}?",
+            "depends_on": [
+              "E2",
+              "E3"
+            ]
+          }
+        ],
+        "provider": "ollama_chat",
+        "model": "ollama_chat/qwen3.8",
+        "usage": {
+          "prompt_tokens": 538,
+          "completion_tokens": 152,
+          "total_tokens": 690
+        },
+        "usage_cost_usd": 0.0,
+        "problem": null
+      },
+      "answer_generations": [
+        {
+          "observation_id": "748186091a3fc496",
+          "question": "What was the religion practiced by most workers in Nigeria according to Pew 2010?",
+          "findings": [],
+          "selected_paragraphs": [
+            {
+              "title": "Religion in the United States",
+              "paragraph_id": 1,
+              "paragraph_ref": "musique:msq-330addf17c36fcf6:1"
+            },
+            {
+              "title": "Religion in the United States",
+              "paragraph_id": 2,
+              "paragraph_ref": "musique:msq-330addf17c36fcf6:2"
+            },
+            {
+              "title": "Nigeria",
+              "paragraph_id": 5,
+              "paragraph_ref": "musique:msq-04952a0f984dccfa:5"
+            },
+            {
+              "title": "Nigeria",
+              "paragraph_id": 25,
+              "paragraph_ref": "musique:msq-04952a0f984dccfa:25"
+            },
+            {
+              "title": "Religion in Saudi Arabia",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-e3ddbd8af4eeed81:0"
+            },
+            {
+              "title": "Temporary foreign worker program in Canada",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-5fc8a9efafef8131:0"
+            },
+            {
+              "title": "Religion in Israel",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-12cf1fc85e20cdce:0"
+            },
+            {
+              "title": "Religion (journal)",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-d9fff577e4cb640d:0"
+            },
+            {
+              "title": "Religion in Kuwait",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-030b67a5fe52d1cc:0"
+            },
+            {
+              "title": "Mount Pew",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-54e057b7a3cae7cd:0"
+            },
+            {
+              "title": "Pep\u00e9 Le Pew",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-402b194ef2474300:0"
+            },
+            {
+              "title": "Agriculture in Nigeria",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-5e78ea503c747519:0"
+            }
+          ],
+          "output": {
+            "short_answer": "",
+            "explanation": "The provided excerpts do not contain information about the religion practiced by workers in Nigeria. They provide statistics on the general population's religious affiliation in 2010 (49.3% Christian, 48.8% Muslim, 1.9% other/unaffiliated according to Pew Research Center) and mention that agriculture employed about 30% of the population, but they do not link these two facts or provide specific data on the religious breakdown of the workforce.",
+            "citation_ids": [],
+            "abstained": true
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "case_id": "musique-dev-2hop__216256_141338",
+        "group_id": "question-f6d46091f490e11b",
+        "question": "What company is the school where Ernest G. McClain is employed a part of?",
+        "source": {
+          "kind": "local",
+          "dataset_id": null,
+          "version": null,
+          "dataset": "musique",
+          "split": "dev",
+          "record_id": "2hop__216256_141338",
+          "filename": "musique_ans_v1.0_dev.jsonl",
+          "original_output": {
+            "answer": "City University of New York",
+            "answer_aliases": [
+              "The City University of New York"
+            ],
+            "question_decomposition": [
+              {
+                "id": 216256,
+                "question": "Ernest G. McClain >> employer",
+                "answer": "Brooklyn College",
+                "paragraph_support_idx": 18
+              },
+              {
+                "id": 141338,
+                "question": "What company is #1 part of?",
+                "answer": "City University of New York",
+                "paragraph_support_idx": 11
+              }
+            ]
+          }
+        },
+        "accepted_answers": [
+          "City University of New York",
+          "The City University of New York"
+        ],
+        "answerable": true,
+        "corpus": "musique",
+        "evidence_sets": [
+          [
+            {
+              "wikipedia_id": "msq-ce3dbb18b27348e8",
+              "start_paragraph_id": 0,
+              "end_paragraph_id": 0,
+              "title": "Ernest G. McClain",
+              "text_sha256": "f9a877d8dfe6c9b3dc03ec7e0dcf6b72b6dfc5f52bb84d3653da481d857d40d5"
+            },
+            {
+              "wikipedia_id": "msq-a0d1d29eec1168c3",
+              "start_paragraph_id": 0,
+              "end_paragraph_id": 0,
+              "title": "Brooklyn College",
+              "text_sha256": "b47193d54fb910fc5ec9e3eadfc8a7707f2b4d726db856f355608ca3334da8d0"
+            }
+          ]
+        ],
+        "tags": [
+          "multi-hop",
+          "2-hop",
+          "musique-2hop",
+          "page_verified",
+          "passage_verified"
+        ],
+        "review": null
+      },
+      "classification": "unsupported_correct_answer_control",
+      "analysis": "Plan uses a single search/answer on the entire two-hop question. Only McClain page is cited; it establishes Brooklyn College, not CUNY. No City University text exists in full synthesis activity evidence or actual compact generation input. Correct CUNY answer is consistent with model prior knowledge, not demonstrated retrieved support. Correctness judge explicitly ignores citation quality. Add support scoring and require the Brooklyn College -> CUNY lookup.",
+      "comparison": {
+        "plan": {
+          "answer": "City University of New York",
+          "abstained": false,
+          "evaluators": {
+            "answer_correctness": {
+              "correctness": 1,
+              "reason": "The actual answer matches the accepted reference answer exactly.",
+              "prompt_version": "answer-correctness-v1",
+              "temperature": 0.0,
+              "model": "ollama_chat/qwen3.8",
+              "usage": {
+                "prompt_tokens": 205,
+                "completion_tokens": 20,
+                "total_tokens": 225
+              }
+            },
+            "search": {
+              "search_recall@10": 0.5,
+              "search_complete@10": 0.0,
+              "searches": 1,
+              "model_calls": 2,
+              "prompt_tokens": 2970,
+              "completion_tokens": 190,
+              "stop_reason": null,
+              "depth": 10
+            }
+          },
+          "trace_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/traces/1ce6b471bc090665c19c21d3dcb2e963"
+        },
+        "pipeline": {
+          "answer": "",
+          "abstained": true,
+          "evaluators": {
+            "answer_correctness": {
+              "correctness": 0,
+              "reason": "The question is answerable based on the provided accepted answers, but the actual answer is empty (abstained), which is incorrect.",
+              "prompt_version": "answer-correctness-v1",
+              "temperature": 0.0,
+              "model": "ollama_chat/qwen3.8",
+              "usage": {
+                "prompt_tokens": 199,
+                "completion_tokens": 37,
+                "total_tokens": 236
+              }
+            },
+            "search": {
+              "search_recall@10": 0.5,
+              "search_complete@10": 0.0,
+              "searches": 1,
+              "model_calls": 1,
+              "prompt_tokens": 2441,
+              "completion_tokens": 114,
+              "stop_reason": null,
+              "depth": 10
+            }
+          },
+          "trace_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/traces/d257f6e3003f59c0bc908eb5e318d2f6"
+        },
+        "oracle": {
+          "case_id": "musique-dev-2hop__216256_141338",
+          "hops": 2,
+          "correctness": 1,
+          "abstained": false,
+          "short_answer": "City University of New York",
+          "answer_elapsed_seconds": 3.76,
+          "prompt_tokens": 595,
+          "answer_trace_id": "e0ef97e091995c1395fb13a4aab7db27"
+        }
+      },
+      "plan": {
+        "calls": [
+          {
+            "id": "E1",
+            "tool": "search",
+            "text": "What company is the school where Ernest G. McClain is employed a part of?",
+            "depends_on": []
+          },
+          {
+            "id": "E2",
+            "tool": "answer",
+            "text": "What company is the school where Ernest G. McClain is employed a part of?",
+            "depends_on": [
+              "E1"
+            ]
+          }
+        ],
+        "provider": "ollama_chat",
+        "model": "ollama_chat/qwen3.8",
+        "usage": {
+          "prompt_tokens": 529,
+          "completion_tokens": 86,
+          "total_tokens": 615
+        },
+        "usage_cost_usd": 0.0,
+        "problem": null
+      },
+      "answer_generations": [
+        {
+          "observation_id": "4e8bed243543c2d1",
+          "question": "What company is the school where Ernest G. McClain is employed a part of?",
+          "findings": [],
+          "selected_paragraphs": [
+            {
+              "title": "Ernest G. McClain",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-ce3dbb18b27348e8:0"
+            },
+            {
+              "title": "Punxsutawney Area School District",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-78f92747455fc922:0"
+            },
+            {
+              "title": "Crestwood School District (Pennsylvania)",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-e17ebade5c76bdc0:0"
+            },
+            {
+              "title": "Ernest G. Small",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-3a358545ab66c59f:0"
+            },
+            {
+              "title": "Kenny G",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-64ab8a2db4cb1963:0"
+            },
+            {
+              "title": "Ernest Basil Verney",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-b8e9ecb534a3cd0b:0"
+            },
+            {
+              "title": "Ernest Mario",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-e9fcbdbcc6881d66:0"
+            },
+            {
+              "title": "Ernest Savignano",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-5c4376ad69fcbf92:0"
+            },
+            {
+              "title": "Yoko Matsuoka McClain",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-c7930acd218164ac:0"
+            },
+            {
+              "title": "Yoko Matsuoka McClain",
+              "paragraph_id": 1,
+              "paragraph_ref": "musique:msq-c7930acd218164ac:1"
+            },
+            {
+              "title": "Paul McClain",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-9b7b8812f3657a4a:0"
+            }
+          ],
+          "output": {
+            "short_answer": "City University of New York",
+            "explanation": "Ernest G. McClain was a professor emeritus of music at Brooklyn College. Brooklyn College is a senior college of the City University of New York (CUNY).",
+            "citation_ids": [
+              "musique:msq-ce3dbb18b27348e8:0"
+            ],
+            "abstained": false
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "case_id": "musique-dev-3hop1__354480_834494_34053",
+        "group_id": "question-f1bf9050c7fae706",
+        "question": "What was the wettest year for the city within the county that houses Eric Marcus Municipal Airport?",
+        "source": {
+          "kind": "local",
+          "dataset_id": null,
+          "version": null,
+          "dataset": "musique",
+          "split": "dev",
+          "record_id": "3hop1__354480_834494_34053",
+          "filename": "musique_ans_v1.0_dev.jsonl",
+          "original_output": {
+            "answer": "1905",
+            "answer_aliases": [],
+            "question_decomposition": [
+              {
+                "id": 354480,
+                "question": "Eric Marcus Municipal Airport >> location",
+                "answer": "Pima County",
+                "paragraph_support_idx": 14
+              },
+              {
+                "id": 834494,
+                "question": "#1 >> contains administrative territorial entity",
+                "answer": "Tucson",
+                "paragraph_support_idx": 10
+              },
+              {
+                "id": 34053,
+                "question": "What was #2 's wettest year?",
+                "answer": "1905",
+                "paragraph_support_idx": 18
+              }
+            ]
+          }
+        },
+        "accepted_answers": [
+          "1905"
+        ],
+        "answerable": true,
+        "corpus": "musique",
+        "evidence_sets": [
+          [
+            {
+              "wikipedia_id": "msq-b16e1ddd03b817c1",
+              "start_paragraph_id": 0,
+              "end_paragraph_id": 0,
+              "title": "Eric Marcus Municipal Airport",
+              "text_sha256": "e88de1a3c5a298ab605e73fa8e14842e9417e4ef3dee400b156e37d972683662"
+            },
+            {
+              "wikipedia_id": "msq-58c8b7396b2538f5",
+              "start_paragraph_id": 0,
+              "end_paragraph_id": 0,
+              "title": "Pima County Natural Resources, Parks and Recreation",
+              "text_sha256": "2e2cd6e74316dfb2e7c88cad205bd2513593803123ddcf8a1f9ce4af7f3e882c"
+            },
+            {
+              "wikipedia_id": "msq-adf6f367ddbc8f0b",
+              "start_paragraph_id": 9,
+              "end_paragraph_id": 9,
+              "title": "Tucson, Arizona",
+              "text_sha256": "e6b1c0dad02c03c776a91ba328c9d275ae00f83875d754064416ce8428a8b56a"
+            }
+          ]
+        ],
+        "tags": [
+          "multi-hop",
+          "3-hop",
+          "musique-3hop1",
+          "page_verified",
+          "passage_verified"
+        ],
+        "review": null
+      },
+      "classification": "record_scope_ambiguity",
+      "analysis": "Correct chain reaches Tucson. Final model input contains both university records (1905, 24.17 inches, records since 1894) and airport records (1983, 21.86 inches, since 1930). Explanation explicitly acknowledges both and chooses airport record. Reference accepts only 1905. Review ambiguity; retain measurement location and period rather than arbitrarily selecting one.",
+      "comparison": {
+        "plan": {
+          "answer": "1983",
+          "abstained": false,
+          "evaluators": {
+            "answer_correctness": {
+              "correctness": 0,
+              "reason": "The actual answer '1983' does not match the accepted reference answer '1905'.",
+              "prompt_version": "answer-correctness-v1",
+              "temperature": 0.0,
+              "model": "ollama_chat/qwen3.8",
+              "usage": {
+                "prompt_tokens": 197,
+                "completion_tokens": 37,
+                "total_tokens": 234
+              }
+            },
+            "search": {
+              "search_recall@10": 1.0,
+              "search_complete@10": 1.0,
+              "searches": 3,
+              "model_calls": 4,
+              "prompt_tokens": 6913,
+              "completion_tokens": 798,
+              "stop_reason": null,
+              "depth": 10
+            }
+          },
+          "trace_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/traces/9f62cf76af59030290e5709166da0c7f"
+        },
+        "pipeline": {
+          "answer": "",
+          "abstained": true,
+          "evaluators": {
+            "answer_correctness": {
+              "correctness": 0,
+              "reason": "The actual answer is empty/abstained, but the question is answerable with the provided reference '1905'.",
+              "prompt_version": "answer-correctness-v1",
+              "temperature": 0.0,
+              "model": "ollama_chat/qwen3.8",
+              "usage": {
+                "prompt_tokens": 192,
+                "completion_tokens": 43,
+                "total_tokens": 235
+              }
+            },
+            "search": {
+              "search_recall@10": 0.3333333333333333,
+              "search_complete@10": 0.0,
+              "searches": 1,
+              "model_calls": 1,
+              "prompt_tokens": 1648,
+              "completion_tokens": 100,
+              "stop_reason": null,
+              "depth": 10
+            }
+          },
+          "trace_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/traces/b7f1ca53368b4218c2a78df5d2410bd2"
+        },
+        "oracle": {
+          "case_id": "musique-dev-3hop1__354480_834494_34053",
+          "hops": 3,
+          "correctness": 1,
+          "abstained": false,
+          "short_answer": "1905",
+          "answer_elapsed_seconds": 5.23,
+          "prompt_tokens": 906,
+          "answer_trace_id": "b3d70db0125e52978c2b3773796cb55a"
+        }
+      },
+      "plan": {
+        "calls": [
+          {
+            "id": "E1",
+            "tool": "search",
+            "text": "What county houses Eric Marcus Municipal Airport?",
+            "depends_on": []
+          },
+          {
+            "id": "E2",
+            "tool": "answer",
+            "text": "What county houses Eric Marcus Municipal Airport?",
+            "depends_on": [
+              "E1"
+            ]
+          },
+          {
+            "id": "E3",
+            "tool": "search",
+            "text": "What city is in {E2}?",
+            "depends_on": [
+              "E2"
+            ]
+          },
+          {
+            "id": "E4",
+            "tool": "answer",
+            "text": "What city is in {E2}?",
+            "depends_on": [
+              "E2",
+              "E3"
+            ]
+          },
+          {
+            "id": "E5",
+            "tool": "search",
+            "text": "What was the wettest year for {E4}?",
+            "depends_on": [
+              "E4"
+            ]
+          },
+          {
+            "id": "E6",
+            "tool": "answer",
+            "text": "What was the wettest year for {E4}?",
+            "depends_on": [
+              "E4",
+              "E5"
+            ]
+          }
+        ],
+        "provider": "ollama_chat",
+        "model": "ollama_chat/qwen3.8",
+        "usage": {
+          "prompt_tokens": 531,
+          "completion_tokens": 222,
+          "total_tokens": 753
+        },
+        "usage_cost_usd": 0.0,
+        "problem": null
+      },
+      "answer_generations": [
+        {
+          "observation_id": "4793f8615eb15d5f",
+          "question": "What was the wettest year for Tucson?",
+          "findings": [
+            {
+              "question": "What city is in Pima County?",
+              "answer": "Tucson"
+            }
+          ],
+          "selected_paragraphs": [
+            {
+              "title": "Kitulgala",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-3878725db4b39300:0"
+            },
+            {
+              "title": "Tucson, Arizona",
+              "paragraph_id": 5,
+              "paragraph_ref": "musique:msq-adf6f367ddbc8f0b:5"
+            },
+            {
+              "title": "Tucson, Arizona",
+              "paragraph_id": 7,
+              "paragraph_ref": "musique:msq-adf6f367ddbc8f0b:7"
+            },
+            {
+              "title": "Tucson, Arizona",
+              "paragraph_id": 9,
+              "paragraph_ref": "musique:msq-adf6f367ddbc8f0b:9"
+            },
+            {
+              "title": "Tucson, Arizona",
+              "paragraph_id": 10,
+              "paragraph_ref": "musique:msq-adf6f367ddbc8f0b:10"
+            },
+            {
+              "title": "Tucson, Arizona",
+              "paragraph_id": 20,
+              "paragraph_ref": "musique:msq-adf6f367ddbc8f0b:20"
+            },
+            {
+              "title": "Tucson, Arizona",
+              "paragraph_id": 35,
+              "paragraph_ref": "musique:msq-adf6f367ddbc8f0b:35"
+            },
+            {
+              "title": "Tucson, Arizona",
+              "paragraph_id": 36,
+              "paragraph_ref": "musique:msq-adf6f367ddbc8f0b:36"
+            },
+            {
+              "title": "What a Beautiful Name",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-a9369d6f374497d9:0"
+            },
+            {
+              "title": "What Happened to Goodbye",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-1c3ae20ce12f82cf:0"
+            },
+            {
+              "title": "What Richard Did",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-685c05ad03c2d768:0"
+            },
+            {
+              "title": "Amphitheater High School",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-4ad57290ff0537f0:0"
+            }
+          ],
+          "output": {
+            "short_answer": "1983",
+            "explanation": "Based on the provided text regarding Tucson, Arizona, paragraph_ref 'musique:msq-adf6f367ddbc8f0b:10' explicitly states that at the airport, where records have been kept since 1930, the wettest year was 1983 with 21.86 inches of precipitation. Although paragraph_ref 'musique:msq-adf6f367ddbc8f0b:9' mentions that the University of Arizona records list 1905 as the wettest year, the 1983 date is also a valid wettest year according to the airport records in the same article, and both are located in Tucson. Given the context of general weather records often citing the airport for modern climate data, 1983 is a supported answer. The text confirms Tucson is in Pima County via the chain of findings, though the specific county link is not in the provided snippets, the location 'Tucson' is confirmed in the title and text.",
+            "citation_ids": [
+              "musique:msq-adf6f367ddbc8f0b:10"
+            ],
+            "abstained": false
+          }
+        },
+        {
+          "observation_id": "c390c2b29c9921d1",
+          "question": "What city is in Pima County?",
+          "findings": [
+            {
+              "question": "What county houses Eric Marcus Municipal Airport?",
+              "answer": "Pima County"
+            }
+          ],
+          "selected_paragraphs": [
+            {
+              "title": "Allen, Arizona",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-495adb12317e1932:0"
+            },
+            {
+              "title": "Pima County Public Library",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-c46c9f78b9b1fbd6:0"
+            },
+            {
+              "title": "Pima County Natural Resources, Parks and Recreation",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-58c8b7396b2538f5:0"
+            },
+            {
+              "title": "Summit, Arizona",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-7a73e6749e6c049e:0"
+            },
+            {
+              "title": "Helvetia, Arizona",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-14e0794657674620:0"
+            },
+            {
+              "title": "Drexel Heights, Arizona",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-e2c154a01ceca03c:0"
+            },
+            {
+              "title": "Tucson Estates, Arizona",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-78bfb9011c006b96:0"
+            },
+            {
+              "title": "List of counties in Arizona",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-b62534ca31ef539a:0"
+            },
+            {
+              "title": "Eric Marcus Municipal Airport",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-b16e1ddd03b817c1:0"
+            },
+            {
+              "title": "Rialto Theatre (Tucson, Arizona)",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-302a37ed597a1f83:0"
+            }
+          ],
+          "output": {
+            "short_answer": "Tucson",
+            "explanation": "Multiple articles confirm that Tucson is located in Pima County. Specifically, the Pima County Public Library system has its headquarters in Tucson and serves the city, and the Rialto Theatre is located in downtown Tucson, Pima County. While other places like Ajo, Drexel Heights, and Summit are also in Pima County, Tucson is the most prominently identified city among the provided excerpts.",
+            "citation_ids": [
+              "musique:msq-c46c9f78b9b1fbd6:0",
+              "musique:msq-58c8b7396b2538f5:0",
+              "musique:msq-302a37ed597a1f83:0"
+            ],
+            "abstained": false
+          }
+        },
+        {
+          "observation_id": "e2793c0b8279d29e",
+          "question": "What county houses Eric Marcus Municipal Airport?",
+          "findings": [],
+          "selected_paragraphs": [
+            {
+              "title": "Eric Marcus Municipal Airport",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-b16e1ddd03b817c1:0"
+            },
+            {
+              "title": "Chinquapin Airport",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-3d20c6673da23159:0"
+            },
+            {
+              "title": "Scott Municipal Airport",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-fdb67d26191b288a:0"
+            },
+            {
+              "title": "LaBelle Municipal Airport",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-7977701e43ceee08:0"
+            },
+            {
+              "title": "Raton Municipal Airport",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-e7db4da41700e88d:0"
+            },
+            {
+              "title": "Biddeford Municipal Airport",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-84f0d8e381bf2499:0"
+            },
+            {
+              "title": "Morrilton Municipal Airport",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-85fdd5f7859a85d3:0"
+            },
+            {
+              "title": "Salinas Municipal Airport",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-88565d6ff2bc7da9:0"
+            },
+            {
+              "title": "Tunica Municipal Airport",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-61d70b14c03ea89b:0"
+            },
+            {
+              "title": "Cando Municipal Airport",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-cf84bccbec80cf12:0"
+            }
+          ],
+          "output": {
+            "short_answer": "Pima County",
+            "explanation": "According to the provided text, Eric Marcus Municipal Airport is a county-owned, public-use airport located in Pima County, Arizona, United States.",
+            "citation_ids": [
+              "musique:msq-b16e1ddd03b817c1:0"
+            ],
+            "abstained": false
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "case_id": "musique-dev-3hop1__691197_15840_36014",
+        "group_id": "question-039839b9b6a2e8da",
+        "question": "What was Nintendo's limit on games per developer per year on the platform of Yoshi?",
+        "source": {
+          "kind": "local",
+          "dataset_id": null,
+          "version": null,
+          "dataset": "musique",
+          "split": "dev",
+          "record_id": "3hop1__691197_15840_36014",
+          "filename": "musique_ans_v1.0_dev.jsonl",
+          "original_output": {
+            "answer": "five",
+            "answer_aliases": [],
+            "question_decomposition": [
+              {
+                "id": 691197,
+                "question": "Yoshi >> platform",
+                "answer": "Nintendo Entertainment System",
+                "paragraph_support_idx": 0
+              },
+              {
+                "id": 15840,
+                "question": "What is the abbreviation of #1 ?",
+                "answer": "NES",
+                "paragraph_support_idx": 13
+              },
+              {
+                "id": 36014,
+                "question": "What was Nintendo's limit on games per developer per year on the #2 ?",
+                "answer": "five",
+                "paragraph_support_idx": 14
+              }
+            ]
+          }
+        },
+        "accepted_answers": [
+          "five"
+        ],
+        "answerable": true,
+        "corpus": "musique",
+        "evidence_sets": [
+          [
+            {
+              "wikipedia_id": "msq-c07841b58a9c8de3",
+              "start_paragraph_id": 0,
+              "end_paragraph_id": 0,
+              "title": "Yoshi (video game)",
+              "text_sha256": "a357daa0de68308c6a18e9209c8ba7a5289f9545510ce22ab3538e0356545c7e"
+            },
+            {
+              "wikipedia_id": "msq-8635f629a21178c1",
+              "start_paragraph_id": 16,
+              "end_paragraph_id": 16,
+              "title": "Nintendo Entertainment System",
+              "text_sha256": "d6254f4ce999efc1ad2ca1bff727ef4430f9952572c9981482312367f0f27e16"
+            },
+            {
+              "wikipedia_id": "msq-202a691f67f58d3e",
+              "start_paragraph_id": 12,
+              "end_paragraph_id": 12,
+              "title": "Super Nintendo Entertainment System",
+              "text_sha256": "06a06eb74773403efc49450a9bcaa83c68ba7d082e922a7a81f3b17ebe164ea0"
+            }
+          ]
+        ],
+        "tags": [
+          "multi-hop",
+          "3-hop",
+          "musique-3hop1",
+          "page_verified",
+          "passage_verified"
+        ],
+        "review": null
+      },
+      "classification": "entity_resolution",
+      "analysis": "First answer selects Yoshi's Woolly World (Wii U) despite Yoshi (video game) being in the same model input. Both later answers receive the five-games NES evidence but abstain because their questions specify Wii U. Preserve exact titles and allow correction of upstream entities when downstream evidence contradicts them.",
+      "comparison": {
+        "plan": {
+          "answer": "",
+          "abstained": true,
+          "evaluators": {
+            "answer_correctness": {
+              "correctness": 0,
+              "reason": "The actual answer is empty and the model abstained, but the question is answerable with the provided reference ('five').",
+              "prompt_version": "answer-correctness-v1",
+              "temperature": 0.0,
+              "model": "ollama_chat/qwen3.8",
+              "usage": {
+                "prompt_tokens": 187,
+                "completion_tokens": 34,
+                "total_tokens": 221
+              }
+            },
+            "search": {
+              "search_recall@10": 1.0,
+              "search_complete@10": 1.0,
+              "searches": 3,
+              "model_calls": 4,
+              "prompt_tokens": 9166,
+              "completion_tokens": 447,
+              "stop_reason": null,
+              "depth": 10
+            }
+          },
+          "trace_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/traces/c2f02415a18d11e1aa96d1aa43e1bf1e"
+        },
+        "pipeline": {
+          "answer": "five",
+          "abstained": false,
+          "evaluators": {
+            "answer_correctness": {
+              "correctness": 1,
+              "reason": "The actual answer matches the accepted reference answer exactly.",
+              "prompt_version": "answer-correctness-v1",
+              "temperature": 0.0,
+              "model": "ollama_chat/qwen3.8",
+              "usage": {
+                "prompt_tokens": 189,
+                "completion_tokens": 20,
+                "total_tokens": 209
+              }
+            },
+            "search": {
+              "search_recall@10": 1.0,
+              "search_complete@10": 1.0,
+              "searches": 1,
+              "model_calls": 1,
+              "prompt_tokens": 2733,
+              "completion_tokens": 193,
+              "stop_reason": null,
+              "depth": 10
+            }
+          },
+          "trace_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/traces/cff60318fc59ae93de8faa9ec401d53f"
+        },
+        "oracle": {
+          "case_id": "musique-dev-3hop1__691197_15840_36014",
+          "hops": 3,
+          "correctness": 1,
+          "abstained": false,
+          "short_answer": "five games per year",
+          "answer_elapsed_seconds": 4.1,
+          "prompt_tokens": 936,
+          "answer_trace_id": "921065c148eb5bed9cd8dc3bb96babc1"
+        }
+      },
+      "plan": {
+        "calls": [
+          {
+            "id": "E1",
+            "tool": "search",
+            "text": "What platform was Yoshi on?",
+            "depends_on": []
+          },
+          {
+            "id": "E2",
+            "tool": "answer",
+            "text": "What platform was Yoshi on?",
+            "depends_on": [
+              "E1"
+            ]
+          },
+          {
+            "id": "E3",
+            "tool": "search",
+            "text": "What was Nintendo's limit on games per developer per year on {E2}?",
+            "depends_on": [
+              "E2"
+            ]
+          },
+          {
+            "id": "E4",
+            "tool": "answer",
+            "text": "What was Nintendo's limit on games per developer per year on {E2}?",
+            "depends_on": [
+              "E2",
+              "E3"
+            ]
+          },
+          {
+            "id": "E5",
+            "tool": "search",
+            "text": "Nintendo's limit on games per developer per year on {E2}",
+            "depends_on": [
+              "E2"
+            ]
+          },
+          {
+            "id": "E6",
+            "tool": "answer",
+            "text": "Nintendo's limit on games per developer per year on {E2}",
+            "depends_on": [
+              "E2",
+              "E5"
+            ]
+          }
+        ],
+        "provider": "ollama_chat",
+        "model": "ollama_chat/qwen3.8",
+        "usage": {
+          "prompt_tokens": 529,
+          "completion_tokens": 238,
+          "total_tokens": 767
+        },
+        "usage_cost_usd": 0.0,
+        "problem": null
+      },
+      "answer_generations": [
+        {
+          "observation_id": "9726842b43495c61",
+          "question": "Nintendo's limit on games per developer per year on Wii U",
+          "findings": [
+            {
+              "question": "What platform was Yoshi on?",
+              "answer": "Wii U"
+            }
+          ],
+          "selected_paragraphs": [
+            {
+              "title": "Nintendo Entertainment System",
+              "paragraph_id": 18,
+              "paragraph_ref": "musique:msq-8635f629a21178c1:18"
+            },
+            {
+              "title": "Super Nintendo Entertainment System",
+              "paragraph_id": 12,
+              "paragraph_ref": "musique:msq-202a691f67f58d3e:12"
+            },
+            {
+              "title": "Pok\u00e9mon (video game series)",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-e254c4bb7db81cfd:0"
+            },
+            {
+              "title": "Yoshi's Story",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-ae806656f61bba17:0"
+            },
+            {
+              "title": "Donkey Kong Country: Tropical Freeze",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-bbcb7fda55da24a2:0"
+            },
+            {
+              "title": "Super Smash Bros.",
+              "paragraph_id": 1,
+              "paragraph_ref": "musique:msq-5d2ae81205f768ba:1"
+            },
+            {
+              "title": "Super Smash Bros.",
+              "paragraph_id": 2,
+              "paragraph_ref": "musique:msq-5d2ae81205f768ba:2"
+            },
+            {
+              "title": "The Legend of Zelda: Breath of the Wild",
+              "paragraph_id": 1,
+              "paragraph_ref": "musique:msq-4114927e0e2a7737:1"
+            },
+            {
+              "title": "Per Skou",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-89adee2031f981bd:0"
+            },
+            {
+              "title": "Yoshi's Woolly World",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-dd4575726f41a1be:0"
+            },
+            {
+              "title": "Wii",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-4ffa6bb38c6475a8:0"
+            },
+            {
+              "title": "The Oregon Trail (series)",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-4eb42e4dbd486f76:0"
+            }
+          ],
+          "output": {
+            "short_answer": "",
+            "explanation": "insufficient evidence",
+            "citation_ids": [],
+            "abstained": true
+          }
+        },
+        {
+          "observation_id": "5eda0d3442da2dae",
+          "question": "What was Nintendo's limit on games per developer per year on Wii U?",
+          "findings": [
+            {
+              "question": "What platform was Yoshi on?",
+              "answer": "Wii U"
+            }
+          ],
+          "selected_paragraphs": [
+            {
+              "title": "Nintendo Entertainment System",
+              "paragraph_id": 18,
+              "paragraph_ref": "musique:msq-8635f629a21178c1:18"
+            },
+            {
+              "title": "Pok\u00e9mon (video game series)",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-e254c4bb7db81cfd:0"
+            },
+            {
+              "title": "Super Nintendo Entertainment System",
+              "paragraph_id": 11,
+              "paragraph_ref": "musique:msq-202a691f67f58d3e:11"
+            },
+            {
+              "title": "Super Nintendo Entertainment System",
+              "paragraph_id": 12,
+              "paragraph_ref": "musique:msq-202a691f67f58d3e:12"
+            },
+            {
+              "title": "Yoshi's Story",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-ae806656f61bba17:0"
+            },
+            {
+              "title": "Donkey Kong Country: Tropical Freeze",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-bbcb7fda55da24a2:0"
+            },
+            {
+              "title": "The Legend of Zelda: Breath of the Wild",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-4114927e0e2a7737:0"
+            },
+            {
+              "title": "The Legend of Zelda: Breath of the Wild",
+              "paragraph_id": 1,
+              "paragraph_ref": "musique:msq-4114927e0e2a7737:1"
+            },
+            {
+              "title": "Wii",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-4ffa6bb38c6475a8:0"
+            },
+            {
+              "title": "Yoshi's Woolly World",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-dd4575726f41a1be:0"
+            },
+            {
+              "title": "The Oregon Trail (series)",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-4eb42e4dbd486f76:0"
+            },
+            {
+              "title": "Per Skou",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-89adee2031f981bd:0"
+            }
+          ],
+          "output": {
+            "short_answer": "",
+            "explanation": "The provided articles state that Nintendo's policy limiting third-party developers to five games per year applied to the Nintendo Entertainment System (NES), not the Wii U. There is no information in the supplied excerpts regarding a specific limit on games per developer per year for the Wii U.",
+            "citation_ids": [],
+            "abstained": true
+          }
+        },
+        {
+          "observation_id": "e9bdac219a8a2bed",
+          "question": "What platform was Yoshi on?",
+          "findings": [],
+          "selected_paragraphs": [
+            {
+              "title": "Yoshi's Woolly World",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-dd4575726f41a1be:0"
+            },
+            {
+              "title": "Yoshi (video game)",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-c07841b58a9c8de3:0"
+            },
+            {
+              "title": "Yoshi Touch & Go",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-99af8a3b19451cfa:0"
+            },
+            {
+              "title": "KDE Platform 4",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-f669d8744a9cb324:0"
+            },
+            {
+              "title": "Ford C170 platform",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-022628c663cdf32f:0"
+            },
+            {
+              "title": "Platform Garanti Contemporary Art Center",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-391ec348fbe8bb27:0"
+            },
+            {
+              "title": "Albion-class landing platform dock",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-924b5fb825f132e6:0"
+            },
+            {
+              "title": "Maroona railway station",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-8ffb4624dbb620b3:0"
+            },
+            {
+              "title": "Say What?",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-8416a48b41cbd0b4:0"
+            },
+            {
+              "title": "What Now",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-d5d023e764ea3a8d:0"
+            }
+          ],
+          "output": {
+            "short_answer": "Wii U",
+            "explanation": "According to the article on 'Yoshi's Woolly World', the game was developed for the Wii U platform.",
+            "citation_ids": [
+              "musique:msq-dd4575726f41a1be:0"
+            ],
+            "abstained": false
+          }
+        }
+      ]
+    },
+    {
+      "case": {
+        "case_id": "musique-dev-3hop1__140786_2053_52946",
+        "group_id": "question-dd6ecd9f012fca65",
+        "question": "When is Celebrity Big Brother coming to the broadcast company that, along with the network of Just Men!?, and ABC, is one of the major broadcasters based in New York?",
+        "source": {
+          "kind": "local",
+          "dataset_id": null,
+          "version": null,
+          "dataset": "musique",
+          "split": "dev",
+          "record_id": "3hop1__140786_2053_52946",
+          "filename": "musique_ans_v1.0_dev.jsonl",
+          "original_output": {
+            "answer": "February 7, 2018",
+            "answer_aliases": [],
+            "question_decomposition": [
+              {
+                "id": 140786,
+                "question": "Where can you find the show Just Men!?",
+                "answer": "NBC",
+                "paragraph_support_idx": 1
+              },
+              {
+                "id": 2053,
+                "question": "Along with ABC and #1 , what other major broadcaster is based in New York?",
+                "answer": "CBS",
+                "paragraph_support_idx": 8
+              },
+              {
+                "id": 52946,
+                "question": "when is celebrity big brother coming to #2",
+                "answer": "February 7, 2018",
+                "paragraph_support_idx": 19
+              }
+            ]
+          }
+        },
+        "accepted_answers": [
+          "February 7, 2018"
+        ],
+        "answerable": true,
+        "corpus": "musique",
+        "evidence_sets": [
+          [
+            {
+              "wikipedia_id": "msq-b1b873a63bbcfbf6",
+              "start_paragraph_id": 0,
+              "end_paragraph_id": 0,
+              "title": "Just Men!",
+              "text_sha256": "c91dcee3abc0c35403245a552997c095a81dc0a3585b6ef4f8131e5b4461a999"
+            },
+            {
+              "wikipedia_id": "msq-5a59ef2e40c5f89a",
+              "start_paragraph_id": 116,
+              "end_paragraph_id": 116,
+              "title": "New York City",
+              "text_sha256": "736f96345aefca2c91991bf8a33b201a91c76a490339c4a3eb83e3ae1e7fa1b9"
+            },
+            {
+              "wikipedia_id": "msq-b5000d5566945a2c",
+              "start_paragraph_id": 0,
+              "end_paragraph_id": 0,
+              "title": "Celebrity Big Brother (American TV series)",
+              "text_sha256": "9ff4092854172a8b2b55ff312657b6a1bc89d1d7de5d14ed3163c7bc346b5d80"
+            }
+          ]
+        ],
+        "tags": [
+          "multi-hop",
+          "3-hop",
+          "musique-3hop1",
+          "page_verified",
+          "passage_verified"
+        ],
+        "review": null
+      },
+      "classification": "invalid_semantic_dependency",
+      "analysis": "Plan computes Just Men! network in E4 but never uses it. E2 asks a compound question and answers NBC instead of the other broadcaster CBS. Final branch depends on E2 and asks for Celebrity Big Brother on NBC; it sees the CBS premiere evidence but abstains. Require the network -> other broadcaster -> premiere dependency chain; detect unused answer branches.",
+      "comparison": {
+        "plan": {
+          "answer": "",
+          "abstained": true,
+          "evaluators": {
+            "answer_correctness": {
+              "correctness": 0,
+              "reason": "The question is answerable based on the provided reference answer (February 7, 2018). The actual answer is empty and marked as abstained, which is incorrect for an answerable question.",
+              "prompt_version": "answer-correctness-v1",
+              "temperature": 0.0,
+              "model": "ollama_chat/qwen3.8",
+              "usage": {
+                "prompt_tokens": 213,
+                "completion_tokens": 52,
+                "total_tokens": 265
+              }
+            },
+            "search": {
+              "search_recall@10": 1.0,
+              "search_complete@10": 1.0,
+              "searches": 3,
+              "model_calls": 4,
+              "prompt_tokens": 7203,
+              "completion_tokens": 558,
+              "stop_reason": null,
+              "depth": 10
+            }
+          },
+          "trace_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/traces/e7db55febe5d47a749338d30acce15be"
+        },
+        "pipeline": {
+          "answer": "February 7, 2018",
+          "abstained": false,
+          "evaluators": {
+            "answer_correctness": {
+              "correctness": 1,
+              "reason": "The actual answer matches the accepted reference answer exactly.",
+              "prompt_version": "answer-correctness-v1",
+              "temperature": 0.0,
+              "model": "ollama_chat/qwen3.8",
+              "usage": {
+                "prompt_tokens": 223,
+                "completion_tokens": 20,
+                "total_tokens": 243
+              }
+            },
+            "search": {
+              "search_recall@10": 0.6666666666666666,
+              "search_complete@10": 0.0,
+              "searches": 1,
+              "model_calls": 1,
+              "prompt_tokens": 2585,
+              "completion_tokens": 332,
+              "stop_reason": null,
+              "depth": 10
+            }
+          },
+          "trace_url": "https://us.cloud.langfuse.com/project/cmv8er3760322ad0gyvm1n67l/traces/09314d6c649f6799046976d7d6cf8da0"
+        },
+        "oracle": {
+          "case_id": "musique-dev-3hop1__140786_2053_52946",
+          "hops": 3,
+          "correctness": 1,
+          "abstained": false,
+          "short_answer": "February 7, 2018",
+          "answer_elapsed_seconds": 5.67,
+          "prompt_tokens": 760,
+          "answer_trace_id": "e6599f47d3c15e55ab8faff14d09806f"
+        }
+      },
+      "plan": {
+        "calls": [
+          {
+            "id": "E1",
+            "tool": "search",
+            "text": "Which major broadcasters based in New York include ABC and the network of Just Men!?",
+            "depends_on": []
+          },
+          {
+            "id": "E2",
+            "tool": "answer",
+            "text": "Which major broadcasters based in New York include ABC and the network of Just Men!?",
+            "depends_on": [
+              "E1"
+            ]
+          },
+          {
+            "id": "E3",
+            "tool": "search",
+            "text": "What is the network of Just Men!?",
+            "depends_on": []
+          },
+          {
+            "id": "E4",
+            "tool": "answer",
+            "text": "What is the network of Just Men!?",
+            "depends_on": [
+              "E3"
+            ]
+          },
+          {
+            "id": "E5",
+            "tool": "search",
+            "text": "When is Celebrity Big Brother coming to {E2}?",
+            "depends_on": [
+              "E2"
+            ]
+          },
+          {
+            "id": "E6",
+            "tool": "answer",
+            "text": "When is Celebrity Big Brother coming to {E2}?",
+            "depends_on": [
+              "E2",
+              "E5"
+            ]
+          }
+        ],
+        "provider": "ollama_chat",
+        "model": "ollama_chat/qwen3.8",
+        "usage": {
+          "prompt_tokens": 547,
+          "completion_tokens": 233,
+          "total_tokens": 780
+        },
+        "usage_cost_usd": 0.0,
+        "problem": null
+      },
+      "answer_generations": [
+        {
+          "observation_id": "8c153df08615090b",
+          "question": "When is Celebrity Big Brother coming to NBC?",
+          "findings": [
+            {
+              "question": "Which major broadcasters based in New York include ABC and the network of Just Men!?",
+              "answer": "NBC"
+            }
+          ],
+          "selected_paragraphs": [
+            {
+              "title": "Coming South",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-c3afca15238f70c3:0"
+            },
+            {
+              "title": "Celebrity Big Brother (American TV series)",
+              "paragraph_id": 1,
+              "paragraph_ref": "musique:msq-b5000d5566945a2c:1"
+            },
+            {
+              "title": "Celebrity Big Brother (American TV series)",
+              "paragraph_id": 2,
+              "paragraph_ref": "musique:msq-b5000d5566945a2c:2"
+            },
+            {
+              "title": "Celebrity Big Brother (American TV series)",
+              "paragraph_id": 4,
+              "paragraph_ref": "musique:msq-b5000d5566945a2c:4"
+            },
+            {
+              "title": "Big Brother (American TV series)",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-aeb4ba1bf14d43e9:0"
+            },
+            {
+              "title": "Bigg Boss",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-9ca1a69e0e3601a8:0"
+            },
+            {
+              "title": "The Dean Martin Celebrity Roast",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-4adc1aff915f88b2:0"
+            },
+            {
+              "title": "Big Brother Brasil 2",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-7fa70a26cfd8704c:0"
+            },
+            {
+              "title": "Variety Big Brother",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-adf9c339b9d744b4:0"
+            },
+            {
+              "title": "Big Brother (1923 film)",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-429aba236e2a2668:0"
+            },
+            {
+              "title": "Ashley McKenzie",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-f15b121639a0bcc8:0"
+            },
+            {
+              "title": "NBC",
+              "paragraph_id": 1,
+              "paragraph_ref": "musique:msq-7f76c8fb858b071f:1"
+            }
+          ],
+          "output": {
+            "short_answer": "",
+            "explanation": "Insufficient evidence. The provided articles indicate that Celebrity Big Brother (the U.S. version) aired on CBS in February 2018, not NBC. There is no information in the text regarding a Celebrity Big Brother airing on NBC.",
+            "citation_ids": [],
+            "abstained": true
+          }
+        },
+        {
+          "observation_id": "401b367ddbaedc54",
+          "question": "Which major broadcasters based in New York include ABC and the network of Just Men!?",
+          "findings": [],
+          "selected_paragraphs": [
+            {
+              "title": "List of Premier League broadcasters",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-6b0dafc61eef246b:0"
+            },
+            {
+              "title": "Xi River",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-9b2590a508eaeea4:0"
+            },
+            {
+              "title": "Marin Hinkle",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-8e0c2948cdaf7989:0"
+            },
+            {
+              "title": "Just Men!",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-b1b873a63bbcfbf6:0"
+            },
+            {
+              "title": "New York City",
+              "paragraph_id": 88,
+              "paragraph_ref": "musique:msq-5a59ef2e40c5f89a:88"
+            },
+            {
+              "title": "New York City",
+              "paragraph_id": 116,
+              "paragraph_ref": "musique:msq-5a59ef2e40c5f89a:116"
+            },
+            {
+              "title": "ABC Riverina",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-4ddc9af238bd8387:0"
+            },
+            {
+              "title": "999 ABC Broken Hill",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-6af6380331c3335b:0"
+            },
+            {
+              "title": "Just for Kicks (TV series)",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-594a6ef5b60c436a:0"
+            },
+            {
+              "title": "New York Giants Radio Network",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-c7edd53374883dfd:0"
+            },
+            {
+              "title": "New York Yankees",
+              "paragraph_id": 2,
+              "paragraph_ref": "musique:msq-121ebaed4535b9a4:2"
+            },
+            {
+              "title": "New York Yankees",
+              "paragraph_id": 3,
+              "paragraph_ref": "musique:msq-121ebaed4535b9a4:3"
+            }
+          ],
+          "output": {
+            "short_answer": "NBC",
+            "explanation": "The question asks for the network of 'Just Men!'. According to the article on 'Just Men!', the show aired on NBC Daytime. Another article confirms that the three major American broadcast networks headquartered in New York are ABC, CBS, and NBC. Therefore, NBC is the network in question.",
+            "citation_ids": [
+              "musique:msq-b1b873a63bbcfbf6:0",
+              "musique:msq-5a59ef2e40c5f89a:116"
+            ],
+            "abstained": false
+          }
+        },
+        {
+          "observation_id": "580a70d156645abb",
+          "question": "What is the network of Just Men!?",
+          "findings": [],
+          "selected_paragraphs": [
+            {
+              "title": "Just Men!",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-b1b873a63bbcfbf6:0"
+            },
+            {
+              "title": "What Fools Men",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-d74e37b9b7299752:0"
+            },
+            {
+              "title": "Mr. Men",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-1dd19c6dcc8cd996:0"
+            },
+            {
+              "title": "Just the Girl",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-888b57ae590057de:0"
+            },
+            {
+              "title": "Just Deal",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-6a55c97444d7d7f4:0"
+            },
+            {
+              "title": "Just Jordan",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-bd2e6a103c271508:0"
+            },
+            {
+              "title": "Just for Kicks (TV series)",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-594a6ef5b60c436a:0"
+            },
+            {
+              "title": "Network Aviation",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-b53495a378a14b77:0"
+            },
+            {
+              "title": "Network Aviation",
+              "paragraph_id": 1,
+              "paragraph_ref": "musique:msq-b53495a378a14b77:1"
+            },
+            {
+              "title": "Zumbo's Just Desserts",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-02e527bbcaf6a25b:0"
+            },
+            {
+              "title": "Zumbo's Just Desserts",
+              "paragraph_id": 1,
+              "paragraph_ref": "musique:msq-02e527bbcaf6a25b:1"
+            },
+            {
+              "title": "Just What I Needed",
+              "paragraph_id": 0,
+              "paragraph_ref": "musique:msq-682ed5fc7d9323cd:0"
+            }
+          ],
+          "output": {
+            "short_answer": "NBC",
+            "explanation": "According to the article, the show 'Just Men!' aired on NBC Daytime from January 3 to April 1, 1983.",
+            "citation_ids": [
+              "musique:msq-b1b873a63bbcfbf6:0"
+            ],
+            "abstained": false
+          }
+        }
+      ]
+    }
+  ],
+  "recommended_experiments": [
+    "Preserve original question and qualifiers in each subquestion; review semantic dependencies and unused branches.",
+    "Allow bounded recovery on abstention or evidence contradicting an upstream entity; retain the original question for final validation.",
+    "Score intermediate entity correctness and citation entailment separately from final correctness.",
+    "Adjudicate underspecified Nigeria, founding-leaders, and Tucson questions before changing accepted references.",
+    "Rerun pipeline and plan_execute on the six-case hosted dataset with matched settings; then validate changes on the full set."
+  ],
+  "rerun_arguments": {
+    "hosted_dataset": "musique-plan-execute-001-six-case-analysis-20261130",
+    "runtime": "plan_execute",
+    "limit": null,
+    "experiment_name": "musique-plan-execute-six-case-followup-001"
+  }
+}

@@ -80,9 +80,10 @@ CHAIN = [
     PlannedCall("E3", "search", "Who leads {E2}?", ["E2"]),
     PlannedCall("E4", "answer", "Who leads {E2}?", ["E2", "E3"]),
 ]
+# The last call asks the run's question ("Who led it?"), not its planned text.
 CHAIN_ANSWERS = {
     "Which band is Joe in?": hop("Band", 1),
-    "Who leads Band?": hop("Ann", 2),
+    "Who led it?": hop("Ann", 2),
 }
 BRANCHES = [
     PlannedCall("E1", "search", "Where is Logan?"),
@@ -94,7 +95,7 @@ BRANCHES = [
 BRANCH_ANSWERS = {
     "Where is Logan?": hop("Utah", 1),
     "Where is The Ozarks set?": hop("Missouri", 2),
-    "Which country has Utah and Missouri?": hop("USA", 3),
+    "Where?": hop("USA", 3),
 }
 
 
@@ -103,6 +104,7 @@ async def test_the_last_answer_call_is_the_runs_answer(monkeypatch):
     result = await run(monkeypatch, fake)
     assert fake.searches() == ["Which band is Joe in?", "Who leads Band?"]
     assert result.short_answer == "Ann"
+    assert [c["id"] for c in result.plan] == ["E1", "E2", "E3", "E4"]
     assert result.citations == [paragraph(2)]
     assert [(s.query, s.answer) for s in result.search_steps] == [
         ("Which band is Joe in?", "Band"),
@@ -122,7 +124,7 @@ async def test_the_last_answer_call_is_the_runs_answer(monkeypatch):
 async def test_an_answer_call_sees_its_answer_dependencies(monkeypatch):
     fake = Fake(CHAIN, CHAIN_ANSWERS)
     await run(monkeypatch, fake)
-    final = fake.answer_inputs["Who leads Band?"]
+    final = fake.answer_inputs["Who led it?"]
     assert final.findings == [Finding("Which band is Joe in?", "Band")]
     # Its own search's paragraphs, then the paragraphs E2 cited.
     assert [p.paragraph_ref for p in final.paragraphs] == [
@@ -137,7 +139,7 @@ async def test_branches_run_in_parallel_and_are_combined(monkeypatch):
     result = await run(monkeypatch, fake, "Where?")
     assert fake.peak == 2
     assert result.short_answer == "USA"
-    combine = fake.answer_inputs["Which country has Utah and Missouri?"]
+    combine = fake.answer_inputs["Where?"]
     assert combine.findings == [
         Finding("Where is Logan?", "Utah"),
         Finding("Where is The Ozarks set?", "Missouri"),
@@ -155,7 +157,7 @@ async def test_an_abstained_step_skips_everything_after_it(monkeypatch):
 
 
 async def test_an_abstained_final_call_is_the_runs_answer(monkeypatch):
-    fake = Fake(CHAIN, {**CHAIN_ANSWERS, "Who leads Band?": ABSTAIN})
+    fake = Fake(CHAIN, {**CHAIN_ANSWERS, "Who led it?": ABSTAIN})
     result = await run(monkeypatch, fake)
     assert result.abstained
     assert result.explanation == "no"
@@ -176,7 +178,7 @@ async def test_parallel_model_calls_each_settle_their_own_reservation(monkeypatc
     answers = {
         "Where is Logan?": hop("Utah", 1, cost=0.01),
         "Where is The Ozarks set?": hop("Missouri", 2, cost=0.03),
-        "Which country has Utah and Missouri?": hop("USA", 3, cost=0.02),
+        "Where?": hop("USA", 3, cost=0.02),
     }
     fake = Fake(BRANCHES, answers, quote=Reservation("model", 10, 0.04))
     result = await run(monkeypatch, fake, "Where?", budget_usd=1.0)
@@ -203,7 +205,7 @@ def activity_error(name):
 
 async def test_a_failed_tool_call_skips_only_its_branch(monkeypatch):
     calls = [*BRANCHES[:4], PlannedCall("E5", "answer", "Where is {E3}?", ["E3"])]
-    answers = {**BRANCH_ANSWERS, "Where is Utah?": hop("USA", 3)}
+    answers = {**BRANCH_ANSWERS, "Where?": hop("USA", 3)}
     error = activity_error("retrieve_answer_evidence")
     fake = Fake(calls, answers, fail={"Where is The Ozarks set?": error})
     result = await run(monkeypatch, fake, "Where?")
@@ -247,3 +249,22 @@ async def test_plan_activities_run_under_the_reservation():
     with pytest.raises(ApplicationError) as caught:
         await activities.aplan(data)
     assert caught.value.non_retryable
+
+
+async def test_the_last_call_asks_the_original_question(monkeypatch):
+    calls = [
+        PlannedCall("E1", "search", "Which band is Joe in?"),
+        PlannedCall("E2", "answer", "Which band is Joe in?", ["E1"]),
+        # Planned text drops "founding"; the run asks the question as written.
+        PlannedCall("E3", "answer", "Who leads {E2}?", ["E1", "E2"]),
+    ]
+    fake = Fake(
+        calls,
+        {"Which band is Joe in?": hop("Band", 1), "Who founded it?": hop("Ann", 2)},
+    )
+    result = await run(monkeypatch, fake, "Who founded it?")
+    assert result.short_answer == "Ann"
+    assert "Who leads Band?" not in fake.answer_inputs
+    assert fake.answer_inputs["Who founded it?"].findings == [
+        Finding("Which band is Joe in?", "Band")
+    ]

@@ -7,6 +7,7 @@ from collections import Counter
 from collections.abc import Callable
 from contextlib import AbstractContextManager
 from dataclasses import asdict, dataclass, field, replace
+from typing import Any
 
 import litellm
 from pydantic import BaseModel, ConfigDict, ValidationError
@@ -82,6 +83,8 @@ class AnswerResult:
     model_calls: int = 0
     # Why a runtime stopped short of its normal path (budget stops excepted).
     stop_reason: str | None = None
+    # The tool calls a planning runtime ran, as planned (plan_execute only).
+    plan: list[dict[str, Any]] | None = None
 
 
 class AnswerSynthesisService(ABC):

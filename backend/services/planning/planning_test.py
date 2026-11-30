@@ -96,15 +96,7 @@ async def test_unusable_plan_falls_back_to_the_pipeline(
                 call("E2", "answer", "q", "E1"),
                 call("E3", "search", "about {E2}"),
             ],
-            "E3 placeholders do not match its answer dependencies",
-        ),
-        (
-            [
-                call("E1", "search", "q"),
-                call("E2", "answer", "q", "E1"),
-                call("E3", "search", "no placeholder", "E2"),
-            ],
-            "E3 placeholders do not match its answer dependencies",
+            "E3 uses a placeholder that is not an answer dependency",
         ),
         ([call("E1", "search", "q")], "the last call is not an answer call"),
         ([call(f"E{n}", "search", "q") for n in range(1, 12)], "more than 10 calls"),
@@ -113,6 +105,15 @@ async def test_unusable_plan_falls_back_to_the_pipeline(
 )
 def test_plan_problems(calls, problem):
     assert plan_problem([PlannedCall(**c) for c in calls]) == problem
+
+
+def test_an_answer_may_depend_on_answers_it_does_not_quote():
+    calls = [
+        call("E1", "search", "a"),
+        call("E2", "answer", "A?", "E1"),
+        call("E3", "answer", "The whole question?", "E1", "E2"),
+    ]
+    assert plan_problem([PlannedCall(**c) for c in calls]) is None
 
 
 def test_parallel_branches_are_valid():
