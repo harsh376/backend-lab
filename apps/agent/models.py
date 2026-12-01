@@ -5,6 +5,7 @@ from backend.budget import BudgetEntry
 
 # Re-export shared payloads to preserve the existing MCP import surface.
 from backend.domains.indexes import IndexName
+from backend.services.agent_loop.agent_loop import LoopTurnInput
 from backend.services.answer_synthesis.answer_synthesis import (
     AnswerResult,
     ArticleCandidates,
@@ -24,6 +25,7 @@ __all__ = [
     "FinalAnswerInput",
     "FinalAnswerOutput",
     "Finding",
+    "LoopTurnInput",
     "OracleRequest",
     "PlanInput",
     "Paragraph",
@@ -96,6 +98,7 @@ class FinalAnswerOutput:
     explanation: str
     citations: list[Paragraph] = field(default_factory=list)
     abstained: bool = False
+    partial: bool = False
     synthesis: FinalSynthesisOutput = field(default_factory=FinalSynthesisOutput)
     budget: FinalBudgetOutput | None = None
     total_cost_usd: float | None = None

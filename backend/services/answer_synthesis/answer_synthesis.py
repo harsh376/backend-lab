@@ -89,6 +89,14 @@ class AnswerResult:
     plan_repairs: list[str] = field(default_factory=list)
     # Plans the planner returned that could not run, with why (plan_execute only).
     rejected_plans: list[dict[str, Any]] = field(default_factory=list)
+    # The run did not answer the whole question: short_answer is the last hop it
+    # established, and the explanation names what is missing.
+    partial: bool = False
+    # Each turn of an agent loop run: thought, tool, queries or answer, findings,
+    # and why the turn could only answer (agent_loop only).
+    loop_turns: list[dict[str, Any]] = field(default_factory=list)
+    # The lifecycle state the run ended in (agent_loop only).
+    final_state: str | None = None
 
 
 class AnswerSynthesisService(ABC):

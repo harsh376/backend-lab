@@ -5,7 +5,8 @@ that cannot run gets one repair turn before the fallback plan is used. Calls
 whose inputs are ready run in parallel; an answer call's short answer is piped
 into later calls that reference it as {Ek}. A call whose input is missing is
 skipped. The plan's last call answers the question, and its result is the
-run's answer.
+run's answer. If it did not answer but earlier calls did, the run gives a cited
+partial answer from those instead of abstaining.
 """
 
 import asyncio
@@ -20,6 +21,7 @@ from apps.agent.runtimes.steps import (
     finish,
     model_retry_policy,
     new_budget,
+    partial_answer,
     retrieve,
     search_step,
     synthesize,
@@ -118,6 +120,16 @@ class PlanExecuteWorkflow:
             answer = state.answers.get(plan.calls[-1].id, answer)
         except BudgetStopped:
             pass
+        if answer.abstained and state.findings:
+            # The chain broke after some hops were answered: give those, cited,
+            # instead of abstaining.
+            answer = partial_answer(
+                [
+                    (finding, state.answers[call_id].citations)
+                    for call_id, finding in state.findings.items()
+                ],
+                answer.explanation,
+            )
         answer.search_steps = list(state.steps.values())
         answer.model_calls = state.tally.calls
         answer.usage = state.tally.usage

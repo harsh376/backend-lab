@@ -95,6 +95,8 @@ def summarize_answers(results: list[dict]) -> AnswerSummary:
     cost metric over the runs that report it.
     """
     values, right, wrong, abstained = [], 0, 0, 0
+    # Partial answers are also counted in right or wrong.
+    partial, partial_right = 0, 0
     for result in results:
         value = (
             result.get("evaluators", {})
@@ -111,6 +113,10 @@ def summarize_answers(results: list[dict]) -> AnswerSummary:
             right += 1
         else:
             wrong += 1
+        if answer.get("partial"):
+            partial += 1
+            if value:
+                partial_right += 1
     search = {}
     for metric in SEARCH_METRICS + COST_METRICS:
         scored = [
@@ -137,6 +143,8 @@ def summarize_answers(results: list[dict]) -> AnswerSummary:
         "right": right,
         "wrong": wrong,
         "abstained": abstained,
+        "partial": partial,
+        "partial_right": partial_right,
         "right_when_answered": right / (right + wrong) if right + wrong else None,
         "search": search,
     }

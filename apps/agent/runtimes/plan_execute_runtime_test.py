@@ -164,11 +164,38 @@ async def test_an_abstained_step_skips_everything_after_it(monkeypatch):
     assert result.model_calls == 2
 
 
-async def test_an_abstained_final_call_is_the_runs_answer(monkeypatch):
+async def test_an_abstained_final_call_gives_a_cited_partial_answer(monkeypatch):
     fake = Fake(CHAIN, {**CHAIN_ANSWERS, "Who led it?": ABSTAIN})
     result = await run(monkeypatch, fake)
+    assert not result.abstained
+    assert result.partial
+    assert result.short_answer == "Band"
+    assert result.citations == [paragraph(1)]
+    assert result.explanation == (
+        "Partial answer. Established: Which band is Joe in? → Band. Not answered: no"
+    )
+    assert result.model_calls == 3
+
+
+async def test_a_budget_stop_keeps_the_hops_already_answered(monkeypatch):
+    fake = Fake(CHAIN, CHAIN_ANSWERS, quote=Reservation("model", 10, 0.04))
+    result = await run(monkeypatch, fake, budget_usd=0.05)
+    assert result.budget.stop_reason == "insufficient_budget"
+    assert result.partial
+    assert result.short_answer == "Band"
+    assert result.citations == [paragraph(1)]
+    assert result.explanation.endswith(
+        "Budget enforcement stopped the run: insufficient_budget"
+    )
+
+
+async def test_a_budget_stop_before_any_answer_still_abstains(monkeypatch):
+    fake = Fake(CHAIN, CHAIN_ANSWERS, quote=Reservation("model", 10, 0.04))
+    # The plan settles at 0.01, so the first hop's 0.04 reservation does not fit.
+    result = await run(monkeypatch, fake, budget_usd=0.045)
     assert result.abstained
-    assert result.explanation == "no"
+    assert not result.partial
+    assert result.short_answer == ""
 
 
 FALLBACK = [

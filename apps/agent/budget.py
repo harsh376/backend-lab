@@ -9,7 +9,7 @@ from temporalio.common import RetryPolicy
 from temporalio.exceptions import ActivityError
 
 with workflow.unsafe.imports_passed_through():
-    from apps.agent.models import PlanInput, SynthesisInput
+    from apps.agent.models import LoopTurnInput, PlanInput, SynthesisInput
     from backend.budget import BudgetReport, Reservation
     from backend.config import Settings
 
@@ -30,7 +30,7 @@ class BudgetStage:
 async def budget_stage(
     budget_report: BudgetReport | None,
     stage: str,
-    data: SynthesisInput | PlanInput,
+    data: SynthesisInput | PlanInput | LoopTurnInput,
     *,
     settings: Settings | None = None,
 ):

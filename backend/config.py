@@ -38,6 +38,9 @@ class Settings(DatabaseSettings):
     timeout_hosted_dataset_load_seconds: PositiveFloat = 120
     timeout_dataset_export_http_seconds: PositiveFloat = 30
     timeout_dataset_fetch_http_seconds: PositiveFloat = 20
+    # Runtime B: once less than two model calls' time is left, the turn may
+    # only answer. Kept under the eval's per-case timeout.
+    timeout_agent_loop_run_seconds: PositiveFloat = 1080
 
     @property
     def timeout_model_activity_seconds(self) -> float:
@@ -82,11 +85,12 @@ class Settings(DatabaseSettings):
         return self
 
     def timeout_snapshot(self) -> dict[str, float | int]:
-        """Only non-secret timeout/retry settings belong in workflow history."""
+        """Only non-secret timeout/retry/turn limits belong in workflow history."""
         return {
             name: getattr(self, name)
             for name in type(self).model_fields
-            if name.startswith("timeout_") or name == "model_max_attempts"
+            if name.startswith("timeout_")
+            or name in ("model_max_attempts", "agent_loop_max_turns")
         }
 
     @classmethod
@@ -121,6 +125,17 @@ class Settings(DatabaseSettings):
     agent_planner_model: str = ""
     # A 10-call plan needs more output than a short answer.
     agent_planner_max_tokens: PositiveInt = 2048
+    # Runtime B (agent loop): one model call per turn, each a search or the
+    # answer. Empty uses AGENT_ANSWER_MODEL.
+    agent_loop_model: str = ""
+    agent_loop_max_tokens: PositiveInt = 1024
+    # The last turn may only answer. Recorded with the timeouts for replay.
+    agent_loop_max_turns: PositiveInt = 8
+    agent_loop_max_queries: PositiveInt = 3
+    # Search is offered only while one more full result fits under this.
+    agent_loop_context_max_tokens: PositiveInt = 8000
+    agent_loop_result_paragraphs: PositiveInt = 5
+    agent_loop_result_max_tokens: PositiveInt = 1000
     # Deterministic judging; empty uses the provider default for models that
     # reject temperature overrides.
     eval_judge_temperature: NonNegativeFloat | None = 0
@@ -146,7 +161,9 @@ class Settings(DatabaseSettings):
     def empty_temperature_uses_provider_default(cls, value):
         return None if value == "" else value
 
-    @field_validator("eval_judge_model", "agent_planner_model", mode="before")
+    @field_validator(
+        "eval_judge_model", "agent_planner_model", "agent_loop_model", mode="before"
+    )
     @classmethod
     def resolve_answer_model_fallback(cls, value, info: ValidationInfo) -> str:
         return value or info.data["agent_answer_model"]

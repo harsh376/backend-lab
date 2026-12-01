@@ -17,6 +17,9 @@ class AnswerSummary(TypedDict):
     right: NotRequired[int]
     wrong: NotRequired[int]
     abstained: NotRequired[int]
+    # Of right + wrong, the cited partial answers, and how many were right.
+    partial: NotRequired[int]
+    partial_right: NotRequired[int]
     right_when_answered: NotRequired[float | None]
     search: NotRequired[dict[str, float | int | dict[str, int] | None]]
 
@@ -45,6 +48,8 @@ class Runtime(StrEnum):
     ORACLE = "oracle"
     # Plan a graph of search and answer calls, run it, then synthesize.
     PLAN_EXECUTE = "plan_execute"
+    # One search or answer per turn, deciding after each result.
+    AGENT_LOOP = "agent_loop"
 
 
 class LocalDataset(StrEnum):

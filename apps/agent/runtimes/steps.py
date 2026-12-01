@@ -26,6 +26,8 @@ with workflow.unsafe.imports_passed_through():
         FinalAnswerOutput,
         FinalBudgetOutput,
         FinalSynthesisOutput,
+        Finding,
+        Paragraph,
         SearchStep,
         SynthesisInput,
     )
@@ -148,6 +150,33 @@ class UsageTally:
         return sum(known) if known else None
 
 
+def partial_answer(
+    established: list[tuple[Finding, list[Paragraph]]], missing: str
+) -> AnswerResult:
+    """A cited answer from the hops a run established, when it could not answer
+    the whole question.
+
+    established lists each finding with the paragraphs it cites, in the order the
+    run found them; the last one is the furthest hop. missing says why the whole
+    question went unanswered. Graders judge it like any other answer.
+    """
+    last_finding, _ = established[-1]
+    chain = "; ".join(
+        f"{finding.question} → {finding.answer}" for finding, _ in established
+    )
+    citations = {
+        paragraph.paragraph_ref: paragraph
+        for _, paragraphs in established
+        for paragraph in paragraphs
+    }
+    return AnswerResult(
+        last_finding.answer,
+        f"Partial answer. Established: {chain}. Not answered: {missing}",
+        list(citations.values()),
+        partial=True,
+    )
+
+
 async def finish(
     answer: AnswerResult,
     budget_report: BudgetReport | None,
@@ -161,12 +190,15 @@ async def finish(
         evidences[0].corpus_version if evidences else "",
     )
     if budget_report is not None and budget_report.stop_reason:
-        answer.short_answer = ""
-        answer.citations = []
-        answer.abstained = True
-        answer.explanation = (
-            "Budget enforcement stopped the run: " + budget_report.stop_reason
-        )
+        stopped = "Budget enforcement stopped the run: " + budget_report.stop_reason
+        if answer.partial:
+            # Built from hops paid for before the stop, so it keeps its answer.
+            answer.explanation = f"{answer.explanation} {stopped}"
+        else:
+            answer.short_answer = ""
+            answer.citations = []
+            answer.abstained = True
+            answer.explanation = stopped
     answer.budget = budget_report
     try:
         await workflow.execute_activity(
@@ -233,6 +265,7 @@ class StepActivities:
             explanation=answer.explanation,
             citations=answer.citations,
             abstained=answer.abstained,
+            partial=answer.partial,
             synthesis=FinalSynthesisOutput(
                 provider=answer.provider,
                 model=answer.model,

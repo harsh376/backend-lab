@@ -45,6 +45,10 @@ class BudgetReport:
         return sum(entry.committed_usd for entry in self.entries)
 
     @property
+    def remaining_usd(self) -> float:
+        return self.limit_usd - self.committed_usd
+
+    @property
     def overrun_usd(self) -> float:
         return max(0.0, self.committed_usd - self.limit_usd)
 

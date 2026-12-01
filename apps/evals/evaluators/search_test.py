@@ -72,3 +72,15 @@ def test_summary_counts_outcomes_and_averages_search():
     assert summary["search"]["search_recall@10"] == 0.75
     assert summary["search"]["search_recall@10_count"] == 2
     assert summary["search"]["searches"] == 2
+
+
+def test_summary_counts_partial_answers_within_right_and_wrong():
+    def run(correct, partial):
+        return {
+            "output": {"status": "COMPLETED", "result": {"partial": partial}},
+            "evaluators": {"answer_correctness": {"correctness": correct}},
+        }
+
+    summary = summarize_answers([run(1, True), run(0, True), run(1, False)])
+    assert (summary["right"], summary["wrong"]) == (2, 1)
+    assert (summary["partial"], summary["partial_right"]) == (2, 1)

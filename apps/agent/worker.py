@@ -4,13 +4,20 @@ from elasticsearch import AsyncElasticsearch
 from temporalio.client import Client
 from temporalio.worker import Worker
 
-from apps.agent.runtimes import OracleWorkflow, PipelineWorkflow, PlanExecuteWorkflow
+from apps.agent.runtimes import (
+    AgentLoopWorkflow,
+    OracleWorkflow,
+    PipelineWorkflow,
+    PlanExecuteWorkflow,
+)
+from apps.agent.runtimes.agent_loop_runtime import AgentLoopActivities
 from apps.agent.runtimes.oracle_runtime import OracleActivities
 from apps.agent.runtimes.plan_execute_runtime import PlanExecuteActivities
 from apps.agent.runtimes.steps import StepActivities
 from backend.config import Settings
 from backend.observability.tracing import client as telemetry_client
 from backend.observability.tracing import observation
+from backend.services.agent_loop.agent_loop import AgentLoopService
 from backend.services.answer_synthesis.answer_synthesis import (
     create_synthesis_service,
 )
@@ -33,10 +40,18 @@ async def main() -> None:
         plan_execute = PlanExecuteActivities(
             PlanningService(settings, observation_factory=observation)
         )
+        agent_loop = AgentLoopActivities(
+            AgentLoopService(settings, observation_factory=observation)
+        )
         worker = Worker(
             client,
             task_queue=TASK_QUEUE,
-            workflows=[PipelineWorkflow, OracleWorkflow, PlanExecuteWorkflow],
+            workflows=[
+                PipelineWorkflow,
+                OracleWorkflow,
+                PlanExecuteWorkflow,
+                AgentLoopWorkflow,
+            ],
             activities=[
                 steps.aretrieve,
                 steps.aquote_synthesis,
@@ -45,6 +60,11 @@ async def main() -> None:
                 oracle.aretrieve_gold,
                 plan_execute.aquote_plan,
                 plan_execute.aplan,
+                agent_loop.aquote_turn,
+                agent_loop.aquote_worst_answer,
+                agent_loop.acheck_context,
+                agent_loop.aturn,
+                agent_loop.afuse,
             ],
             # Activities are coroutines on the event loop, so bound them here
             # rather than by a thread pool size.

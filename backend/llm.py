@@ -101,7 +101,10 @@ class LiteLLMStructuredModel:
         # UTF-8 bytes plus schema and framing allowance deliberately overestimate
         # input tokens. This is a pricing estimate, not a provider billing cap.
         payload = json.dumps(messages) + json.dumps(response_schema.model_json_schema())
-        input_tokens = len(payload.encode("utf-8")) + 1024
+        return self.quote_input_tokens(len(payload.encode("utf-8")) + 1024)
+
+    def quote_input_tokens(self, input_tokens: int) -> Reservation:
+        """Price input_tokens of prompt plus a full max_tokens response."""
         try:
             costs = litellm.cost_per_token(
                 model=self.model,
