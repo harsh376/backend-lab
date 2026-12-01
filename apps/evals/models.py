@@ -59,6 +59,8 @@ class LocalDataset(StrEnum):
     MUSIQUE_V1 = "musique-v1"
     # Prompt tuning only; never reported as results.
     MUSIQUE_V1_TRAIN = "musique-v1-train"
+    # 60 dev cases disjoint from musique-v1, kept unseen for final results.
+    MUSIQUE_V1_HELDOUT = "musique-v1-heldout"
 
 
 class VerificationTag(StrEnum):

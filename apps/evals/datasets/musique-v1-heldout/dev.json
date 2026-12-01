@@ -1,0 +1,4410 @@
+[
+  {
+    "case_id": "musique-dev-2hop__199513_801817",
+    "group_id": "question-1dff9516be1ee4e0",
+    "question": "What is the birthplace of the person after whom São José dos Campos was named?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__199513_801817",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Nazareth",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 199513,
+            "question": "São José dos Campos >> named after",
+            "answer": "Joseph",
+            "paragraph_support_idx": 2
+          },
+          {
+            "id": 801817,
+            "question": "#1 >> place of birth",
+            "answer": "Nazareth",
+            "paragraph_support_idx": 17
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Nazareth"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-2fe736e0130084ff",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "São José dos Campos",
+          "text_sha256": "9332b0b09d79264d8b11d709f54ea2f759a399259d57b0ec68df83708280f2f1"
+        },
+        {
+          "wikipedia_id": "msq-c644f90f3e279b15",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Sisters of St Joseph of Nazareth",
+          "text_sha256": "00b09dec10308637e295ae4385cd64ac8a13d12fcaa6c4c318c4efc515598462"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__478978_124498",
+    "group_id": "question-69f220f4ded83e53",
+    "question": "Who is the father of the performer of Je dis aime?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__478978_124498",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Louis Chedid",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 478978,
+            "question": "Je dis aime >> performer",
+            "answer": "Matthieu Chedid",
+            "paragraph_support_idx": 16
+          },
+          {
+            "id": 124498,
+            "question": "The father of #1 is whom?",
+            "answer": "Louis Chedid",
+            "paragraph_support_idx": 2
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Louis Chedid"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-b22a7b02576298b9",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Je dis aime",
+          "text_sha256": "30d2b002a0a38efead7a2eb4f54aaed46c289f3d572ac25670436be7264b4fc8"
+        },
+        {
+          "wikipedia_id": "msq-28520f6e1fc8306c",
+          "start_paragraph_id": 1,
+          "end_paragraph_id": 1,
+          "title": "Matthieu Chedid",
+          "text_sha256": "894d303c37f3fa6f6313a5e80dbdae83a28bbc9d324c1e036777afad877fb447"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__582045_161450",
+    "group_id": "question-e5d3ae1344699bad",
+    "question": "Where is the province of Gonbad-e Qabus County located?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__582045_161450",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "in the north-east of the country south of the Caspian Sea",
+        "answer_aliases": [
+          "Caspian Sea"
+        ],
+        "question_decomposition": [
+          {
+            "id": 582045,
+            "question": "Gonbad-e Qabus County >> located in the administrative territorial entity",
+            "answer": "Golestan Province",
+            "paragraph_support_idx": 14
+          },
+          {
+            "id": 161450,
+            "question": "Where is #1 located?",
+            "answer": "in the north-east of the country south of the Caspian Sea",
+            "paragraph_support_idx": 3
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "in the north-east of the country south of the Caspian Sea",
+      "Caspian Sea"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-5a8e38f9cca77768",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Gonbad-e Kavus County",
+          "text_sha256": "99df7e69ae6dda77a278cd01108d8e96ab7eebd23d7fdc4922d1a8d375531b1e"
+        },
+        {
+          "wikipedia_id": "msq-a7038ec805e27950",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Golestan Province",
+          "text_sha256": "ebccd6b2cf588e2fccec7b4590fe46b0e9392448d0e8cd4352f31e7bb02a3a08"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__628752_538661",
+    "group_id": "question-86592769bc5e61c7",
+    "question": "Where are the headquarters for the publisher of In the Shadow of Greatness?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__628752_538661",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Annapolis",
+        "answer_aliases": [
+          "Annapolis, Maryland"
+        ],
+        "question_decomposition": [
+          {
+            "id": 628752,
+            "question": "In the Shadow of Greatness >> publisher",
+            "answer": "United States Naval Institute",
+            "paragraph_support_idx": 5
+          },
+          {
+            "id": 538661,
+            "question": "#1 >> headquarters location",
+            "answer": "Annapolis",
+            "paragraph_support_idx": 4
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Annapolis",
+      "Annapolis, Maryland"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-eb4f922293c5829f",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "In the Shadow of Greatness",
+          "text_sha256": "2fc7512984cfbcda3ffbfdc8730afd662208ae6b2fea8238005d1e993efdecae"
+        },
+        {
+          "wikipedia_id": "msq-2c18becd76a6e0d3",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "United States Naval Institute",
+          "text_sha256": "0b6ab78f5c4bb08faacde6db99579908bcfffd65868a991ed427a52f80df0720"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__505860_650613",
+    "group_id": "question-fda5ea0cb65cc41e",
+    "question": "Where was the author of Hannibal and Scipio educated at?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__505860_650613",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Exeter College",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 505860,
+            "question": "Hannibal and Scipio >> author",
+            "answer": "Thomas Nabbes",
+            "paragraph_support_idx": 12
+          },
+          {
+            "id": 650613,
+            "question": "#1 >> educated at",
+            "answer": "Exeter College",
+            "paragraph_support_idx": 9
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Exeter College"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-9d797602bfbba78e",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Hannibal and Scipio",
+          "text_sha256": "18ea4b49f2761d3cca4d36b2abdadc123592ad70f0026c17e88c54dc498703df"
+        },
+        {
+          "wikipedia_id": "msq-d0a72ec0a44b283d",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Thomas Nabbes",
+          "text_sha256": "5442a3f4e594a10c886762365a58bf97d3d9f47312651dd54d0315898f9be6b7"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__37765_85990",
+    "group_id": "question-2ae676f5ae594477",
+    "question": "Who were the leaders of the opposition of the political group that has a large number of Protestants?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__37765_85990",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 37765,
+            "question": "What political group has a disproportionately large number of Protestants?",
+            "answer": "Republican Party",
+            "paragraph_support_idx": 3
+          },
+          {
+            "id": 85990,
+            "question": "who were the leaders of the opposition #1",
+            "answer": "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers",
+            "paragraph_support_idx": 12
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "anti-slavery activists, modernizers, ex Whigs and ex Free Soilers"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-db5927db79790c27",
+          "start_paragraph_id": 43,
+          "end_paragraph_id": 43,
+          "title": "Protestantism",
+          "text_sha256": "662a800299eb0467a64380ff05df2c1a44c954f9f7a0f527ccad623a02313543"
+        },
+        {
+          "wikipedia_id": "msq-740009f254396542",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Republican Party (United States)",
+          "text_sha256": "f94f2e171467c2aeda0b911e1a49809973464f6e874e5d1ae7eaae05f3d0828f"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__41158_22946",
+    "group_id": "question-72df1d85c7875abd",
+    "question": "Who said one of the greatest thinkers was the person who proposed explanations for the origins of earthquakes and the formation of mountains?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__41158_22946",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "George Sarton",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 41158,
+            "question": "This person proposed explanations for the origins of earthquakes and the formation of mountains, what was his name?",
+            "answer": "Ibn Sina",
+            "paragraph_support_idx": 13
+          },
+          {
+            "id": 22946,
+            "question": "Who said that #1 was one of the greatest thinkers?",
+            "answer": "George Sarton",
+            "paragraph_support_idx": 19
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "George Sarton"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-54cda0543a402949",
+          "start_paragraph_id": 3,
+          "end_paragraph_id": 3,
+          "title": "Geology",
+          "text_sha256": "67afc3f9c17106ee04d8b927f7d7b05326e595ba6c0a85561c5a168c58bf0616"
+        },
+        {
+          "wikipedia_id": "msq-eaa6ba2a43b911cf",
+          "start_paragraph_id": 11,
+          "end_paragraph_id": 11,
+          "title": "Avicenna",
+          "text_sha256": "176f465fb0848651c5bedcc76af4f2a8b9c63a5bc056b05026663ef979d30760"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__398344_54166",
+    "group_id": "question-5a3fd1f340d38ec8",
+    "question": "Who many players can play in the game based on the show that Steven the Sword Fighter is part of?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__398344_54166",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "seven",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 398344,
+            "question": "Steven the Sword Fighter >> part of the series",
+            "answer": "Steven Universe",
+            "paragraph_support_idx": 7
+          },
+          {
+            "id": 54166,
+            "question": "#1 save the light how many players",
+            "answer": "seven",
+            "paragraph_support_idx": 4
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "seven"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-9884957c9befe920",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Steven the Sword Fighter",
+          "text_sha256": "739e92a28ac80c3d8de707c479bc779c7a6f31e64236486c57e9979a86262385"
+        },
+        {
+          "wikipedia_id": "msq-860a51e18bcd9873",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Steven Universe: Save the Light",
+          "text_sha256": "59f3f3216fb5caaeca12eba22398593dbf89e65d98b7ba67c1180cc5a4774411"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__391258_161450",
+    "group_id": "question-9f9c52ed28798887",
+    "question": "Where is the province that contains Maraveh Tappeh County located?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__391258_161450",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "in the north-east of the country south of the Caspian Sea",
+        "answer_aliases": [
+          "Caspian Sea"
+        ],
+        "question_decomposition": [
+          {
+            "id": 391258,
+            "question": "Maraveh Tappeh County >> located in the administrative territorial entity",
+            "answer": "Golestan Province",
+            "paragraph_support_idx": 5
+          },
+          {
+            "id": 161450,
+            "question": "Where is #1 located?",
+            "answer": "in the north-east of the country south of the Caspian Sea",
+            "paragraph_support_idx": 10
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "in the north-east of the country south of the Caspian Sea",
+      "Caspian Sea"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-a839aca3bc734cc9",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Maraveh Tappeh County",
+          "text_sha256": "7d8aa3051281d46a158898dc8246cb3b8b3b285f160352f7e771744bb742bc21"
+        },
+        {
+          "wikipedia_id": "msq-a7038ec805e27950",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Golestan Province",
+          "text_sha256": "ebccd6b2cf588e2fccec7b4590fe46b0e9392448d0e8cd4352f31e7bb02a3a08"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__123509_5385",
+    "group_id": "question-07e884270fbb92fe",
+    "question": "How many people work in the university that is related with Mark F. Green?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__123509_5385",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "11,900",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 123509,
+            "question": "Which college or university is related with Mark F. Green?",
+            "answer": "University of Oklahoma",
+            "paragraph_support_idx": 6
+          },
+          {
+            "id": 5385,
+            "question": "How many people work in #1 ?",
+            "answer": "11,900",
+            "paragraph_support_idx": 7
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "11,900"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-2a510f7f3aba6f75",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Mark F. Green",
+          "text_sha256": "9b70b3b3c92f24dd3cdd0ad78168177b7d7827e45a7101f2c33ad8c64965b283"
+        },
+        {
+          "wikipedia_id": "msq-0ecdc131d8749eb3",
+          "start_paragraph_id": 31,
+          "end_paragraph_id": 31,
+          "title": "Oklahoma City",
+          "text_sha256": "8d67b93b8795331e5b82b95066bc1f8f96e6eb7302b5dec44f666015eebd609a"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__511296_577502",
+    "group_id": "question-e3058ff4ee0b34a5",
+    "question": "Who married the actor from Terminator?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__511296_577502",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Maria Shriver",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 511296,
+            "question": "Terminator >> performer",
+            "answer": "Arnold Schwarzenegger",
+            "paragraph_support_idx": 2
+          },
+          {
+            "id": 577502,
+            "question": "#1 >> spouse",
+            "answer": "Maria Shriver",
+            "paragraph_support_idx": 19
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Maria Shriver"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-165f5bafd02488a4",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Terminator (character)",
+          "text_sha256": "181430a4a5d668334ba0e508298713886907647ebc99c2485c1b602b4193d992"
+        },
+        {
+          "wikipedia_id": "msq-de3bd3d3e63d7f4d",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Chrétien DuBois",
+          "text_sha256": "e9878cd7091b1de97e38fc0f86c6241fabd441687e8436e574e38e9bff426cd3"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__609313_20273",
+    "group_id": "question-22669177b69c0351",
+    "question": "What year did the author of History of the Reformation in Scotland die?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__609313_20273",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "1572",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 609313,
+            "question": "History of the Reformation in Scotland >> author",
+            "answer": "John Knox",
+            "paragraph_support_idx": 2
+          },
+          {
+            "id": 20273,
+            "question": "What year did #1 past away?",
+            "answer": "1572",
+            "paragraph_support_idx": 14
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "1572"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-4c7affa7ca9adcd7",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "The History of the Reformation in Scotland",
+          "text_sha256": "dac3b1ff22f80ec95a3a6e711a23e8fdb056b33a32729ceed1b85901b249c817"
+        },
+        {
+          "wikipedia_id": "msq-93d1b626c2ae49b2",
+          "start_paragraph_id": 14,
+          "end_paragraph_id": 14,
+          "title": "Presbyterianism",
+          "text_sha256": "34146a7e6f73022a96ea170798cc23b5d68eb921d047de150ea324b1928d6b61"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__506099_20057",
+    "group_id": "question-8930e537c87e6eb3",
+    "question": "Who founded the organisation that owns Defective by Design?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__506099_20057",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Richard Stallman",
+        "answer_aliases": [
+          "rms"
+        ],
+        "question_decomposition": [
+          {
+            "id": 506099,
+            "question": "Defective by Design >> owned by",
+            "answer": "Free Software Foundation",
+            "paragraph_support_idx": 11
+          },
+          {
+            "id": 20057,
+            "question": "Who founded #1 ?",
+            "answer": "Richard Stallman",
+            "paragraph_support_idx": 8
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Richard Stallman",
+      "rms"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-58ab774d4461d746",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Defective by Design",
+          "text_sha256": "889f6505994c4c210debed683edf179a6b4aa7664ff2314218c48c31fca70094"
+        },
+        {
+          "wikipedia_id": "msq-eaf8981d9906f28c",
+          "start_paragraph_id": 11,
+          "end_paragraph_id": 11,
+          "title": "Intellectual property",
+          "text_sha256": "dcafa6da574ee00f034823c75d2c52b2cdae0bd07a088d7be9e26ce77914c375"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__373544_66723",
+    "group_id": "question-c4ebb3aa41190d76",
+    "question": "Who was the first black student admitted to where Robert Khayat was educated?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__373544_66723",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "James Howard Meredith",
+        "answer_aliases": [
+          "James Meredith"
+        ],
+        "question_decomposition": [
+          {
+            "id": 373544,
+            "question": "Robert Khayat >> educated at",
+            "answer": "University of Mississippi",
+            "paragraph_support_idx": 18
+          },
+          {
+            "id": 66723,
+            "question": "who was the first black student admitted to #1",
+            "answer": "James Howard Meredith",
+            "paragraph_support_idx": 16
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "James Howard Meredith",
+      "James Meredith"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-78c6a356d901a71d",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Robert Khayat",
+          "text_sha256": "fa7a42b9152df1732952d15afd8f0feee07b4f2cf5bc8c40a6783257ac82da22"
+        },
+        {
+          "wikipedia_id": "msq-21205e4589276cd2",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "James Meredith",
+          "text_sha256": "3873a823782987d70b09047a5efae13859673f06298b9175398254fd647c01c1"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__822965_165304",
+    "group_id": "question-dd58ec81e433bfd8",
+    "question": "Who is the child of the actor who is a cast member of Love in Pawn?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__822965_165304",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Kim Braden",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 822965,
+            "question": "Love in Pawn >> cast member",
+            "answer": "Bernard Braden",
+            "paragraph_support_idx": 5
+          },
+          {
+            "id": 165304,
+            "question": "#1 >> child",
+            "answer": "Kim Braden",
+            "paragraph_support_idx": 12
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Kim Braden"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-a1dff9c232c2c100",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Love in Pawn",
+          "text_sha256": "6a070f2a47236b4e26ec61aca53f3b5163c45f9955a32b30c9af585a66db3370"
+        },
+        {
+          "wikipedia_id": "msq-2b34be99ba278db1",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "B-And-B",
+          "text_sha256": "a17104dd37abd57be989f7bda441b1a2de1368bfb182965f123ff43f96f59400"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__273020_57594",
+    "group_id": "question-9a990be022d41735",
+    "question": "What gun was used by Pollack's director in Westworld?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__273020_57594",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "LeMat revolver",
+        "answer_aliases": [
+          "LeMat Revolver"
+        ],
+        "question_decomposition": [
+          {
+            "id": 273020,
+            "question": "Pollock >> producer",
+            "answer": "Ed Harris",
+            "paragraph_support_idx": 4
+          },
+          {
+            "id": 57594,
+            "question": "what gun does #1 used in westworld",
+            "answer": "LeMat revolver",
+            "paragraph_support_idx": 18
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "LeMat revolver",
+      "LeMat Revolver"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-ab436e05524bda87",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Pollock (film)",
+          "text_sha256": "c5c956a2bf34012d7dfd12f85e4cdb40f4ce376c457a011a6729f9ec74f4b177"
+        },
+        {
+          "wikipedia_id": "msq-3798e49f15529b0b",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "LeMat Revolver",
+          "text_sha256": "7cf986d0a4c38f247c53c9728bf69e084d2b4bbd6957f1cf7b7e8e48ae86f44b"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__175175_347233",
+    "group_id": "question-ea73f89acbdca04b",
+    "question": "In which county did Snappy Tomato Pizza form?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__175175_347233",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Kenton County",
+        "answer_aliases": [
+          "Kenton County, Kentucky"
+        ],
+        "question_decomposition": [
+          {
+            "id": 175175,
+            "question": "Snappy Tomato Pizza >> location of formation",
+            "answer": "Fort Mitchell",
+            "paragraph_support_idx": 8
+          },
+          {
+            "id": 347233,
+            "question": "#1 >> located in the administrative territorial entity",
+            "answer": "Kenton County",
+            "paragraph_support_idx": 4
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Kenton County",
+      "Kenton County, Kentucky"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-1a8b0c00fe4d8535",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Snappy Tomato Pizza",
+          "text_sha256": "1887bc04e35c08597f66c0a13e560a932888393aade8b32876b467220d57e8f2"
+        },
+        {
+          "wikipedia_id": "msq-0dda5de7df8e8349",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Fort Mitchell, Kentucky",
+          "text_sha256": "864125e1b361e034a13fd9e9d4f76bffcf558c58e6f0caa0aab2762ecd4b556e"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__95970_456836",
+    "group_id": "question-e5ef71ce2e521a94",
+    "question": "Where was the person who acted in the film Sous les pieds des femmes born?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__95970_456836",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "La Goulette",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 95970,
+            "question": "Who has acted in the film Sous les pieds des femmes?",
+            "answer": "Claudia Cardinale",
+            "paragraph_support_idx": 7
+          },
+          {
+            "id": 456836,
+            "question": "#1 >> place of birth",
+            "answer": "La Goulette",
+            "paragraph_support_idx": 3
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "La Goulette"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-32dd34fe6bc3562c",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Sous les pieds des femmes",
+          "text_sha256": "65bb08d067d7634cb8514037797f391cebd81fbab964b29908526a309da33864"
+        },
+        {
+          "wikipedia_id": "msq-540c10427cb09f36",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "A Summer in La Goulette",
+          "text_sha256": "1204bf75a668488cc30af7eaaf70209c6b3a1266d79aceeadc822d0f79af85e0"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__555792_30351",
+    "group_id": "question-3859c63054ee20fb",
+    "question": "Who did Hayek work for upon being hired by the author of Omnipotent Government?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__555792_30351",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "the Austrian government",
+        "answer_aliases": [
+          "Austria",
+          "AT",
+          "at",
+          "AUT"
+        ],
+        "question_decomposition": [
+          {
+            "id": 555792,
+            "question": "Omnipotent Government >> author",
+            "answer": "Ludwig von Mises",
+            "paragraph_support_idx": 14
+          },
+          {
+            "id": 30351,
+            "question": "For whom did Hayek work upon being hired by #1 ?",
+            "answer": "the Austrian government",
+            "paragraph_support_idx": 17
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "the Austrian government",
+      "Austria",
+      "AT",
+      "at",
+      "AUT"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-ed7ef54ae2b789f4",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Omnipotent Government",
+          "text_sha256": "2667e65e11383a8052512bcdbe770b66b0efea84a04136a22213811eb286a529"
+        },
+        {
+          "wikipedia_id": "msq-add4c4097a33d770",
+          "start_paragraph_id": 24,
+          "end_paragraph_id": 24,
+          "title": "Friedrich Hayek",
+          "text_sha256": "4cb76b56ccc564e897cb88dd7acb449bf496bb80d3a081f01f8a33eef4c14448"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-2hop__91626_96912",
+    "group_id": "question-4c90673f049aa95e",
+    "question": "Who gives out the prize named after the author of The Wealth of Nations?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "2hop__91626_96912",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "University of Cambridge",
+        "answer_aliases": [
+          "Cambridge"
+        ],
+        "question_decomposition": [
+          {
+            "id": 91626,
+            "question": "who is the author of the wealth of nations",
+            "answer": "Adam Smith",
+            "paragraph_support_idx": 13
+          },
+          {
+            "id": 96912,
+            "question": "Who gives out the #1 Prize award?",
+            "answer": "University of Cambridge",
+            "paragraph_support_idx": 7
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "University of Cambridge",
+      "Cambridge"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-d3865385dea30195",
+          "start_paragraph_id": 1,
+          "end_paragraph_id": 1,
+          "title": "The Wealth of Nations",
+          "text_sha256": "5a3a4d68643ce0d858ea33098bccbf3baef2a45ef5e55684c3d47f42b4ca9d6a"
+        },
+        {
+          "wikipedia_id": "msq-25d3c77fc7fe24c3",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Adam Smith Prize",
+          "text_sha256": "078f719a97155b9327cb93421418f5c2c59daf1645de3321506549b8af2f7aaa"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "2-hop",
+      "musique-2hop",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop1__305282_282081_73772",
+    "group_id": "question-aa1baf3717d82795",
+    "question": "When was the start of the battle of the birthplace of the performer of III?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop1__305282_282081_73772",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "December 14, 1814",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 305282,
+            "question": "III >> performer",
+            "answer": "Stanton Moore",
+            "paragraph_support_idx": 2
+          },
+          {
+            "id": 282081,
+            "question": "#1 >> place of birth",
+            "answer": "New Orleans",
+            "paragraph_support_idx": 9
+          },
+          {
+            "id": 73772,
+            "question": "when did the battle of #2 start",
+            "answer": "December 14, 1814",
+            "paragraph_support_idx": 19
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "December 14, 1814"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-98792d97a726ef5e",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "III (Stanton Moore album)",
+          "text_sha256": "3b5279a3dd4360a4d59f2c3e209946ba13dd3852715afa40ecd5034998b56739"
+        },
+        {
+          "wikipedia_id": "msq-98fcaa441f0430e0",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Flyin' the Koop",
+          "text_sha256": "c21bdc0342fdc08c035a2f670c95f1421c42d9584d04edfc9b032ebb1d871697"
+        },
+        {
+          "wikipedia_id": "msq-9838aa7efacbdc84",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Battle of New Orleans",
+          "text_sha256": "3b38b8c0e9b5027c35aecf2ea3cdbd0b786f7d035ea1c15c20310f2490b7c67b"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop1__136083_87694_124169",
+    "group_id": "question-16a514d54af75d80",
+    "question": "What was the last year of the Governor post for the city which contains the basilica which is named after the saint who also has the Schleswig Cathedral dedicated to him?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop1__136083_87694_124169",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "1952",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 136083,
+            "question": "What is Schleswig Cathedral named after?",
+            "answer": "Peter",
+            "paragraph_support_idx": 3
+          },
+          {
+            "id": 87694,
+            "question": "st. #1 ’s basilica the head of the catholic religion is located in",
+            "answer": "Vatican City",
+            "paragraph_support_idx": 11
+          },
+          {
+            "id": 124169,
+            "question": "On what date did Governor of #2 end?",
+            "answer": "1952",
+            "paragraph_support_idx": 17
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "1952"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-2610c93c37203f5b",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Schleswig Cathedral",
+          "text_sha256": "0a1ce43cf338e701715d4fc0f3fbeaa7beb5217819d6e3d4e48ac1c03eb229bd"
+        },
+        {
+          "wikipedia_id": "msq-6e2c525cc1b8bf77",
+          "start_paragraph_id": 1,
+          "end_paragraph_id": 1,
+          "title": "St. Peter's Basilica",
+          "text_sha256": "0ca28e9aa2cb371a8f148b3631ea9c64990cc068267a95883edb0194d5114907"
+        },
+        {
+          "wikipedia_id": "msq-88594005fa0ad208",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Governor of Vatican City",
+          "text_sha256": "c755cc042a10613cd5e4bd2ef6fd1223d65bfb629a5f9d8602f174bd61d881da"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop1__140994_2053_5289",
+    "group_id": "question-d5078af621f4cc07",
+    "question": "What UK label was bought by the company which, along with ABC and the network which broadcasted Hello, Larry, is the other major broadcaster based in NY?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop1__140994_2053_5289",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Oriole Records.",
+        "answer_aliases": [
+          "Oriole Records"
+        ],
+        "question_decomposition": [
+          {
+            "id": 140994,
+            "question": "Which channel broadcast Hello, Larry?",
+            "answer": "NBC",
+            "paragraph_support_idx": 18
+          },
+          {
+            "id": 2053,
+            "question": "Along with ABC and #1 , what other major broadcaster is based in New York?",
+            "answer": "CBS",
+            "paragraph_support_idx": 12
+          },
+          {
+            "id": 5289,
+            "question": "What lable was bought by #2 in the UK?",
+            "answer": "Oriole Records.",
+            "paragraph_support_idx": 5
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Oriole Records.",
+      "Oriole Records"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-66b942671b1e2b10",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Hello, Larry",
+          "text_sha256": "9a93b542591db497e8d66b80c677d7aaf67fb5be02e185f3f150a936494fcef1"
+        },
+        {
+          "wikipedia_id": "msq-5a59ef2e40c5f89a",
+          "start_paragraph_id": 116,
+          "end_paragraph_id": 116,
+          "title": "New York City",
+          "text_sha256": "736f96345aefca2c91991bf8a33b201a91c76a490339c4a3eb83e3ae1e7fa1b9"
+        },
+        {
+          "wikipedia_id": "msq-7092e1193e6b814f",
+          "start_paragraph_id": 7,
+          "end_paragraph_id": 7,
+          "title": "Sony Music",
+          "text_sha256": "04a5e665e01db2c93631430c14537f93c13493c620ba38378f0004d3abfb7160"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop1__73796_87694_124169",
+    "group_id": "question-a6098dea1c78c9d9",
+    "question": "When did the Governorship end of the city that contains the basilica named after the saint who was the apostle that was crucified upside down?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop1__73796_87694_124169",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "1952",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 73796,
+            "question": "who was the apostle that was crucified upside down",
+            "answer": "Peter",
+            "paragraph_support_idx": 15
+          },
+          {
+            "id": 87694,
+            "question": "st. #1 ’s basilica the head of the catholic religion is located in",
+            "answer": "Vatican City",
+            "paragraph_support_idx": 9
+          },
+          {
+            "id": 124169,
+            "question": "On what date did Governor of #2 end?",
+            "answer": "1952",
+            "paragraph_support_idx": 1
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "1952"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-235eea79c2febcd6",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Saint Peter",
+          "text_sha256": "c7a59f3ad499f514c891f1d1be5f3b18a3fd7168ff0a50e24292cad5d3a4619b"
+        },
+        {
+          "wikipedia_id": "msq-6e2c525cc1b8bf77",
+          "start_paragraph_id": 1,
+          "end_paragraph_id": 1,
+          "title": "St. Peter's Basilica",
+          "text_sha256": "0ca28e9aa2cb371a8f148b3631ea9c64990cc068267a95883edb0194d5114907"
+        },
+        {
+          "wikipedia_id": "msq-88594005fa0ad208",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Governor of Vatican City",
+          "text_sha256": "c755cc042a10613cd5e4bd2ef6fd1223d65bfb629a5f9d8602f174bd61d881da"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop1__222497_309482_41132",
+    "group_id": "question-dca18cdf5d0c151b",
+    "question": "How many times did plague occur in Al gran sole carico d'amore's composer's work location?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop1__222497_309482_41132",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "22",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 222497,
+            "question": "Al gran sole carico d'amore >> composer",
+            "answer": "Luigi Nono",
+            "paragraph_support_idx": 13
+          },
+          {
+            "id": 309482,
+            "question": "#1 >> work location",
+            "answer": "Venice",
+            "paragraph_support_idx": 16
+          },
+          {
+            "id": 41132,
+            "question": "How many times did plague occur in #2 ?",
+            "answer": "22",
+            "paragraph_support_idx": 12
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "22"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-44c235eab19c3fef",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Al gran sole carico d'amore",
+          "text_sha256": "ab530d606df282cc7dda7fb61f698b279e166c4074705673f46a81ec2d2f8f4e"
+        },
+        {
+          "wikipedia_id": "msq-68c075ac809123e8",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Alessandro Zezzos",
+          "text_sha256": "a4b090139acfaa59d9a0e21898629f7339c35b55d4337705394b0319fd00d4c2"
+        },
+        {
+          "wikipedia_id": "msq-e2e78d6ae5f94a98",
+          "start_paragraph_id": 8,
+          "end_paragraph_id": 8,
+          "title": "Black Death",
+          "text_sha256": "8b14af3080fc770b0bf19c5b30cb00acc2ede39893860404f2c8434840a522be"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop1__389069_132457_51423",
+    "group_id": "question-05a1bad089eeb1d9",
+    "question": "What is the name of the castle in the city where the performer of Sleep is the Enemy was formed?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop1__389069_132457_51423",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Casa Loma",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 389069,
+            "question": "Sleep Is the Enemy >> performer",
+            "answer": "Danko Jones",
+            "paragraph_support_idx": 17
+          },
+          {
+            "id": 132457,
+            "question": "What city was #1 formed in?",
+            "answer": "Toronto",
+            "paragraph_support_idx": 19
+          },
+          {
+            "id": 51423,
+            "question": "what is the name of the castle in #2",
+            "answer": "Casa Loma",
+            "paragraph_support_idx": 13
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Casa Loma"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-c9a152ffd881eb4a",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Sleep Is the Enemy",
+          "text_sha256": "30415fcb6a8af261115484ee3d8634a704f93752face3335b50084b603fb146e"
+        },
+        {
+          "wikipedia_id": "msq-8a3ad4cc911bd9a0",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Danko Jones",
+          "text_sha256": "1f159857a125b8b41bb9a77b6d573a38aeacc14234d98cabcfb1060a970e89ed"
+        },
+        {
+          "wikipedia_id": "msq-91c6f773ee4ed1d1",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Casa Loma",
+          "text_sha256": "a45cf6281effd04d96eb8f2cf27dfa681ecf7f68b000952fa8224664fd62d45d"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop2__57233_106716_56883",
+    "group_id": "question-3a342089591f0564",
+    "question": "When was conscription introduced in the country where Pepsi Live was hosted, during the war where The Things They Carried is set?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop2__57233_106716_56883",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "1964",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 57233,
+            "question": "when does the things they carried take place",
+            "answer": "the Vietnam War",
+            "paragraph_support_idx": 13
+          },
+          {
+            "id": 106716,
+            "question": "What country released Pepsi Live?",
+            "answer": "Australia",
+            "paragraph_support_idx": 12
+          },
+          {
+            "id": 56883,
+            "question": "when was conscription introduced in #2 during #1",
+            "answer": "1964",
+            "paragraph_support_idx": 2
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "1964"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-9467e4a69f1ce5a9",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "The Things They Carried",
+          "text_sha256": "06b9e7a0372595ba2afb02176d0095c1fce6e955d09875c4e683f5f183a9ddff"
+        },
+        {
+          "wikipedia_id": "msq-97c54a104b191ebd",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Pepsi Live",
+          "text_sha256": "1aca45a4a14fbd85a7943b58859e32f319e6435d58f7477b93e624790eada134"
+        },
+        {
+          "wikipedia_id": "msq-ad5f5d64c2190641",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Conscription in Australia",
+          "text_sha256": "c2b683e97391d8f0dd39bf95975543f4ed4e8047f27cf02c64d36ce24f3fbd8c"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop2",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop2__304722_796034_63959",
+    "group_id": "question-a7e928187e7b379c",
+    "question": "When was the last time the sports team employing Winston Foster beat the 1894-95 FA Cup winner?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop2__304722_796034_63959",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "1 December 2010",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 304722,
+            "question": "1894–95 FA Cup >> winner",
+            "answer": "Aston Villa",
+            "paragraph_support_idx": 18
+          },
+          {
+            "id": 796034,
+            "question": "Winston Foster >> member of sports team",
+            "answer": "Birmingham City",
+            "paragraph_support_idx": 3
+          },
+          {
+            "id": 63959,
+            "question": "when was the last time #2 beat #1",
+            "answer": "1 December 2010",
+            "paragraph_support_idx": 19
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "1 December 2010"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-4f29909f739c87e0",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "1894–95 FA Cup",
+          "text_sha256": "6285eacb22b78e84a24331f09dab64e565924a15290423f45e1343056a10188d"
+        },
+        {
+          "wikipedia_id": "msq-ea19eb9d4db29b42",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Winston Foster",
+          "text_sha256": "5ef8406ab6920129218f0cc8199acffee9bb292de5a500078b40e07afc1f4216"
+        },
+        {
+          "wikipedia_id": "msq-84e147439ea9380c",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Second City derby",
+          "text_sha256": "dd33c570b003f85c56a01eed3771c135c09bf6c0245521c8766f777ccaf6cdf5"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop2",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop1__6362_14336_21111",
+    "group_id": "question-bb510fef2827d2d0",
+    "question": "The population of the country that worked with the outfit behind Man in Space Soonest numbers how much?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop1__6362_14336_21111",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "6 million",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 6362,
+            "question": "Man in Space Soonest was a program by which organization?",
+            "answer": "US Air Force",
+            "paragraph_support_idx": 17
+          },
+          {
+            "id": 14336,
+            "question": "In agreement with NATO members, #1 and which country has created tactics for air defence suppression?",
+            "answer": "Israel",
+            "paragraph_support_idx": 9
+          },
+          {
+            "id": 21111,
+            "question": "What is the population of #2 ?",
+            "answer": "6 million",
+            "paragraph_support_idx": 7
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "6 million"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-ffe107c814f5b0bd",
+          "start_paragraph_id": 30,
+          "end_paragraph_id": 30,
+          "title": "Space Race",
+          "text_sha256": "dfa7f7481b35c7c122af6bd3f168e85d9235d2c4615174096518971d97ee6575"
+        },
+        {
+          "wikipedia_id": "msq-b22d6d8c57a41392",
+          "start_paragraph_id": 30,
+          "end_paragraph_id": 30,
+          "title": "Anti-aircraft warfare",
+          "text_sha256": "95e88d22738527fce1042c90ad3d7cbd8a98411dd9e3bea18b3b9dda485c0f28"
+        },
+        {
+          "wikipedia_id": "msq-83a6ebda1522d490",
+          "start_paragraph_id": 2,
+          "end_paragraph_id": 2,
+          "title": "Jews",
+          "text_sha256": "047f796f657ecb4bedea9f3fc668b0eaf6b8bce07ff40126aa2c7160caa11206"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop1__617062_127905_92225",
+    "group_id": "question-618e88a43dd8c6ca",
+    "question": "When is the opening day of the season of the league that Jim Wilson's team plays for?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop1__617062_127905_92225",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "March 29, 2018",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 617062,
+            "question": "Jim Wilson >> member of sports team",
+            "answer": "Indians",
+            "paragraph_support_idx": 17
+          },
+          {
+            "id": 127905,
+            "question": "What league was Cleveland #1 ?",
+            "answer": "Major League Baseball",
+            "paragraph_support_idx": 3
+          },
+          {
+            "id": 92225,
+            "question": "when is opening day of #2 season",
+            "answer": "March 29, 2018",
+            "paragraph_support_idx": 6
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "March 29, 2018"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-441add20a2437681",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Jim Wilson (first baseman)",
+          "text_sha256": "cef4324115d17a57a23884c043b7db72307a1df6630345a06260674a72fa9003"
+        },
+        {
+          "wikipedia_id": "msq-379f517f5275c18e",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Cleveland Indians",
+          "text_sha256": "d906ba47ae05722aac84b56d29b82943fd3e5f0c346673611923d5d996cc4bc3"
+        },
+        {
+          "wikipedia_id": "msq-6a8f709ea3280d2e",
+          "start_paragraph_id": 1,
+          "end_paragraph_id": 1,
+          "title": "2018 Major League Baseball season",
+          "text_sha256": "eef4c852ac9a6749f53a32567d01195b79412761eb14b9d1c0e5f71fb12e2e6a"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop1__654651_55349_651302",
+    "group_id": "question-1a22fca4f9094108",
+    "question": "What is the place of birth of who does the voice of stan on the series that Insecurity is part of?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop1__654651_55349_651302",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Denver",
+        "answer_aliases": [
+          "Denver, Colorado"
+        ],
+        "question_decomposition": [
+          {
+            "id": 654651,
+            "question": "Insecurity >> part of the series",
+            "answer": "South Park",
+            "paragraph_support_idx": 11
+          },
+          {
+            "id": 55349,
+            "question": "who does the voice of stan on #1",
+            "answer": "Trey Parker",
+            "paragraph_support_idx": 2
+          },
+          {
+            "id": 651302,
+            "question": "#2 >> place of birth",
+            "answer": "Denver",
+            "paragraph_support_idx": 1
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Denver",
+      "Denver, Colorado"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-8f1b8f0adefda2ee",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Insecurity (South Park)",
+          "text_sha256": "210774087fe56704d0a0622e7e93518939f446bd481ff264a4875a83218e19d8"
+        },
+        {
+          "wikipedia_id": "msq-cad930d76d4baaae",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "List of South Park cast members",
+          "text_sha256": "b70d833a1b2fdeda0d439cd4f60548b3fb3655e0be6420d03766773c10b39c61"
+        },
+        {
+          "wikipedia_id": "msq-f2ed9a85c63d8736",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Dian Bachar",
+          "text_sha256": "fed63923bfc0df44420dc76f018adef5279f3d493ba5196449b251144973ad99"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop1__106847_160713_77246",
+    "group_id": "question-aa27160f25a6ce1e",
+    "question": "What is the meaning in the arabic dictionary of the majority religion in the area of British India that become India when the country for A Music Fairy was created?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop1__106847_160713_77246",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "the country of India",
+        "answer_aliases": [
+          "IND",
+          "IN",
+          "India",
+          "in",
+          "Republic of India"
+        ],
+        "question_decomposition": [
+          {
+            "id": 106847,
+            "question": "Which was the country for A Music Fairy?",
+            "answer": "Pakistan",
+            "paragraph_support_idx": 12
+          },
+          {
+            "id": 160713,
+            "question": "What was the majority religion in the area of British India that become India when #1 was created?",
+            "answer": "Hindu",
+            "paragraph_support_idx": 7
+          },
+          {
+            "id": 77246,
+            "question": "what is the meaning of #2 in arabic dictionary",
+            "answer": "the country of India",
+            "paragraph_support_idx": 2
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "the country of India",
+      "IND",
+      "IN",
+      "India",
+      "in",
+      "Republic of India"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-7f9e91a4271b29d7",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "A Music Fairy",
+          "text_sha256": "8edf40f26c803d115069de22973ebc5fbb4087af49011800535e7200713a738e"
+        },
+        {
+          "wikipedia_id": "msq-43f7534045290b9c",
+          "start_paragraph_id": 2,
+          "end_paragraph_id": 2,
+          "title": "Partition of India",
+          "text_sha256": "355edbc72a50c1e9456932d7615fac02db3a06628e9f4bf32d8142abcc5bbef3"
+        },
+        {
+          "wikipedia_id": "msq-742a7f396a4fbf7a",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Hindus",
+          "text_sha256": "5fb27a1c39ebd4bddb009ff7bccf242683f6b9cc878796f893a720b2ed06130f"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop1__186307_503371_21711",
+    "group_id": "question-463d2093f9dac67e",
+    "question": "When was the Palau de la Generalitat constructed in the city where Martin from where Jaulin is located died?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop1__186307_503371_21711",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "built in the 15th century",
+        "answer_aliases": [
+          "15th century"
+        ],
+        "question_decomposition": [
+          {
+            "id": 186307,
+            "question": "Jaulín >> located in the administrative territorial entity",
+            "answer": "Aragon",
+            "paragraph_support_idx": 7
+          },
+          {
+            "id": 503371,
+            "question": "Martin of #1 >> place of death",
+            "answer": "Barcelona",
+            "paragraph_support_idx": 9
+          },
+          {
+            "id": 21711,
+            "question": "When was the Palau de la Generalitat in #2 constructed?",
+            "answer": "built in the 15th century",
+            "paragraph_support_idx": 0
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "built in the 15th century",
+      "15th century"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-da3c4f566828aef7",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Jaulín",
+          "text_sha256": "d2f5f5e6f636c42dcead39a4e15f89bd85a346e401f859bffe32166b7d2e10bf"
+        },
+        {
+          "wikipedia_id": "msq-2e1e1b62ba4da593",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Martin of Aragon",
+          "text_sha256": "22205d59181875f740d4d778a26c4d608ccd2b99e91c819f868c5b8d25fb9330"
+        },
+        {
+          "wikipedia_id": "msq-215be05d1f14282f",
+          "start_paragraph_id": 2,
+          "end_paragraph_id": 2,
+          "title": "Gothic architecture",
+          "text_sha256": "6edf4d4f8656f7aec5ba1e9864f539e5e166555ec8724f7d85db1ca575b7bcea"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop1__178435_547811_41132",
+    "group_id": "question-0f4bccc277e42c03",
+    "question": "How many times did plague occur in the birthplace of the composer of Gloria in D Major?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop1__178435_547811_41132",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "22",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 178435,
+            "question": "Gloria in D Major >> composer",
+            "answer": "Antonio Vivaldi",
+            "paragraph_support_idx": 11
+          },
+          {
+            "id": 547811,
+            "question": "#1 >> place of birth",
+            "answer": "Venice",
+            "paragraph_support_idx": 10
+          },
+          {
+            "id": 41132,
+            "question": "How many times did plague occur in #2 ?",
+            "answer": "22",
+            "paragraph_support_idx": 3
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "22"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-60a27c99127e9704",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Gloria (Vivaldi)",
+          "text_sha256": "37d5a4a0a616dd89437cb18ecef418358a22a4931af664d44e743fdb2d264ddd"
+        },
+        {
+          "wikipedia_id": "msq-f6854eb07ff54849",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Orlando furioso (Vivaldi, 1714)",
+          "text_sha256": "e8cb4e223daf58aff2d465b2fd798f3a1ceeec5307aadf43d897b2bea2bc141e"
+        },
+        {
+          "wikipedia_id": "msq-e2e78d6ae5f94a98",
+          "start_paragraph_id": 8,
+          "end_paragraph_id": 8,
+          "title": "Black Death",
+          "text_sha256": "8b14af3080fc770b0bf19c5b30cb00acc2ede39893860404f2c8434840a522be"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop1__564628_42197_18397",
+    "group_id": "question-069a811dc624c009",
+    "question": "Where did the person who argued that the country where Autograph formed had become an imperialist power declare he would intervene in the Korean conflict?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop1__564628_42197_18397",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "the Politburo",
+        "answer_aliases": [
+          "Politburo"
+        ],
+        "question_decomposition": [
+          {
+            "id": 564628,
+            "question": "Autograph >> country",
+            "answer": "USSR",
+            "paragraph_support_idx": 0
+          },
+          {
+            "id": 42197,
+            "question": "Who argued that the #1 had itself become an imperialist power?",
+            "answer": "Mao Zedong",
+            "paragraph_support_idx": 18
+          },
+          {
+            "id": 18397,
+            "question": "Where did #2 declare that he would intervene in the Korean conflict?",
+            "answer": "the Politburo",
+            "paragraph_support_idx": 14
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "the Politburo",
+      "Politburo"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-db9d31da66a4d0f9",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Autograph (Russian band)",
+          "text_sha256": "2156e447850726eb2b9537be5b8ad5c7f1345e02efa5f059fe655a118fe1107d"
+        },
+        {
+          "wikipedia_id": "msq-696e142c065cd759",
+          "start_paragraph_id": 13,
+          "end_paragraph_id": 13,
+          "title": "Imperialism",
+          "text_sha256": "b471e50d3722fdd0e8fac7b90182b37de8e917f2b6ef94945670aafaf625f2bc"
+        },
+        {
+          "wikipedia_id": "msq-7188a7d49f5dc979",
+          "start_paragraph_id": 47,
+          "end_paragraph_id": 47,
+          "title": "Korean War",
+          "text_sha256": "b219bb8c5592e6e3b5a23e03e6808475d9444d5d3f6023f2886677067d946900"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop1__604991_339990_15538",
+    "group_id": "question-6ea0bc4b5db05118",
+    "question": "When did the state that Frozen Run is located in reinstate the death penalty?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop1__604991_339990_15538",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "1984",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 604991,
+            "question": "Frozen Run >> located in the administrative territorial entity",
+            "answer": "Columbia County",
+            "paragraph_support_idx": 4
+          },
+          {
+            "id": 339990,
+            "question": "#1 >> located in the administrative territorial entity",
+            "answer": "Oregon",
+            "paragraph_support_idx": 2
+          },
+          {
+            "id": 15538,
+            "question": "When did #2 reinstate the death penalty?",
+            "answer": "1984",
+            "paragraph_support_idx": 13
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "1984"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-d68251389a8e83f2",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Frozen Run",
+          "text_sha256": "f95f11a74cf2b850faeff558bbf81e3f9866751944d3f8096e1720006d8a5fe0"
+        },
+        {
+          "wikipedia_id": "msq-b33e695274282c11",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Socialist Party of Oregon (Columbia County, Oregon)",
+          "text_sha256": "989253ce35373eccc294ee6ca953a7596667f7b5059721ffc19150cf093b0e0c"
+        },
+        {
+          "wikipedia_id": "msq-de4eb6326aa8871d",
+          "start_paragraph_id": 24,
+          "end_paragraph_id": 24,
+          "title": "Capital punishment in the United States",
+          "text_sha256": "2e8b91a13fb3253a79cea93b4b4664937b2ac8da2c243b2b548ad95b2363f5ba"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop1__68802_89752_75165",
+    "group_id": "question-a929d8b0c8d889e1",
+    "question": "How many people live in the largest state of the region where The Family Stone takes place?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop1__68802_89752_75165",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "1,335,907",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 68802,
+            "question": "where is the house from the family stone",
+            "answer": "New England",
+            "paragraph_support_idx": 3
+          },
+          {
+            "id": 89752,
+            "question": "what is the largest state in #1",
+            "answer": "Maine",
+            "paragraph_support_idx": 7
+          },
+          {
+            "id": 75165,
+            "question": "what is the population of the state of #2",
+            "answer": "1,335,907",
+            "paragraph_support_idx": 2
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "1,335,907"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-8bff6690e7c1445e",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "The Family Stone",
+          "text_sha256": "e24a5814a36a9dba6e3ddc314e7f919a339a14a0fbeb235f089727f2507370b5"
+        },
+        {
+          "wikipedia_id": "msq-71bf5c95906bfefd",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "New England",
+          "text_sha256": "b082dc33eb323d768beb67a78a173d21cec582d680583f9de5e3ad3bd3746b20"
+        },
+        {
+          "wikipedia_id": "msq-ae7defc5dc1aa6a6",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Maine",
+          "text_sha256": "d3f9fb79c374b043131b090281720612b8709ba30ab4d6f221ac9bff7eee98ae"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop2__69814_76873_64554",
+    "group_id": "question-6bb743739edb132f",
+    "question": "After the war that provides the setting for Memoirs of a Geisha, a conflict in which Germany was divided into two countries, developed between the U.S. and what nation?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop2__69814_76873_64554",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Union of Soviet Socialist Republics",
+        "answer_aliases": [
+          "The Soviets",
+          "Soviets",
+          "the Soviet Union",
+          "SU",
+          "the Union of Soviet Socialist Republics",
+          "Soviet Union"
+        ],
+        "question_decomposition": [
+          {
+            "id": 69814,
+            "question": "why was germany divided into two separate countries after wwii",
+            "answer": "The Cold War",
+            "paragraph_support_idx": 17
+          },
+          {
+            "id": 76873,
+            "question": "when does memoirs of a geisha take place",
+            "answer": "before and after World War II",
+            "paragraph_support_idx": 5
+          },
+          {
+            "id": 64554,
+            "question": "following #2 #1 developed between the u.s. and",
+            "answer": "Union of Soviet Socialist Republics",
+            "paragraph_support_idx": 7
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Union of Soviet Socialist Republics",
+      "The Soviets",
+      "Soviets",
+      "the Soviet Union",
+      "SU",
+      "the Union of Soviet Socialist Republics",
+      "Soviet Union"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-86883defdf7b7f18",
+          "start_paragraph_id": 1,
+          "end_paragraph_id": 1,
+          "title": "History of Germany (1945–1990)",
+          "text_sha256": "4f0471311c1d066d27682c4d0c896dc41e6f780b4ad18a2c6bb728740a3354f1"
+        },
+        {
+          "wikipedia_id": "msq-9f9d2874b51b7080",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Memoirs of a Geisha",
+          "text_sha256": "5bc77a4d995cba2efde50b7ead981fdf51357bb282dea5764ce344be897a5495"
+        },
+        {
+          "wikipedia_id": "msq-a354d1d63383362f",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Soviet Union–United States relations",
+          "text_sha256": "aded4273e6d05c4af9bccc001649ae3a9ddba88de6dba871f524b9651517817a"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop2",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop2__88342_93066_47738",
+    "group_id": "question-a2a5a2d2b82ba261",
+    "question": "When did the team that won the AL East in 2017 last play in the event after which the MLB MVP is awarded?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop2__88342_93066_47738",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "the 2009 season",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 88342,
+            "question": "when do they give out the mlb mvp award",
+            "answer": "after the World Series",
+            "paragraph_support_idx": 6
+          },
+          {
+            "id": 93066,
+            "question": "who won the american league east in 2017",
+            "answer": "The Yankees",
+            "paragraph_support_idx": 18
+          },
+          {
+            "id": 47738,
+            "question": "when did the #2 last play in #1",
+            "answer": "the 2009 season",
+            "paragraph_support_idx": 8
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "the 2009 season"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-516b876e2c128a55",
+          "start_paragraph_id": 2,
+          "end_paragraph_id": 2,
+          "title": "Major League Baseball Most Valuable Player Award",
+          "text_sha256": "9b7cfd88b49d692ff86894a6003360fb5d9be243ec68b5d157bc7bc9df7cd41e"
+        },
+        {
+          "wikipedia_id": "msq-bfda4395d0f55146",
+          "start_paragraph_id": 1,
+          "end_paragraph_id": 1,
+          "title": "2017 American League Championship Series",
+          "text_sha256": "62d264f55b08e337bbfda35af69865b9ccf673474c202172bc7e8762eacbe2d1"
+        },
+        {
+          "wikipedia_id": "msq-121ebaed4535b9a4",
+          "start_paragraph_id": 4,
+          "end_paragraph_id": 4,
+          "title": "New York Yankees",
+          "text_sha256": "5eafed9b7c61fb7580fc92437d36bbd7bedf38a87f96c36900c11f975e6993c5"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop2",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-3hop1__53690_161697_49779",
+    "group_id": "question-ffe995cd138d9f54",
+    "question": "Who was a host of Who Wants to be a Millionaire who shares the same nationality as the author of The Feminine Mystique?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "3hop1__53690_161697_49779",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Chris Harrison",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 53690,
+            "question": "who wrote the 1963 book the feminine mystique quizlet",
+            "answer": "Betty Friedan",
+            "paragraph_support_idx": 6
+          },
+          {
+            "id": 161697,
+            "question": "What nationality was #1 ?",
+            "answer": "American",
+            "paragraph_support_idx": 0
+          },
+          {
+            "id": 49779,
+            "question": "#2 who wants to be a millionaire host",
+            "answer": "Chris Harrison",
+            "paragraph_support_idx": 1
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Chris Harrison"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-79c5ad891dc3004f",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "The Feminine Mystique",
+          "text_sha256": "3edb0b4402cd161d23e23c3d74154415e61900ce0e964acee0b00afac6c2fc1b"
+        },
+        {
+          "wikipedia_id": "msq-fadcd27da3d9f637",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Betty Friedan",
+          "text_sha256": "4c46839ee5854d9b62e1d643a8ad2e10690774752136744fcd8f7b4a726e5535"
+        },
+        {
+          "wikipedia_id": "msq-7307b6939a3bd517",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Who Wants to Be a Millionaire (American game show)",
+          "text_sha256": "363f583637dc66bf84c1277d19b69cb9b538f1e6dc6b995e1e002d662214974c"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "3-hop",
+      "musique-3hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop1__88342_49853_128008_87812",
+    "group_id": "question-5022b86bfb8ca46f",
+    "question": "When is the opening day of the league of the team with the most titles from the event after which they give out the MLB MVP award?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop1__88342_49853_128008_87812",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Thursday, March 29",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 88342,
+            "question": "when do they give out the mlb mvp award",
+            "answer": "after the World Series",
+            "paragraph_support_idx": 10
+          },
+          {
+            "id": 49853,
+            "question": "what team has the most #1 titles",
+            "answer": "the New York Yankees",
+            "paragraph_support_idx": 14
+          },
+          {
+            "id": 128008,
+            "question": "Which is the league of #2 ?",
+            "answer": "Major League Baseball",
+            "paragraph_support_idx": 15
+          },
+          {
+            "id": 87812,
+            "question": "when is opening day of #3",
+            "answer": "Thursday, March 29",
+            "paragraph_support_idx": 19
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Thursday, March 29"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-516b876e2c128a55",
+          "start_paragraph_id": 2,
+          "end_paragraph_id": 2,
+          "title": "Major League Baseball Most Valuable Player Award",
+          "text_sha256": "9b7cfd88b49d692ff86894a6003360fb5d9be243ec68b5d157bc7bc9df7cd41e"
+        },
+        {
+          "wikipedia_id": "msq-0fdbc777c93e5b8b",
+          "start_paragraph_id": 1,
+          "end_paragraph_id": 1,
+          "title": "World Series",
+          "text_sha256": "a09ed9eeb485043ee0d9a52347ff545320d0e5d4d8594a55401feba0edbf455f"
+        },
+        {
+          "wikipedia_id": "msq-121ebaed4535b9a4",
+          "start_paragraph_id": 2,
+          "end_paragraph_id": 2,
+          "title": "New York Yankees",
+          "text_sha256": "573b4552466e109d7dd163c978b8fa4c8bd9ac03ffc7ca6812c57a9a3d6ae413"
+        },
+        {
+          "wikipedia_id": "msq-df1c4982ea3d3bfa",
+          "start_paragraph_id": 1,
+          "end_paragraph_id": 1,
+          "title": "Opening Day",
+          "text_sha256": "23429252c16047a6a17518f318b83fae8c2fc572486af3be0081c2913a0e0668"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop3__387712_132409_371500_35031",
+    "group_id": "question-b3deca512dc217fc",
+    "question": "Among the top five largest urban areas in the state Jacoby Shaddix' band formed in, where does the city Veoh's headquarters are located rank?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop3__387712_132409_371500_35031",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "third-largest",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 387712,
+            "question": "Jacoby Shaddix >> member of",
+            "answer": "Papa Roach",
+            "paragraph_support_idx": 13
+          },
+          {
+            "id": 132409,
+            "question": "What city was #1 formed in?",
+            "answer": "California",
+            "paragraph_support_idx": 7
+          },
+          {
+            "id": 371500,
+            "question": "Veoh >> headquarters location",
+            "answer": "San Diego",
+            "paragraph_support_idx": 3
+          },
+          {
+            "id": 35031,
+            "question": "In the top five largest urban areas in #2 , where does #3 rank?",
+            "answer": "third-largest",
+            "paragraph_support_idx": 15
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "third-largest"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-0f162ea7dcb64ed6",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Jacoby Shaddix",
+          "text_sha256": "7f55978187d15602cf4f7d3195091e2b3beca47c01c7139f91e8dc943115514d"
+        },
+        {
+          "wikipedia_id": "msq-7762e2a8f3f9122e",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Papa Roach",
+          "text_sha256": "6b5e3de32f3f0d772cab33a6c35a6cd7c8226ddbb224189b5afcbc2cfceb5e36"
+        },
+        {
+          "wikipedia_id": "msq-dae6f140277deecb",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Veoh",
+          "text_sha256": "16103106dd874324608b42772c4db4e30f38a6b74bc1812bf5054720fe708d90"
+        },
+        {
+          "wikipedia_id": "msq-d6f11805e14b50ac",
+          "start_paragraph_id": 19,
+          "end_paragraph_id": 19,
+          "title": "San Diego",
+          "text_sha256": "cf433ab70c4a514fff6690259b72fda816d70f20b224ee6621611a9215a16939"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop3",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop1__408432_32392_823060_610794",
+    "group_id": "question-c7003614ad37e7a5",
+    "question": "In which county is the city sharing a border with the capitol of the state where WYFG is located?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop1__408432_32392_823060_610794",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Richland County",
+        "answer_aliases": [
+          "Richland County, South Carolina"
+        ],
+        "question_decomposition": [
+          {
+            "id": 408432,
+            "question": "WYFG >> located in the administrative territorial entity",
+            "answer": "South Carolina",
+            "paragraph_support_idx": 2
+          },
+          {
+            "id": 32392,
+            "question": "What city became the state capital of #1 ?",
+            "answer": "Columbia",
+            "paragraph_support_idx": 19
+          },
+          {
+            "id": 823060,
+            "question": "#2 >> shares border with",
+            "answer": "Forest Acres",
+            "paragraph_support_idx": 6
+          },
+          {
+            "id": 610794,
+            "question": "#3 >> located in the administrative territorial entity",
+            "answer": "Richland County",
+            "paragraph_support_idx": 13
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Richland County",
+      "Richland County, South Carolina"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-24ef119976f6d652",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "WYFG",
+          "text_sha256": "421887127b135f11ccae7053b6bb869c7e09e6ac5a35887d0e22afae68371992"
+        },
+        {
+          "wikipedia_id": "msq-b70af6572119e4e6",
+          "start_paragraph_id": 21,
+          "end_paragraph_id": 21,
+          "title": "Charleston, South Carolina",
+          "text_sha256": "0a5deeef87c6decc38342086abc1ffff08c168c28f75b6117f152346a0e88323"
+        },
+        {
+          "wikipedia_id": "msq-d2f6566f7fb73312",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "WWNQ",
+          "text_sha256": "1347cf87eab0713cd592eca079be04a900c84d10facec3ebe54ba4f58785f4a7"
+        },
+        {
+          "wikipedia_id": "msq-3b2d3c84595d2c31",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Forest Acres, South Carolina",
+          "text_sha256": "170bfec101d5cdf3c82a66472b07b5f62c8a96d687d7810aec97be48b2494c2a"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop1__88342_49853_128008_48717",
+    "group_id": "question-cb6740ae1048a73f",
+    "question": "Who was the second pick in the 1999 draft of the organization, that includes the team with the most titles, in the event preceding the awarding of the MLB MVP?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop1__88342_49853_128008_48717",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Josh Beckett",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 88342,
+            "question": "when do they give out the mlb mvp award",
+            "answer": "after the World Series",
+            "paragraph_support_idx": 17
+          },
+          {
+            "id": 49853,
+            "question": "what team has the most #1 titles",
+            "answer": "the New York Yankees",
+            "paragraph_support_idx": 2
+          },
+          {
+            "id": 128008,
+            "question": "Which is the league of #2 ?",
+            "answer": "Major League Baseball",
+            "paragraph_support_idx": 16
+          },
+          {
+            "id": 48717,
+            "question": "who was the second pick in the 1999 #3 draft",
+            "answer": "Josh Beckett",
+            "paragraph_support_idx": 10
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Josh Beckett"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-516b876e2c128a55",
+          "start_paragraph_id": 2,
+          "end_paragraph_id": 2,
+          "title": "Major League Baseball Most Valuable Player Award",
+          "text_sha256": "9b7cfd88b49d692ff86894a6003360fb5d9be243ec68b5d157bc7bc9df7cd41e"
+        },
+        {
+          "wikipedia_id": "msq-0fdbc777c93e5b8b",
+          "start_paragraph_id": 1,
+          "end_paragraph_id": 1,
+          "title": "World Series",
+          "text_sha256": "a09ed9eeb485043ee0d9a52347ff545320d0e5d4d8594a55401feba0edbf455f"
+        },
+        {
+          "wikipedia_id": "msq-121ebaed4535b9a4",
+          "start_paragraph_id": 2,
+          "end_paragraph_id": 2,
+          "title": "New York Yankees",
+          "text_sha256": "573b4552466e109d7dd163c978b8fa4c8bd9ac03ffc7ca6812c57a9a3d6ae413"
+        },
+        {
+          "wikipedia_id": "msq-c662bbec9851421e",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "1999 Major League Baseball draft",
+          "text_sha256": "ae8820aa4e121f993dc9de508b885b1d40ed513d41ccb8aecc1d1d611611d659"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop3__257340_88460_30152_20999",
+    "group_id": "question-80f3a8bcc1b58773",
+    "question": "How were the same people who the Somali Muslim Ajuran Empire declared independence from expelled from the natural boundary between Thailand and the country where Khong Island is found?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop3__257340_88460_30152_20999",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "The dynasty regrouped and defeated the Portuguese",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 257340,
+            "question": "Khong Island >> country",
+            "answer": "Laos",
+            "paragraph_support_idx": 6
+          },
+          {
+            "id": 88460,
+            "question": "what natural boundary lies between thailand and #1",
+            "answer": "Myanmar",
+            "paragraph_support_idx": 5
+          },
+          {
+            "id": 30152,
+            "question": "New coins were a proclamation of independence by the Somali Muslim Ajuran Empire from whom?",
+            "answer": "the Portuguese",
+            "paragraph_support_idx": 9
+          },
+          {
+            "id": 20999,
+            "question": "How were the #3 expelled from #2 ?",
+            "answer": "The dynasty regrouped and defeated the Portuguese",
+            "paragraph_support_idx": 14
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "The dynasty regrouped and defeated the Portuguese"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-850fb5030588229f",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Khong Island",
+          "text_sha256": "e158f81509ccae5b3912edb6d0e9eea9bf6cfc3790205b5760403005308a1c55"
+        },
+        {
+          "wikipedia_id": "msq-dc2c8e2fd828c061",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Geography of Myanmar",
+          "text_sha256": "1a82609739be39fd1eaf28ca93c60f861827bb75ddbeea3f544acac3330ca4ca"
+        },
+        {
+          "wikipedia_id": "msq-6c4b2c322e844cb1",
+          "start_paragraph_id": 38,
+          "end_paragraph_id": 38,
+          "title": "Ottoman Empire",
+          "text_sha256": "c05609f1adbaf3fff979f1b963ac2a2ea1ce7338fabebe0c17267b86ec8b42d6"
+        },
+        {
+          "wikipedia_id": "msq-ba2039a4cf69defd",
+          "start_paragraph_id": 30,
+          "end_paragraph_id": 30,
+          "title": "Myanmar",
+          "text_sha256": "9141f8a53c14d205849bc6292851aa8554f976c6f73d7eb1402a92bb03bd4a3c"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop3",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop1__720201_153080_159767_81096",
+    "group_id": "question-95cae1c9b3f2c5c1",
+    "question": "Who won the 1993 Indy Car Race in the largest city of the state containing the city where the performer of the album Something Like a Bird is from?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop1__720201_153080_159767_81096",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Mario Andretti",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 720201,
+            "question": "Something Like a Bird >> performer",
+            "answer": "Charles Mingus",
+            "paragraph_support_idx": 19
+          },
+          {
+            "id": 153080,
+            "question": "What city is #1 from?",
+            "answer": "Arizona",
+            "paragraph_support_idx": 18
+          },
+          {
+            "id": 159767,
+            "question": "what city is both the largest city and the state capital of #2 ?",
+            "answer": "Phoenix",
+            "paragraph_support_idx": 16
+          },
+          {
+            "id": 81096,
+            "question": "who won the indy car race in #3",
+            "answer": "Mario Andretti",
+            "paragraph_support_idx": 4
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Mario Andretti"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-cc1757c878408bca",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Something Like a Bird",
+          "text_sha256": "acf1ffa4d9d0b3a78e9c2493b5d5ee366bf4855de670f6cc4a77bc01fb8e98e4"
+        },
+        {
+          "wikipedia_id": "msq-19be656e464de6b7",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Charles Mingus",
+          "text_sha256": "0122f3e5f822d65c367e7bbf887e459ed1a315deed28b0ebafe4f8d6af7b82e6"
+        },
+        {
+          "wikipedia_id": "msq-f2274036b50dbde4",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Arizona",
+          "text_sha256": "813e8fdafd5a3bdda5d1db934cfb2d5050e2d3fe1eb6ce2c377e61c8ea1a1cbf"
+        },
+        {
+          "wikipedia_id": "msq-0dfdb8d34b4fc4b7",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Desert Diamond West Valley Phoenix Grand Prix",
+          "text_sha256": "79d46c85c8c2097eb4e061afaabbc64e885d2fb04296f6a9167ea2c3c2d144c8"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop1__21282_692112_214799_259594",
+    "group_id": "question-7d6f4582aa156a3a",
+    "question": "What is the abbreviation for Angela Merkel's original home country that once had border troops called the Deutsche Grenzpolizei?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop1__21282_692112_214799_259594",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "GDR",
+        "answer_aliases": [
+          "German Democratic Republic",
+          "East Germany"
+        ],
+        "question_decomposition": [
+          {
+            "id": 21282,
+            "question": "Which German chancellor was criticized by The Sun?",
+            "answer": "Angela Merkel",
+            "paragraph_support_idx": 8
+          },
+          {
+            "id": 692112,
+            "question": "#1 >> country of citizenship",
+            "answer": "East Germany",
+            "paragraph_support_idx": 6
+          },
+          {
+            "id": 214799,
+            "question": "Literature of #2 >> country",
+            "answer": "German Democratic Republic",
+            "paragraph_support_idx": 3
+          },
+          {
+            "id": 259594,
+            "question": "Border Troops of #3 >> country",
+            "answer": "GDR",
+            "paragraph_support_idx": 14
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "GDR",
+      "German Democratic Republic",
+      "East Germany"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-0abddfb8f6080afd",
+          "start_paragraph_id": 21,
+          "end_paragraph_id": 21,
+          "title": "The Sun (United Kingdom)",
+          "text_sha256": "b661713362b1324861bd562db374ae67e6fd237e6a9498d4fffa1d25689ee7a4"
+        },
+        {
+          "wikipedia_id": "msq-6b655964fa533e2e",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Angela Merkel",
+          "text_sha256": "21e4123ea02493b1e3a2e5bda2f5e53697cd8f8949000477306ea319ab414082"
+        },
+        {
+          "wikipedia_id": "msq-8b8f97cf185bd9a2",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Literature of East Germany",
+          "text_sha256": "a2d99aa1a657265df0b2d83e10a7adf5a1317423182c7019351b707a0b7fbe02"
+        },
+        {
+          "wikipedia_id": "msq-2d5b58070cef8c7c",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Heinz-Josef Große",
+          "text_sha256": "727ce6f38a18e4a57d8aeb2f52590315b7bc1e986bea278433a99e62a6ed6341"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop1__43565_624859_355213_203322",
+    "group_id": "question-c14a41caa3574983",
+    "question": "Which county shares a border with the county where the city in which the original singer of All By Myself was born is located?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop1__43565_624859_355213_203322",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Cabarrus County",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 43565,
+            "question": "who is the original singer of all by myself",
+            "answer": "Eric Carmen",
+            "paragraph_support_idx": 3
+          },
+          {
+            "id": 624859,
+            "question": "#1 >> place of birth",
+            "answer": "Cleveland",
+            "paragraph_support_idx": 19
+          },
+          {
+            "id": 355213,
+            "question": "#2 >> located in the administrative territorial entity",
+            "answer": "Rowan County",
+            "paragraph_support_idx": 0
+          },
+          {
+            "id": 203322,
+            "question": "#3 >> shares border with",
+            "answer": "Cabarrus County",
+            "paragraph_support_idx": 12
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Cabarrus County"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-30a4884aef503fbf",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "All by Myself",
+          "text_sha256": "b64533b87da294212c954f7f7bbceb88247a56fdc1dcb63e595925869314a26c"
+        },
+        {
+          "wikipedia_id": "msq-2a708464ff2b3bf8",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "The Definitive Collection (Eric Carmen album)",
+          "text_sha256": "224ded42bdef1b99580e5b83f9c995ffa9d69340202d36d867fe5d7315e7da77"
+        },
+        {
+          "wikipedia_id": "msq-f030699f2bbc9260",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Cleveland, North Carolina",
+          "text_sha256": "809776bf869330a84491cf57ed15becdbc968b999aee0479e42e5816836433e7"
+        },
+        {
+          "wikipedia_id": "msq-62841504fdde3107",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Gold Hill, North Carolina",
+          "text_sha256": "b9055de5f0c934a5e02bdbf628a2129038b0dae53f03ef23b9bbd9edb2f31737"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop2__161602_474028_88460_21057",
+    "group_id": "question-c6117df85daa0ce8",
+    "question": "During British rule, what wood was mostly produced in the nation that's the boundary between the host of the 2020 AFC U-23 Championship qualification, and the nation containing A Don?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop2__161602_474028_88460_21057",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "75% of the world's teak",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 161602,
+            "question": "Who hosted the tournament?",
+            "answer": "Thailand",
+            "paragraph_support_idx": 1
+          },
+          {
+            "id": 474028,
+            "question": "A Don >> country",
+            "answer": "Laos",
+            "paragraph_support_idx": 13
+          },
+          {
+            "id": 88460,
+            "question": "what natural boundary lies between #1 and #2",
+            "answer": "Myanmar",
+            "paragraph_support_idx": 18
+          },
+          {
+            "id": 21057,
+            "question": "What wood product was produced primarily in #3 during British rule ?",
+            "answer": "75% of the world's teak",
+            "paragraph_support_idx": 3
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "75% of the world's teak"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-c006f0d7b749674d",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "2020 AFC U-23 Championship qualification",
+          "text_sha256": "0eaa635ae7c480352b9e1600cbab4eb1731e6140928a60b9c35e056b6e2a37d7"
+        },
+        {
+          "wikipedia_id": "msq-041eb0c98f089242",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "A Don",
+          "text_sha256": "e1748843f1325b886960cbac9c872448c68528375ef50201f1e91eba6924208c"
+        },
+        {
+          "wikipedia_id": "msq-dc2c8e2fd828c061",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Geography of Myanmar",
+          "text_sha256": "1a82609739be39fd1eaf28ca93c60f861827bb75ddbeea3f544acac3330ca4ca"
+        },
+        {
+          "wikipedia_id": "msq-ba2039a4cf69defd",
+          "start_paragraph_id": 26,
+          "end_paragraph_id": 26,
+          "title": "Myanmar",
+          "text_sha256": "830955321fcbc04c4c1ce37b586bbb5c0009b90001d792b90773adcba02c6d68"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop2",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop1__9007_698949_157828_239539",
+    "group_id": "question-53a4c506eb0aa4f7",
+    "question": "The original language of the film titled and about the city of Tito's final resting place is the co-official language of a country. Where are the headquarters for that country's national radio and TV broadcaster?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop1__9007_698949_157828_239539",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Pristina",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 9007,
+            "question": "Where is the final resting place of Tito?",
+            "answer": "Belgrade",
+            "paragraph_support_idx": 14
+          },
+          {
+            "id": 698949,
+            "question": "#1 >> original language of film or TV show",
+            "answer": "Serbian",
+            "paragraph_support_idx": 15
+          },
+          {
+            "id": 157828,
+            "question": "#2 is the co-official language of what country?",
+            "answer": "Kosovo",
+            "paragraph_support_idx": 13
+          },
+          {
+            "id": 239539,
+            "question": "Radio Television of #3 >> headquarters location",
+            "answer": "Pristina",
+            "paragraph_support_idx": 5
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Pristina"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-1f76d612da70f3ce",
+          "start_paragraph_id": 33,
+          "end_paragraph_id": 33,
+          "title": "Josip Broz Tito",
+          "text_sha256": "5fd712daea55d74c6510e8ee3dfed1f53cc596f41218b71fdda87ee68824e6b1"
+        },
+        {
+          "wikipedia_id": "msq-8eb7c22b8a956b9e",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Belgrade (film)",
+          "text_sha256": "9547b9051f4cd16574b9d7ed00091655cbac4161ddcd772a4fcd99dfd0a84ca0"
+        },
+        {
+          "wikipedia_id": "msq-5e70bb1694a44d52",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Serbian language",
+          "text_sha256": "14cdcdb67311586bcdc7158aec48eff43b4c46ef8be29821b8465fddaee2110b"
+        },
+        {
+          "wikipedia_id": "msq-7315e95e789a757d",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Media in Pristina",
+          "text_sha256": "ca7045ffced4e1faeae54dd77811eb3cc787b68ad5a550e5b95a55f340ec8ee9"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop1__39871_314549_131976_44528",
+    "group_id": "question-2aed7b87bd092fea",
+    "question": "Williamsburg, Main Street station and another station share a track in a state bounded by an ocean. Where does that ocean meet the Gulf of Mexico?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop1__39871_314549_131976_44528",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Florida Straits",
+        "answer_aliases": [
+          "FL",
+          "Florida"
+        ],
+        "question_decomposition": [
+          {
+            "id": 39871,
+            "question": "Along with Williamsburg, what city's rail traffic uses the Main Street Station?",
+            "answer": "Newport News",
+            "paragraph_support_idx": 14
+          },
+          {
+            "id": 314549,
+            "question": "#1 >> located in the administrative territorial entity",
+            "answer": "Virginia",
+            "paragraph_support_idx": 10
+          },
+          {
+            "id": 131976,
+            "question": "Which is the body of water by #2 ?",
+            "answer": "Atlantic Ocean",
+            "paragraph_support_idx": 7
+          },
+          {
+            "id": 44528,
+            "question": "where does the gulf and #3 meet",
+            "answer": "Florida Straits",
+            "paragraph_support_idx": 16
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Florida Straits",
+      "FL",
+      "Florida"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-2b4345a2b5bf6f1a",
+          "start_paragraph_id": 39,
+          "end_paragraph_id": 39,
+          "title": "Richmond, Virginia",
+          "text_sha256": "a3e3390bac16e8ebaaba37ed66087b78dfddd53c50d37b0d3145a684bff39142"
+        },
+        {
+          "wikipedia_id": "msq-860036439fcf64e1",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Newport News, Virginia",
+          "text_sha256": "5b67dec0b7bf0a21179cd854a3d3e709519f31f53b9116c7bfb553670cbe02dd"
+        },
+        {
+          "wikipedia_id": "msq-0ee033b5f7f9fc3a",
+          "start_paragraph_id": 1,
+          "end_paragraph_id": 1,
+          "title": "Virginia",
+          "text_sha256": "e01471aaba407c649a1b36bf6000344e06be50b6bc1e60e5779e24aa50a79770"
+        },
+        {
+          "wikipedia_id": "msq-7c138a35bdcd2a75",
+          "start_paragraph_id": 2,
+          "end_paragraph_id": 2,
+          "title": "Gulf of Mexico",
+          "text_sha256": "a955586af02d00f9618f43bc265de7f1dfae06b4a67aad65c28ac166f8f900e5"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop3__524186_219173_548463_72134",
+    "group_id": "question-32db9443e3c5dd7f",
+    "question": "When did the city where Superior Drill Company is located become capitol of the state where the screenwriter of The Poor Boob was born?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop3__524186_219173_548463_72134",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "1839",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 524186,
+            "question": "The Poor Boob >> screenwriter",
+            "answer": "Margaret Mayo",
+            "paragraph_support_idx": 2
+          },
+          {
+            "id": 219173,
+            "question": "#1 >> place of birth",
+            "answer": "Illinois",
+            "paragraph_support_idx": 15
+          },
+          {
+            "id": 548463,
+            "question": "Superior Drill Company >> headquarters location",
+            "answer": "Springfield",
+            "paragraph_support_idx": 8
+          },
+          {
+            "id": 72134,
+            "question": "when did #3 become the capital of #2",
+            "answer": "1839",
+            "paragraph_support_idx": 1
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "1839"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-254e752271217dca",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "The Poor Boob",
+          "text_sha256": "b31d5cb2391e5c6b3d1bb8147f901a704284e38471b38e308651f54bede0182c"
+        },
+        {
+          "wikipedia_id": "msq-2b510ec4b5d5c90d",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Margaret Mayo (playwright)",
+          "text_sha256": "3a123132ea489ef3b8aec5f85f81e2d1a6fe33affb1df7581f26f10dbc42a134"
+        },
+        {
+          "wikipedia_id": "msq-218e7043697d2226",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Superior Drill Company",
+          "text_sha256": "4f7410d526a52dbb8fdf38847add4cc862160c2ef49a85de739ae039f5ccd0d1"
+        },
+        {
+          "wikipedia_id": "msq-916abdbe0591cf3d",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Springfield, Illinois",
+          "text_sha256": "3bbd38c4a61b0b76b6b7c335d215aee5b9494f241dc754ad4821e499e7d5bea5"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop3",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop3__524186_219173_638950_72134",
+    "group_id": "question-833b8198112efef3",
+    "question": "When did the city where Greenwood Laboratory School is located become capitol of the state where the screenwriter of The Poor Boob was born?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop3__524186_219173_638950_72134",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "1839",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 524186,
+            "question": "The Poor Boob >> screenwriter",
+            "answer": "Margaret Mayo",
+            "paragraph_support_idx": 14
+          },
+          {
+            "id": 219173,
+            "question": "#1 >> place of birth",
+            "answer": "Illinois",
+            "paragraph_support_idx": 12
+          },
+          {
+            "id": 638950,
+            "question": "Greenwood Laboratory School >> located in the administrative territorial entity",
+            "answer": "Springfield",
+            "paragraph_support_idx": 10
+          },
+          {
+            "id": 72134,
+            "question": "when did #3 become the capital of #2",
+            "answer": "1839",
+            "paragraph_support_idx": 16
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "1839"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-254e752271217dca",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "The Poor Boob",
+          "text_sha256": "b31d5cb2391e5c6b3d1bb8147f901a704284e38471b38e308651f54bede0182c"
+        },
+        {
+          "wikipedia_id": "msq-2b510ec4b5d5c90d",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Margaret Mayo (playwright)",
+          "text_sha256": "3a123132ea489ef3b8aec5f85f81e2d1a6fe33affb1df7581f26f10dbc42a134"
+        },
+        {
+          "wikipedia_id": "msq-dc82ed1685c943ad",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Greenwood Laboratory School",
+          "text_sha256": "df0d7cd9c29734d0d8047590b99f671894aafeec5c7b655e06541d3e5458b880"
+        },
+        {
+          "wikipedia_id": "msq-916abdbe0591cf3d",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Springfield, Illinois",
+          "text_sha256": "3bbd38c4a61b0b76b6b7c335d215aee5b9494f241dc754ad4821e499e7d5bea5"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop3",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop1__145087_32392_823060_610794",
+    "group_id": "question-853e1a8248cb89da",
+    "question": "What county is the city that shares a border with the state capital of the state where Velma Barfield was born located in?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop1__145087_32392_823060_610794",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Richland County",
+        "answer_aliases": [
+          "Richland County, South Carolina"
+        ],
+        "question_decomposition": [
+          {
+            "id": 145087,
+            "question": "What was Velma Barfield's city of birth?",
+            "answer": "South Carolina",
+            "paragraph_support_idx": 5
+          },
+          {
+            "id": 32392,
+            "question": "What city became the state capital of #1 ?",
+            "answer": "Columbia",
+            "paragraph_support_idx": 17
+          },
+          {
+            "id": 823060,
+            "question": "#2 >> shares border with",
+            "answer": "Forest Acres",
+            "paragraph_support_idx": 11
+          },
+          {
+            "id": 610794,
+            "question": "#3 >> located in the administrative territorial entity",
+            "answer": "Richland County",
+            "paragraph_support_idx": 14
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Richland County",
+      "Richland County, South Carolina"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-d6fc8793ddc572b0",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Velma Barfield",
+          "text_sha256": "db43580eebd9607156c2a259b081c20d188b3ed69f65a2587438c6b2b4e570bd"
+        },
+        {
+          "wikipedia_id": "msq-b70af6572119e4e6",
+          "start_paragraph_id": 21,
+          "end_paragraph_id": 21,
+          "title": "Charleston, South Carolina",
+          "text_sha256": "0a5deeef87c6decc38342086abc1ffff08c168c28f75b6117f152346a0e88323"
+        },
+        {
+          "wikipedia_id": "msq-d2f6566f7fb73312",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "WWNQ",
+          "text_sha256": "1347cf87eab0713cd592eca079be04a900c84d10facec3ebe54ba4f58785f4a7"
+        },
+        {
+          "wikipedia_id": "msq-3b2d3c84595d2c31",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Forest Acres, South Carolina",
+          "text_sha256": "170bfec101d5cdf3c82a66472b07b5f62c8a96d687d7810aec97be48b2494c2a"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop1__567737_141375_458768_33637",
+    "group_id": "question-a08c65bb1a33bcac",
+    "question": "How many ethnic minorities were looked at differently in the city where the headquarters of the company that Study in Brown's record label is a part of?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop1__567737_141375_458768_33637",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "two",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 567737,
+            "question": "Study in Brown >> record label",
+            "answer": "EmArcy Records",
+            "paragraph_support_idx": 9
+          },
+          {
+            "id": 141375,
+            "question": "What company is #1 part of?",
+            "answer": "Universal Music Group",
+            "paragraph_support_idx": 5
+          },
+          {
+            "id": 458768,
+            "question": "#2 >> headquarters location",
+            "answer": "Santa Monica",
+            "paragraph_support_idx": 14
+          },
+          {
+            "id": 33637,
+            "question": "How many ethnic minorities were looked at differently in #3 ?",
+            "answer": "two",
+            "paragraph_support_idx": 1
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "two"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-dda32a6dae836e7c",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Study in Brown",
+          "text_sha256": "dc9cf17e2107fd8f7870a13b3a7f25825e198338f36104826bee141f23a13223"
+        },
+        {
+          "wikipedia_id": "msq-49c35dc199fdcdbe",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "EmArcy Records",
+          "text_sha256": "3003cb76ea0c02a5a28e60a4b014940a5835fc516a5b7c26e863b02f4ada7d02"
+        },
+        {
+          "wikipedia_id": "msq-24cf3d5327446d81",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "The Right Stuff Records",
+          "text_sha256": "c648de2451f23d207877a91358d865a1a7d5dcc37a877e04b229d6848be19ff9"
+        },
+        {
+          "wikipedia_id": "msq-ff87db9ec2b5b327",
+          "start_paragraph_id": 6,
+          "end_paragraph_id": 6,
+          "title": "Santa Monica, California",
+          "text_sha256": "0631c637ef9b460829bc8d9706cb7a12723ce714fb11e02b6fe74136090e1193"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop1__606685_508773_85832_745702",
+    "group_id": "question-5cb3e8740f48dae4",
+    "question": "Whose father was a navigator who explored the east coast of the continental region where Sergio Villanueva would later be born?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop1__606685_508773_85832_745702",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Sebastian Cabot",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 606685,
+            "question": "Sergio Villanueva >> place of birth",
+            "answer": "Guadalajara",
+            "paragraph_support_idx": 16
+          },
+          {
+            "id": 508773,
+            "question": "#1 >> continent",
+            "answer": "North America",
+            "paragraph_support_idx": 18
+          },
+          {
+            "id": 85832,
+            "question": "who was the italian navigator sailing for england that explored the eastern coast of #2",
+            "answer": "John Cabot",
+            "paragraph_support_idx": 15
+          },
+          {
+            "id": 745702,
+            "question": "#3 >> child",
+            "answer": "Sebastian Cabot",
+            "paragraph_support_idx": 13
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Sebastian Cabot"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-b832fed6b81260e2",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Sergio Villanueva",
+          "text_sha256": "41e2ea88f7c048fc6ba10c86a288cd6e649a6f8762198139a580b1704b30f62d"
+        },
+        {
+          "wikipedia_id": "msq-0cb40c42a25a9806",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Paula Santiago",
+          "text_sha256": "e4e9605f8c167c5ee752d48e7cdb9d2f757de6a9cd4b425466721de2971c4e26"
+        },
+        {
+          "wikipedia_id": "msq-ad83fb18b381c7a1",
+          "start_paragraph_id": 1,
+          "end_paragraph_id": 1,
+          "title": "John Cabot",
+          "text_sha256": "b97bb7496c2cf96fe67abf206a61fdc10abd7aaf03518026c56ef9947d2d5ea8"
+        },
+        {
+          "wikipedia_id": "msq-43a35d6e249d53d8",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Sebastian Cabot (explorer)",
+          "text_sha256": "109997f35b9337d79d5cebc6df4491bc655a9478565cbfb6d742b962786e3c16"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop1__342858_131850_33897_81096",
+    "group_id": "question-92e16233ee495cd5",
+    "question": "Who won the Indy Car Race in the largest populated city of the state where Yuma's Library District is located?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop1__342858_131850_33897_81096",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Mario Andretti",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 342858,
+            "question": "Yuma >> located in the administrative territorial entity",
+            "answer": "Yuma County",
+            "paragraph_support_idx": 10
+          },
+          {
+            "id": 131850,
+            "question": "Which state is #1 Library District located?",
+            "answer": "Arizona",
+            "paragraph_support_idx": 16
+          },
+          {
+            "id": 33897,
+            "question": "What is the largest populated city in #2 ?",
+            "answer": "Phoenix",
+            "paragraph_support_idx": 4
+          },
+          {
+            "id": 81096,
+            "question": "who won the indy car race in #3",
+            "answer": "Mario Andretti",
+            "paragraph_support_idx": 18
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Mario Andretti"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-0034a3cebda85f31",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Yuma, Colorado",
+          "text_sha256": "be715c2234a863e918455bb7d6149c7fdcccdbcd452fac1e1f6289b7115843ae"
+        },
+        {
+          "wikipedia_id": "msq-7dca22aa33191211",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Yuma County Library District",
+          "text_sha256": "3900be23e2712f79a8fd358e9fea26292aa8c5fdd8a5f1ee4d8261430fe74133"
+        },
+        {
+          "wikipedia_id": "msq-adf6f367ddbc8f0b",
+          "start_paragraph_id": 28,
+          "end_paragraph_id": 28,
+          "title": "Tucson, Arizona",
+          "text_sha256": "df22b6a95c57f1b968b136edbf457255d1fad57187ccaf679b70f4e1271918be"
+        },
+        {
+          "wikipedia_id": "msq-0dfdb8d34b4fc4b7",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Desert Diamond West Valley Phoenix Grand Prix",
+          "text_sha256": "79d46c85c8c2097eb4e061afaabbc64e885d2fb04296f6a9167ea2c3c2d144c8"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop2__161602_474028_88460_126088",
+    "group_id": "question-77509ac54870e8f5",
+    "question": "Who was in charge in the country that is the natural boundary between the country that hosted the tournament and the country where A Don is located?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop2__161602_474028_88460_126088",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Thein Sein",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 161602,
+            "question": "Who hosted the tournament?",
+            "answer": "Thailand",
+            "paragraph_support_idx": 18
+          },
+          {
+            "id": 474028,
+            "question": "A Don >> country",
+            "answer": "Laos",
+            "paragraph_support_idx": 9
+          },
+          {
+            "id": 88460,
+            "question": "what natural boundary lies between #1 and #2",
+            "answer": "Myanmar",
+            "paragraph_support_idx": 7
+          },
+          {
+            "id": 126088,
+            "question": "Who was in charge of #3 ?",
+            "answer": "Thein Sein",
+            "paragraph_support_idx": 15
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Thein Sein"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-c006f0d7b749674d",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "2020 AFC U-23 Championship qualification",
+          "text_sha256": "0eaa635ae7c480352b9e1600cbab4eb1731e6140928a60b9c35e056b6e2a37d7"
+        },
+        {
+          "wikipedia_id": "msq-041eb0c98f089242",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "A Don",
+          "text_sha256": "e1748843f1325b886960cbac9c872448c68528375ef50201f1e91eba6924208c"
+        },
+        {
+          "wikipedia_id": "msq-dc2c8e2fd828c061",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Geography of Myanmar",
+          "text_sha256": "1a82609739be39fd1eaf28ca93c60f861827bb75ddbeea3f544acac3330ca4ca"
+        },
+        {
+          "wikipedia_id": "msq-ba2039a4cf69defd",
+          "start_paragraph_id": 12,
+          "end_paragraph_id": 12,
+          "title": "Myanmar",
+          "text_sha256": "a4698f5a010be898604057c089e0ff33a2e3fc45fd209eda116a978253975163"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop2",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop1__88342_49853_128008_46894",
+    "group_id": "question-ebb7f3f4c15edb7e",
+    "question": "Who has the lowest batting average in the league that the team that has won the most titles from the competition they give out MVP awards plays for?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop1__88342_49853_128008_46894",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Bill Bergen",
+        "answer_aliases": [],
+        "question_decomposition": [
+          {
+            "id": 88342,
+            "question": "when do they give out the mlb mvp award",
+            "answer": "after the World Series",
+            "paragraph_support_idx": 17
+          },
+          {
+            "id": 49853,
+            "question": "what team has the most #1 titles",
+            "answer": "the New York Yankees",
+            "paragraph_support_idx": 3
+          },
+          {
+            "id": 128008,
+            "question": "Which is the league of #2 ?",
+            "answer": "Major League Baseball",
+            "paragraph_support_idx": 10
+          },
+          {
+            "id": 46894,
+            "question": "who has the lowest batting average in #3",
+            "answer": "Bill Bergen",
+            "paragraph_support_idx": 19
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Bill Bergen"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-516b876e2c128a55",
+          "start_paragraph_id": 2,
+          "end_paragraph_id": 2,
+          "title": "Major League Baseball Most Valuable Player Award",
+          "text_sha256": "9b7cfd88b49d692ff86894a6003360fb5d9be243ec68b5d157bc7bc9df7cd41e"
+        },
+        {
+          "wikipedia_id": "msq-0fdbc777c93e5b8b",
+          "start_paragraph_id": 1,
+          "end_paragraph_id": 1,
+          "title": "World Series",
+          "text_sha256": "a09ed9eeb485043ee0d9a52347ff545320d0e5d4d8594a55401feba0edbf455f"
+        },
+        {
+          "wikipedia_id": "msq-121ebaed4535b9a4",
+          "start_paragraph_id": 2,
+          "end_paragraph_id": 2,
+          "title": "New York Yankees",
+          "text_sha256": "573b4552466e109d7dd163c978b8fa4c8bd9ac03ffc7ca6812c57a9a3d6ae413"
+        },
+        {
+          "wikipedia_id": "msq-b731282d5cb16d47",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Batting average",
+          "text_sha256": "d582604b5b87d353e570212c705dafe8e1a69be7d0b2ffdd268990f61b841f59"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  },
+  {
+    "case_id": "musique-dev-4hop1__37608_32392_823060_610794",
+    "group_id": "question-d5d5259bd12505ca",
+    "question": "Which county has the location that shares a border with the city that became the state capital of where Representative Thomas Tucker was from?",
+    "source": {
+      "dataset": "musique",
+      "split": "dev",
+      "record_id": "4hop1__37608_32392_823060_610794",
+      "filename": "musique_ans_v1.0_dev.jsonl",
+      "original_output": {
+        "answer": "Richland County",
+        "answer_aliases": [
+          "Richland County, South Carolina"
+        ],
+        "question_decomposition": [
+          {
+            "id": 37608,
+            "question": "Where was Representative Thomas Tucker from?",
+            "answer": "South Carolina",
+            "paragraph_support_idx": 1
+          },
+          {
+            "id": 32392,
+            "question": "What city became the state capital of #1 ?",
+            "answer": "Columbia",
+            "paragraph_support_idx": 14
+          },
+          {
+            "id": 823060,
+            "question": "#2 >> shares border with",
+            "answer": "Forest Acres",
+            "paragraph_support_idx": 19
+          },
+          {
+            "id": 610794,
+            "question": "#3 >> located in the administrative territorial entity",
+            "answer": "Richland County",
+            "paragraph_support_idx": 13
+          }
+        ]
+      }
+    },
+    "accepted_answers": [
+      "Richland County",
+      "Richland County, South Carolina"
+    ],
+    "answerable": true,
+    "corpus": "musique",
+    "evidence_sets": [
+      [
+        {
+          "wikipedia_id": "msq-03cee049db2fcdb7",
+          "start_paragraph_id": 9,
+          "end_paragraph_id": 9,
+          "title": "Separation of church and state in the United States",
+          "text_sha256": "9a4772a5840512385840e967f05bad4c60fe43c7d578861081b8467ec0a61da8"
+        },
+        {
+          "wikipedia_id": "msq-b70af6572119e4e6",
+          "start_paragraph_id": 21,
+          "end_paragraph_id": 21,
+          "title": "Charleston, South Carolina",
+          "text_sha256": "0a5deeef87c6decc38342086abc1ffff08c168c28f75b6117f152346a0e88323"
+        },
+        {
+          "wikipedia_id": "msq-d2f6566f7fb73312",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "WWNQ",
+          "text_sha256": "1347cf87eab0713cd592eca079be04a900c84d10facec3ebe54ba4f58785f4a7"
+        },
+        {
+          "wikipedia_id": "msq-3b2d3c84595d2c31",
+          "start_paragraph_id": 0,
+          "end_paragraph_id": 0,
+          "title": "Forest Acres, South Carolina",
+          "text_sha256": "170bfec101d5cdf3c82a66472b07b5f62c8a96d687d7810aec97be48b2494c2a"
+        }
+      ]
+    ],
+    "tags": [
+      "multi-hop",
+      "4-hop",
+      "musique-4hop1",
+      "page_verified",
+      "passage_verified"
+    ]
+  }
+]
