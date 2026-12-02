@@ -10,7 +10,7 @@ from temporalio.contrib.pydantic import pydantic_data_converter
 from temporalio.exceptions import WorkflowAlreadyStartedError
 
 from apps.agent.models import AnswerRequest, AnswerResult
-from apps.agent.runtimes import PipelineWorkflow
+from apps.agent.runtimes import AgentLoopWorkflow
 from apps.evals.datasets.hosted_dataset import HostedDatasetService, ScoreFilter
 from apps.evals.models import (
     EvalRunResponse,
@@ -23,6 +23,7 @@ from apps.evals.workflow import TASK_QUEUE as EVAL_TASK_QUEUE
 from apps.evals.workflow import EvalRunRequest, EvalWorkflow
 from apps.mcp.sessions import chat_session
 from backend.config import Settings
+from backend.domains.indexes import IndexName
 from backend.domains.run_ids import RunIdPrefix, has_prefix
 from backend.observability.tracing import client as telemetry_client
 from backend.observability.tracing import (
@@ -52,8 +53,9 @@ async def answer(
     budget_usd: float | None = None,
     idempotency_key: str | None = None,
 ) -> dict:
-    """Start an answer run, optionally limiting model spend with budget_usd.
+    """Start an agent-loop answer run over the MuSiQue corpus.
 
+    Optionally limit model spend with budget_usd.
     limit selects candidate articles (1–100, default 5). Synthesis uses
     selected passages within the configured context budget.
     Poll get_answer for its result and per-call budget reservations.
@@ -66,6 +68,7 @@ async def answer(
         limit,
         budget_usd=budget_usd,
         timeout_settings=settings.timeout_snapshot(),
+        corpus=IndexName.MUSIQUE,
     )
     request.validate()
     run_id = f"{RunIdPrefix.ANSWER}{uuid4()}"
@@ -81,7 +84,7 @@ async def answer(
     client = await temporal_client()
     try:
         await client.start_workflow(
-            PipelineWorkflow.run,
+            AgentLoopWorkflow.run,
             request,
             id=run_id,
             task_queue="kilt-answers",
@@ -117,6 +120,8 @@ def _request_fingerprint(request: AnswerRequest) -> str:
         "question": request.question,
         "limit": request.limit,
         "budget_usd": request.budget_usd,
+        "corpus": request.corpus,
+        "runtime": Runtime.AGENT_LOOP,
     }
     return sha256(
         json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()

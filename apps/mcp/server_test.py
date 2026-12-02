@@ -8,7 +8,7 @@ from mcp.shared.memory import create_client_server_memory_streams
 from temporalio.client import WorkflowExecutionStatus
 
 from apps.agent.models import AnswerRequest, AnswerResult, Paragraph
-from apps.agent.runtimes import PipelineWorkflow
+from apps.agent.runtimes import AgentLoopWorkflow
 from apps.mcp import server
 from backend.config import Settings
 
@@ -61,9 +61,12 @@ async def test_mcp_answer_protocol(monkeypatch):
             assert not started.is_error
             run = json.loads(started.content[0].text)
             client.start_workflow.assert_awaited_once_with(
-                PipelineWorkflow.run,
+                AgentLoopWorkflow.run,
                 AnswerRequest(
-                    "question", 5, timeout_settings=Settings().timeout_snapshot()
+                    "question",
+                    5,
+                    timeout_settings=Settings().timeout_snapshot(),
+                    corpus="musique",
                 ),
                 id=run["run_id"],
                 task_queue="kilt-answers",
@@ -159,7 +162,7 @@ async def test_idempotent_retry_returns_existing_run(monkeypatch, status):
         return_value=description
     )
     client.start_workflow.side_effect = WorkflowAlreadyStartedError(
-        first["run_id"], "PipelineWorkflow"
+        first["run_id"], "AgentLoopWorkflow"
     )
     retry = await server.answer("question", idempotency_key="eval:run:case")
     assert retry == {"run_id": first["run_id"], "status": status.name}

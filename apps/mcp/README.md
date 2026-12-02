@@ -61,6 +61,10 @@ Codex submits the equivalent of:
 {"question": "Who wrote Photograph by Ringo Starr?", "limit": 5}
 ```
 
+The `answer` tool uses the `agent_loop` runtime and searches the `musique`
+corpus. Build the [MuSiQue index](../evals/datasets/musique-v1/README.md)
+before submitting questions.
+
 `limit` is the number of articles to retrieve (1–100, default 5). Every
 retrieved article is returned as one `ArticleEvidence` in a list and supplied
 in full to synthesis, grouped into its original
