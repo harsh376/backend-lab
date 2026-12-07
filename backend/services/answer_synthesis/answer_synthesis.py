@@ -97,6 +97,9 @@ class AnswerResult:
     loop_turns: list[dict[str, Any]] = field(default_factory=list)
     # The lifecycle state the run ended in (agent_loop only).
     final_state: str | None = None
+    # StructuredCompletion.timing summed over the run's model calls, where the
+    # runtime records it (agent_loop only).
+    model_timing: dict[str, int] = field(default_factory=dict)
 
 
 class AnswerSynthesisService(ABC):

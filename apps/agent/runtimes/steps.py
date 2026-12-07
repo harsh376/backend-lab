@@ -131,17 +131,25 @@ async def answer_from_evidence(
 
 
 class UsageTally:
-    """Model calls, token usage and cost summed across a run's model calls."""
+    """Model calls, token usage, timing and cost summed across a run's model calls."""
 
     def __init__(self) -> None:
         self.calls = 0
         self.usage: dict[str, int] = {}
+        self.timing: dict[str, int] = {}
         self.costs: list[float | None] = []
 
-    def add(self, usage: dict[str, int], usage_cost_usd: float | None) -> None:
+    def add(
+        self,
+        usage: dict[str, int],
+        usage_cost_usd: float | None,
+        timing: dict[str, int] | None = None,
+    ) -> None:
         self.calls += 1
         for key, value in usage.items():
             self.usage[key] = self.usage.get(key, 0) + value
+        for key, value in (timing or {}).items():
+            self.timing[key] = self.timing.get(key, 0) + value
         self.costs.append(usage_cost_usd)
 
     @property

@@ -1,10 +1,11 @@
 """Composable structured-output model client and provider accounting."""
 
+import asyncio
 import json
 import math
 from collections.abc import Callable
-from contextlib import AbstractContextManager, nullcontext
-from dataclasses import dataclass
+from contextlib import AbstractContextManager, nullcontext, suppress
+from dataclasses import dataclass, field
 from typing import Protocol
 
 import litellm
@@ -13,12 +14,69 @@ from pydantic import BaseModel
 from backend.budget import Reservation, current_reservation
 from backend.config import Settings
 
+# Ollama's /api/chat timing fields (nanoseconds) and the names we keep them
+# under (milliseconds). LiteLLM's ollama_chat adapter reads only the counts.
+OLLAMA_DURATIONS = {
+    "load_duration": "load_ms",
+    "prompt_eval_duration": "prefill_ms",
+    "eval_duration": "decode_ms",
+    "total_duration": "server_total_ms",
+}
+OLLAMA_COUNTS = {"prompt_eval_count": "prefill_tokens", "eval_count": "decode_tokens"}
+
 
 @dataclass
 class StructuredCompletion:
     response: litellm.ModelResponse
     usage: dict[str, int]
     usage_cost_usd: float | None
+    # Where the call's time went, in ms, plus the token counts behind it:
+    # wall_ms for every provider; for ollama_chat also load_ms, prefill_ms,
+    # decode_ms, server_total_ms, prefill_tokens, decode_tokens and
+    # prompt_tokens_estimate. Ollama reuses a cached prompt prefix and counts
+    # only the tokens it evaluated, so prefill_tokens well below
+    # prompt_tokens_estimate is a cache hit.
+    timing: dict[str, int] = field(default_factory=dict)
+
+
+def ollama_timing(raw_response: str | None) -> dict[str, int]:
+    """Timing fields from an Ollama /api/chat body; {} if it has none."""
+    try:
+        body = json.loads(raw_response or "")
+    except (TypeError, ValueError):
+        return {}
+    if not isinstance(body, dict):
+        return {}
+    timing = {
+        name: round(value / 1_000_000)
+        for field_name, name in OLLAMA_DURATIONS.items()
+        if isinstance(value := body.get(field_name), int)
+    }
+    timing.update(
+        (name, value)
+        for field_name, name in OLLAMA_COUNTS.items()
+        if isinstance(value := body.get(field_name), int)
+    )
+    return timing
+
+
+class _RawResponseCapture:
+    """A per-call LiteLLM logger_fn that keeps the provider's raw body.
+
+    LiteLLM calls logger_fn synchronously, before and after the HTTP call, with
+    the call's details; after it they hold original_response, the body as the
+    provider sent it. The ollama_chat adapter drops Ollama's timing fields when
+    it builds the ModelResponse, so this is where they survive.
+    """
+
+    def __init__(self) -> None:
+        self.raw: str | None = None
+
+    def __call__(self, details: dict) -> None:
+        if details.get("log_event_type") == "post_api_call":
+            raw = details.get("original_response")
+            if isinstance(raw, str):
+                self.raw = raw
 
 
 class StructuredModel(Protocol):
@@ -161,20 +219,48 @@ class LiteLLMStructuredModel:
             metadata={"prompt_version": prompt_version},
         ) as generation:
             self._record_request(generation)
-            response = await self._complete(messages, response_schema, schema_name)
+            capture = _RawResponseCapture()
+            response = await self._complete(
+                messages, response_schema, schema_name, capture
+            )
             usage, cost = self._usage_and_cost(response)
-            self._record_response(generation, response, usage, cost, prompt_version)
-            return StructuredCompletion(response, usage, cost)
+            timing = await self._timing(response, capture, messages)
+            self._record_response(
+                generation, response, usage, cost, prompt_version, timing
+            )
+            return StructuredCompletion(response, usage, cost, timing)
+
+    async def _timing(
+        self,
+        response: litellm.ModelResponse,
+        capture: _RawResponseCapture,
+        messages: list[dict[str, str]],
+    ) -> dict[str, int]:
+        timing = {}
+        wall_ms = getattr(response, "_hidden_params", {}).get("_response_ms")
+        if isinstance(wall_ms, (int, float)):
+            timing["wall_ms"] = round(wall_ms)
+        if self.provider == "ollama_chat":
+            timing.update(ollama_timing(capture.raw))
+            # The whole prompt, to compare with prefill_tokens. LiteLLM counts
+            # with its default tokenizer for Qwen, so this is close, not exact.
+            with suppress(Exception):
+                timing["prompt_tokens_estimate"] = await asyncio.to_thread(
+                    litellm.token_counter, model=self.model, messages=messages
+                )
+        return timing
 
     async def _complete(
         self,
         messages: list[dict[str, str]],
         response_schema: type[BaseModel],
         schema_name: str,
+        logger_fn: Callable[[dict], None] | None = None,
     ) -> litellm.ModelResponse:
         try:
             response = await litellm.acompletion(
                 model=self.model,
+                logger_fn=logger_fn,
                 **self._provider_options,
                 messages=messages,
                 response_format={
@@ -240,6 +326,7 @@ class LiteLLMStructuredModel:
         usage: dict[str, int],
         cost: float | None,
         prompt_version: str,
+        timing: dict[str, int] | None = None,
     ) -> None:
         if not response.choices:
             return
@@ -264,5 +351,6 @@ class LiteLLMStructuredModel:
                     "response_model": response.model,
                     "response_id": response.id,
                     "finish_reason": choice.finish_reason,
+                    **({"timing": timing} if timing else {}),
                 },
             )

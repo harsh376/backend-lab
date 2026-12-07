@@ -147,6 +147,8 @@ class LoopTurn:
     tool_result: str = ""
     # The lifecycle transitions this turn made, e.g. "deciding -> searching: search".
     transitions: list[str] = field(default_factory=list)
+    # Where the model call's time went: StructuredCompletion.timing.
+    timing: dict[str, int] = field(default_factory=dict)
 
 
 @dataclass
@@ -179,6 +181,8 @@ class TurnDecision:
     model: str | None = None
     usage: dict[str, int] = field(default_factory=dict)
     usage_cost_usd: float | None = None
+    # Where the model call's time went: StructuredCompletion.timing.
+    timing: dict[str, int] = field(default_factory=dict)
 
 
 @dataclass
@@ -291,6 +295,7 @@ class AgentLoopService:
         decision.model = self.model.model
         decision.usage = completion.usage
         decision.usage_cost_usd = completion.usage_cost_usd
+        decision.timing = completion.timing
         return decision
 
     def parse(

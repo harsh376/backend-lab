@@ -5,7 +5,31 @@ from apps.evals.models import EvalCase
 
 SEARCH_DEPTH = 10
 SEARCH_METRICS = ("search_recall@10", "search_complete@10")
-COST_METRICS = ("searches", "model_calls", "prompt_tokens", "completion_tokens")
+COST_METRICS = (
+    "searches",
+    "model_calls",
+    "prompt_tokens",
+    "completion_tokens",
+    # Summed over the run's model calls; local Ollama models only, except
+    # model_wall_ms.
+    "model_wall_ms",
+    "load_ms",
+    "prefill_ms",
+    "decode_ms",
+    "prefill_tokens",
+    "decode_tokens",
+    "prompt_tokens_estimate",
+)
+# The answer result's model_timing key behind each timing metric.
+TIMING_METRICS = {
+    "model_wall_ms": "wall_ms",
+    "load_ms": "load_ms",
+    "prefill_ms": "prefill_ms",
+    "decode_ms": "decode_ms",
+    "prefill_tokens": "prefill_tokens",
+    "decode_tokens": "decode_tokens",
+    "prompt_tokens_estimate": "prompt_tokens_estimate",
+}
 
 
 def searched_page_ids(steps: list[dict], depth: int = SEARCH_DEPTH) -> list[str]:
@@ -28,6 +52,7 @@ def evaluate_search(case: EvalCase, output: dict) -> dict:
     pages = searched_page_ids(steps)
     recall = recall_at_k(case, pages, len(pages)) if pages else None
     usage = result.get("usage") or {}
+    timing = result.get("model_timing") or {}
     return {
         "search_recall@10": recall,
         "search_complete@10": None if recall is None else float(recall == 1),
@@ -35,6 +60,7 @@ def evaluate_search(case: EvalCase, output: dict) -> dict:
         "model_calls": result.get("model_calls", 0),
         "prompt_tokens": usage.get("prompt_tokens"),
         "completion_tokens": usage.get("completion_tokens"),
+        **{metric: timing.get(key) for metric, key in TIMING_METRICS.items()},
         "stop_reason": result.get("stop_reason"),
         "depth": SEARCH_DEPTH,
     }

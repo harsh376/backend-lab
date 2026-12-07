@@ -25,6 +25,7 @@ def test_recall_counts_every_search_top_ten_only():
             steps,
             model_calls=3,
             usage={"prompt_tokens": 900, "completion_tokens": 40},
+            model_timing={"wall_ms": 9000, "prefill_ms": 2500, "decode_ms": 6000},
         ),
     )
     assert scores["search_recall@10"] == 1 / len(GOLD)
@@ -32,6 +33,10 @@ def test_recall_counts_every_search_top_ten_only():
     assert scores["searches"] == 2
     assert scores["model_calls"] == 3
     assert scores["prompt_tokens"] == 900
+    assert scores["model_wall_ms"] == 9000
+    assert scores["prefill_ms"] == 2500
+    assert scores["decode_ms"] == 6000
+    assert scores["load_ms"] is None
 
     steps[1]["ranked_page_ids"] = [GOLD[1]]
     scores = evaluate_search(CASE, output(steps))

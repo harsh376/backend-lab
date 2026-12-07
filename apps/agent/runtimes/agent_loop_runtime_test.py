@@ -34,6 +34,7 @@ def search(*queries, findings=(), cost=0.01):
         usage={"prompt_tokens": 10},
         usage_cost_usd=cost,
         model="m",
+        timing={"prefill_ms": 100, "decode_ms": 400},
     )
 
 
@@ -140,6 +141,13 @@ async def test_a_two_hop_run_searches_twice_then_answers(monkeypatch):
     ]
     assert result.model_calls == 3
     assert result.usage == {"prompt_tokens": 30}
+    # Each turn keeps its own timing; the run sums the turns that had one.
+    assert [t["timing"] for t in result.loop_turns] == [
+        {"prefill_ms": 100, "decode_ms": 400},
+        {"prefill_ms": 100, "decode_ms": 400},
+        {},
+    ]
+    assert result.model_timing == {"prefill_ms": 200, "decode_ms": 800}
     # The third turn sees both searches' results.
     last = fake.turn_inputs[-1]
     assert [t.shown for t in last.turns] == [["P1"], ["P2"]]

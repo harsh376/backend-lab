@@ -183,7 +183,7 @@ class AgentLoopWorkflow:
             loop.stop_reason = f"{LoopStopReason.MODEL_FAILED}: {error.cause or error}"
             self._transition(LoopState.STOPPED, loop, "model call failed")
             return
-        loop.tally.add(decision.usage, decision.usage_cost_usd)
+        loop.tally.add(decision.usage, decision.usage_cost_usd, decision.timing)
         loop.model = decision.model
         turn = LoopTurn(
             self.turn,
@@ -194,6 +194,7 @@ class AgentLoopWorkflow:
             queries=decision.queries,
             short_answer=decision.short_answer,
             problem=decision.problem,
+            timing=decision.timing,
         )
         loop.turns.append(turn)
         notes = self._accept_findings(decision, turn, loop)
@@ -468,6 +469,7 @@ class AgentLoopWorkflow:
         answer.model_calls = loop.tally.calls
         answer.usage = loop.tally.usage
         answer.usage_cost_usd = loop.tally.usage_cost_usd
+        answer.model_timing = loop.tally.timing
         answer.loop_turns = [self._turn_record(turn) for turn in loop.turns]
         answer.model = loop.model
         return await finish(answer, loop.budget_report, loop.request, loop.evidences)
