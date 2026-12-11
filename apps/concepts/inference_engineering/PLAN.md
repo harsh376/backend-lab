@@ -72,6 +72,10 @@ nearest session's README rather than as separate coding sessions.
 3. Create `dayNN_<topic>/` with `README.md`, `exercise.py`, `solution.py`, following day 01's format:
    - README: The idea / Key terms / Worked example / Why it matters / Today's TODOs / Further reading.
      Write the theory in your own words. Never copy book passages.
+     The learner is NOT reading the book, so the README must be self-contained: start with a
+     "Background you need" part that introduces every term from scratch (plain-language definition,
+     a tiny numeric example where it helps) before using it. Never assume ML background beyond
+     earlier days' READMEs; when a term first appears, define it right there.
    - exercise.py: runnable as-is (TODOs raise `NotImplementedError` or are clearly marked),
      ~20 min of work, 3–5 TODOs, check-yourself questions at the bottom.
    - solution.py: full working code + answers. Run it and make sure it works before saving.
