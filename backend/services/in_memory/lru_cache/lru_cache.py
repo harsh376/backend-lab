@@ -12,7 +12,7 @@ class LRUCache:
     def set(self, key: str, value: str) -> str:
         if key in self.cache:
             self.cache[key] = value
-            self.cache.move_to_end(key)
+            self.cache.move_to_end(key=key, last=True)
             return key
 
         if len(self.cache) >= self.capacity:
